@@ -1,0 +1,11 @@
+{
+    "customerCode": 107956,
+    "customerId": "123456",
+    "firstName": "PRASHANT",
+    "lastName": "BHANGE",
+    "middleName": "BHASKAR",
+    "ssn": 1234567890,
+    "gender": "Male",
+    "occupation": "Service",
+    "customerStatus": "ACTIVE"
+}

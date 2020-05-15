@@ -1,0 +1,169 @@
+package com.api.framework.javaUtils;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Random;
+import com.api.framework.common.PropertyHolder;
+import com.api.framework.xmlUtils.XmlHandler;
+
+public class UtilityFunctions {
+
+	private static DateTimeFormatter dtf;
+	private static LocalDateTime now;
+
+	public static String getCurrentDateWithTime() {
+
+		dtf = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss");
+		now = LocalDateTime.now();
+		return dtf.format(now);
+
+	}
+
+	public static String generateUniqueValue(String preProcessValue) {
+
+		String uniqueValue = null;
+		if (preProcessValue.contains("RANDOM")) {
+
+			String[] splitArr = null;
+			splitArr = preProcessValue.split("&");
+			Random rand = new Random();
+			int randomNum = rand.nextInt(900000) + 100000;
+			uniqueValue = splitArr[0] + randomNum;
+		}
+
+		return uniqueValue;
+	}
+
+	public static String getDateValue(String preProcessValue) {
+
+		String strDate = null;
+		if (preProcessValue.contains("SysDate")) {
+
+			Date date = new Date();
+
+			String[] splitArr = null;
+			splitArr = preProcessValue.split("&");
+
+			if (splitArr[0].contains("+")) {
+
+				String[] splitArrDate = splitArr[0].split("\\+");
+				date = addDays(date, Integer.parseInt(splitArrDate[1]));
+			} else if (splitArr[0].contains("-")) {
+				String[] splitArrDate = splitArr[0].split("\\-");
+				date = substractDays(date, Integer.parseInt(splitArrDate[1]));
+			} else {
+
+				date = getCurrentDate(date);
+			}
+
+			SimpleDateFormat formatter = new SimpleDateFormat(splitArr[1]);
+			strDate = formatter.format(date);
+
+		}
+
+		return strDate;
+
+	}
+
+	public static Date addDays(Date date, int days) {
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(date);
+		cal.add(Calendar.DATE, days);
+
+		return cal.getTime();
+	}
+
+	public static Date substractDays(Date date, int days) {
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(date);
+		cal.add(Calendar.DATE, -days);
+
+		return cal.getTime();
+	}
+
+	public static Date getCurrentDate(Date date) {
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(date);
+		return cal.getTime();
+	}
+
+	public static long convertToMiliseconds(String seconds) {
+		return Integer.parseInt(seconds) * 1000;
+	}
+
+	public static String generateUniqueNumberOfDigit(Integer lengthOfRandomNumber) {
+		String randomNumber = "";
+		randomNumber = ("" + System.currentTimeMillis() + "" + System.currentTimeMillis());
+		randomNumber = randomNumber.substring(randomNumber.length() - lengthOfRandomNumber, randomNumber.length());
+		return randomNumber;
+	}
+
+	public static String convertStringArrayToString(String[] stringArray) {
+
+		StringBuilder builder = new StringBuilder();
+		for (String s : stringArray) {
+			builder.append(s);
+		}
+		String convertedString = builder.toString();
+		return convertedString;
+	}
+
+	public static void waitForSeconds(int seconds) {
+		try {
+			Thread.sleep(seconds * 1000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+
+	public static String readStringFromFile(String fileName) {
+
+		BufferedReader reader;
+		String outputString = null;
+		try {
+			reader = new BufferedReader(new FileReader(fileName));
+			StringBuilder stringBuilder = new StringBuilder();
+			String line = null;
+			String ls = System.getProperty("line.separator");
+			while ((line = reader.readLine()) != null) {
+				stringBuilder.append(line);
+				stringBuilder.append(ls);
+			}
+			stringBuilder.deleteCharAt(stringBuilder.length() - 1);
+			reader.close();
+
+			outputString = stringBuilder.toString();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return outputString;
+
+	}
+
+	public static String getTemplateRequestFromReqPath(String templateName, String requestFormat, String messageName) {
+
+		String requestPath = PropertyHolder.generalProperties.getProperty("REQUEST_PATH") + "/" + requestFormat + "/"
+				+ templateName;
+		String templateRequest = null;
+		if (requestFormat.equalsIgnoreCase("XML")) {
+			requestPath = requestPath + ".xml";
+			templateRequest = XmlHandler.parseXmlFile(requestPath);
+		} else {
+			if (requestFormat.equalsIgnoreCase("JSON")) {
+				requestPath = requestPath + ".json";
+				templateRequest = UtilityFunctions.readStringFromFile(requestPath);
+			}
+		}
+		return templateRequest;
+
+	}
+
+}
