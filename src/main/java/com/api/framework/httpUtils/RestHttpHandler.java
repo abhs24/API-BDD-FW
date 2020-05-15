@@ -1,0 +1,200 @@
+package com.api.framework.httpUtils;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.Map;
+import org.apache.http.client.methods.CloseableHttpResponse;
+import org.apache.http.client.methods.HttpDelete;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.client.methods.HttpPut;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClients;
+
+public class RestHttpHandler {
+
+	/**
+	 * This method will execute the request REST Http method And will return
+	 * Response received from Server
+	 * 
+	 * @param String httpRestMethod - REST HTTP Method to be executed
+	 * @param String request - Request template to be sent to server
+	 * @param String uri - This is the Service endpoint URI
+	 */
+	public String getHttpResponseUsingHttpRestMethod(String httpRestMethod, String request, String uri,
+			Map<String, String> headerMap, RestHttpResponseHolder restHttpResponseHolder) {
+
+		if (httpRestMethod.isEmpty())
+			return null;
+		String httpResponseFromServer = "";
+		switch (httpRestMethod) {
+		case "GET":
+			httpResponseFromServer = sendGETRestApiToServer(uri);
+			break;
+
+		case "POST":
+			httpResponseFromServer = sendPOSTRestApiToServer(request, uri, headerMap);
+			break;
+
+		case "PUT":
+			httpResponseFromServer = sendPUTRestApiToServer(request, uri, headerMap);
+			break;
+
+		case "DELETE":
+			httpResponseFromServer = sendDELETERestApiToServer(uri);
+			break;
+		}
+
+		return httpResponseFromServer;
+
+	}
+
+	/**
+	 * This method will execute GET Rest Http Method
+	 * 
+	 * @param String uri - This is the Service endpoint URI
+	 */
+	public String sendGETRestApiToServer(String uri) {
+
+		CloseableHttpClient httpClient = HttpClients.createDefault();
+		HttpGet httpGetRequest = new HttpGet(uri);
+		String httpGetResponse = "";
+		CloseableHttpResponse httpResponse;
+		try {
+			httpResponse = httpClient.execute(httpGetRequest);
+			httpGetResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+		} catch (UnsupportedOperationException | IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return httpGetResponse;
+	}
+
+	/**
+	 * This method will execute POST REST Http Method
+	 * 
+	 * @param String request - This is the Request template which will be sent to
+	 *               server
+	 * @param String uri - This is the Service endpoint URI
+	 * @param String headerMap - This is the map which will contain header parameter
+	 *               and values in key value pairs
+	 */
+	public static String sendPOSTRestApiToServer(String request, String uri, Map<String, String> headerMap) {
+
+		CloseableHttpClient httpClientNew = HttpClients.createDefault();
+		HttpPost httpPost = new HttpPost(uri);
+		CloseableHttpResponse httpResponse;
+
+		if (headerMap.isEmpty()) {
+			httpPost.setHeader("content-type", "application/json");
+		} else {
+			for (String hederKey : headerMap.keySet())
+				httpPost.setHeader(hederKey, headerMap.get(hederKey));
+		}
+		String httpPostResponse = "";
+		StringEntity entity;
+
+		try {
+			entity = new StringEntity(request);
+			httpPost.setEntity(entity);
+			httpResponse = httpClientNew.execute(httpPost);
+			httpPostResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+		} catch (UnsupportedOperationException | IOException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+
+		return httpPostResponse;
+	}
+
+	/**
+	 * This method will execute PUT REST Http Method
+	 * 
+	 * @param String request - Request template to be sent to server
+	 * @param String uri - This is the Service endpoint URI
+	 * @param String headerMap - This is the map which will contain header parameter
+	 *               and values in key value pairs
+	 */
+	public String sendPUTRestApiToServer(String request, String uri, Map<String, String> headerMap) {
+		CloseableHttpClient httpClientNew = HttpClients.createDefault();
+		HttpPut httpPutRequest = new HttpPut(uri);
+		CloseableHttpResponse httpResponse;
+
+		if (headerMap.isEmpty()) {
+			httpPutRequest.setHeader("content-type", "application/json");
+		} else {
+			for (String hederKey : headerMap.keySet())
+				httpPutRequest.setHeader(hederKey, headerMap.get(hederKey));
+		}
+		String httpPutResponse = "";
+		StringEntity entity;
+
+		try {
+			entity = new StringEntity(request);
+			httpPutRequest.setEntity(entity);
+			httpResponse = httpClientNew.execute(httpPutRequest);
+			httpPutResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+		} catch (UnsupportedOperationException | IOException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+
+		return httpPutResponse;
+	}
+
+	/**
+	 * This method will execute DELETE REST Http Method
+	 * 
+	 * @param String uri - This is the Service endpoint URI
+	 */
+	public String sendDELETERestApiToServer(String uri) {
+
+		CloseableHttpClient httpClient = HttpClients.createDefault();
+		HttpDelete httpDeleteRequest = new HttpDelete(uri);
+		String httpDeleteResponse = "";
+		CloseableHttpResponse httpResponse;
+		try {
+			httpResponse = httpClient.execute(httpDeleteRequest);
+			httpDeleteResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+		} catch (UnsupportedOperationException | IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return httpDeleteResponse;
+	}
+
+	/**
+	 * This method will extract String response into String from InputStreamReader
+	 *
+	 * @param InputStreamReader
+	 */
+
+	public static String getStringFromInputStream(InputStreamReader is) {
+		BufferedReader br = null;
+		StringBuilder sb = new StringBuilder();
+
+		String str;
+		try {
+
+			br = new BufferedReader(is);
+			while ((str = br.readLine()) != null) {
+				sb.append(str);
+			}
+
+		} catch (IOException e) {
+			e.printStackTrace();
+		} finally {
+			if (br != null) {
+				try {
+					br.close();
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
+		return sb.toString();
+	}
+
+}
