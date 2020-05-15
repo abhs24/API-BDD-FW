@@ -1,0 +1,180 @@
+package com.api.framework.common;
+
+import java.util.HashMap;
+import java.util.Map;
+import com.api.framework.httpUtils.RestHttpResponseHolder;
+
+public class TestExecutionDataHolder {
+
+	private String testCaseID;
+	private String testCaseRequestFormat;
+	private String testCaseMessageName;
+	private ThreadLocal<String> testCaseTemplateRequest = new ThreadLocal<String>();
+	private String testCaseModifiedRequest;
+	private String testCaseApplicationUrl;
+	private RestHttpResponseHolder testCaseResponseHolderObj;
+	private Map<String, String> testCaseResponseValueMap = new HashMap<String, String>();
+	private ThreadLocal<RestHttpResponseHolder> testCaseResponseHolder = new ThreadLocal<RestHttpResponseHolder>();
+	private ThreadLocal<String> testCaseHttpResponse = new ThreadLocal<String>();
+	private ThreadLocal<String> testCaseAssertionNode = new ThreadLocal<String>();
+	private ThreadLocal<String> testCaseAssertionNodeValue = new ThreadLocal<String>();
+	private ThreadLocal<String> testCasePreProcessNode = new ThreadLocal<String>();
+	private ThreadLocal<String> testCasePreProcessValue = new ThreadLocal<String>();
+	private ThreadLocal<String> testCaseHeaderParameter = new ThreadLocal<String>();
+	private ThreadLocal<String> testCaseHeaderValue = new ThreadLocal<String>();
+	private String restService;
+	private String endPointURL;
+	private HashMap<String, String> headersMap = new HashMap<String, String>();
+
+	public HashMap<String, String> getHeadersMap() {
+		return headersMap;
+	}
+
+	public String getEndPointURL() {
+		return endPointURL;
+	}
+
+	public void setEndPointURL(String endPointURL) {
+		this.endPointURL = endPointURL;
+	}
+
+	public String getRestService() {
+		return restService;
+	}
+
+	public String getTestCaseID() {
+		return testCaseID;
+	}
+
+	public String getTestCaseRequestFormat() {
+		return testCaseRequestFormat;
+	}
+
+	public String getTestCaseMessageName() {
+		return testCaseMessageName;
+	}
+
+	public String getTestCaseTemplateRequest() {
+		return testCaseTemplateRequest.get();
+	}
+
+	public String getTestCaseModifiedRequest() {
+		return testCaseModifiedRequest;
+	}
+
+	public String getTestCaseApplicationUrl() {
+		return testCaseApplicationUrl;
+	}
+
+	public RestHttpResponseHolder getTestCaseResponseHolderObj() {
+		return testCaseResponseHolderObj;
+	}
+
+	public Map<String, String> getTestCaseResponseValueMap() {
+		return testCaseResponseValueMap;
+	}
+
+	public RestHttpResponseHolder getTestCaseResponseHolder() {
+		return testCaseResponseHolder.get();
+	}
+
+	public String getTestCaseHttpResponse() {
+		return testCaseHttpResponse.get();
+	}
+
+	public String getTestCaseAssertionNode() {
+		return testCaseAssertionNode.get();
+	}
+
+	public String getTestCaseAssertionNodeValue() {
+		return testCaseAssertionNodeValue.get();
+	}
+
+	public String getTestCasePreProcessNode() {
+		return testCasePreProcessNode.get();
+	}
+
+	public String getTestCasePreProcessValue() {
+		return testCasePreProcessValue.get();
+	}
+
+	public String getTestCaseHeaderParameter() {
+		return testCaseHeaderParameter.get();
+	}
+
+	public String getTestCaseHeaderValue() {
+		return testCaseHeaderValue.get();
+	}
+
+	public void setTestCaseID(String testCaseID) {
+		this.testCaseID = testCaseID;
+	}
+
+	public void setTestCaseRequestFormat(String testCaseRequestFormat) {
+		this.testCaseRequestFormat = testCaseRequestFormat;
+	}
+
+	public void setTestCaseMessageName(String testCaseMessageName) {
+		this.testCaseMessageName = testCaseMessageName;
+	}
+
+	public void setTestCaseTemplateRequest(String testCaseTemplateRequest) {
+		this.testCaseTemplateRequest.set(testCaseTemplateRequest);
+	}
+
+	public void setTestCaseModifiedRequest(String testCaseModifiedRequest) {
+		this.testCaseModifiedRequest = testCaseModifiedRequest;
+	}
+
+	public void setTestCaseApplicationUrl(String testCaseApplicationUrl) {
+		this.testCaseApplicationUrl = testCaseApplicationUrl;
+	}
+
+	public void setTestCaseResponseHolderObj(RestHttpResponseHolder testCaseResponseHolderObj) {
+		this.testCaseResponseHolderObj = testCaseResponseHolderObj;
+	}
+
+	public void setTestCaseResponseValueMap(Map<String, String> testCaseResponseValueMap) {
+		this.testCaseResponseValueMap = testCaseResponseValueMap;
+	}
+
+	public void setTestCaseResponseHolder(RestHttpResponseHolder httpResponseHolder) {
+		this.testCaseResponseHolder.set(httpResponseHolder);
+	}
+
+	public void setTestCaseHttpResponse(String testCaseHttpResponse) {
+		this.testCaseHttpResponse.set(testCaseHttpResponse);
+	}
+
+	public void setTestCaseAssertionNode(String testCaseAssertionNode) {
+		this.testCaseAssertionNode.set(testCaseAssertionNode);
+	}
+
+	public void setTestCaseAssertionNodeValue(String testCaseAssertionNodeValue) {
+		this.testCaseAssertionNodeValue.set(testCaseAssertionNodeValue);
+	}
+
+	public void setTestCasePreProcessNode(String testCasePreProcessNode) {
+		this.testCasePreProcessNode.set(testCasePreProcessNode);
+	}
+
+	public void setTestCasePreProcessValue(String testCasePreProcessValue) {
+		this.testCasePreProcessValue.set(testCasePreProcessValue);
+	}
+
+	public void setTestCaseHeaderParameter(String testCaseHeaderParameter) {
+		this.testCaseHeaderParameter.set(testCaseHeaderParameter);
+	}
+
+	public void setTestCaseHeaderValue(String testCaseHeaderValue) {
+		this.testCaseHeaderValue.set(testCaseHeaderValue);
+	}
+
+	public void setHeadersMap(String headerKey, String headerValue) {
+		getHeadersMap().put(headerKey, headerValue);
+	}
+
+	public void setRestService(String restService) {
+		this.restService = restService;
+	}
+}

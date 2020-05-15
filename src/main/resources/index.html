@@ -1,0 +1,1812 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>TransIT API Automation Dashboard</title>
+        <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+        <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+	    <link href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/spark/css/spark-style.css" rel="stylesheet" />
+        <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<style type="text/css">
+
+</style></head>    <script src="https://cdn.rawgit.com/extent-framework/extent-github-cdn/7cc78ce/spark/js/jsontree.js"></script>
+<body class="spa -report dark">
+    <div class="app header-dark side-nav-folded">
+        <div class="layout">
+<div class="header navbar">
+    <div class="header-container">
+        <div class="nav-logo">
+          <a href="index.html">
+            <div class="logo logo-dark" style="background-image: url('https://cdn.rawgit.com/extent-framework/extent-github-cdn/d74480e/commons/img/logo.png')"></div>
+            <div class="logo logo-white" style="background-image: url('https://cdn.rawgit.com/extent-framework/extent-github-cdn/d74480e/commons/img/logo.png')"></div>
+          </a>
+        </div>
+        <ul class="nav-left">
+          <li>
+            <a class="sidenav-fold-toggler" href="javascript:void(0);">
+              <i class="fa fa-bars"></i>
+            </a>
+            <a class="sidenav-expand-toggler" href="javascript:void(0);">
+              <i class="fa fa-bars"></i>
+            </a>
+          </li>
+          <li class="search-box">
+            <a class="search-toggle" href="javascript:void(0);">
+              <i class="search-icon fa fa-search"></i>
+              <i class="search-icon-close fa fa-close"></i>
+            </a>
+          </li>
+          <li class="search-input">
+            <input id="search-tests" class="form-control" type="text" placeholder="Type to search...">
+          </li>
+        </ul>
+        <ul class="nav-right">
+          <li class="m-r-10">
+            <a href="#">
+              <span class="badge badge-primary">API Test Results</span>
+            </a>
+          </li>
+            <li class="m-r-10">
+                <a href="#">
+                    <span class="badge badge-primary">May 15, 2020 11:43:23 AM</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div><div class="side-nav side-nav-folded">
+  <div class="side-nav-inner">
+    <ul class="side-nav-menu scrollable">
+      <li class="nav-item dropdown" onclick="toggleView('test-view')">
+        <a id="nav-test" class="dropdown-toggle" href="index.html">
+          <span class="icon-holder">
+            <i class="fa fa-align-left"></i>
+          </span>
+          <span class="title">Tests</span>
+        </a>
+      </li>
+            <li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
+        <a id="nav-dashboard" class="dropdown-toggle" href="dashboard.html">
+          <span class="icon-holder">
+            <i class="fa fa-bar-chart"></i>
+          </span>
+          <span class="title">Dashboard</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>            <div class="page-container">
+                <div class="main-content">
+<div class="test-wrapper row test-view">
+	<div class="test-list">
+		<div class="test-list-tools">
+			<ul class="tools pull-left">
+				<li>
+					<a href="">
+					<span class="font-size-14">Tests</span>
+					</a>
+				</li>
+			</ul>
+			<ul class="tools text-right">
+				<li class="user-profile dropdown dropdown-animated scale-left">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown">
+					<i class="fa fa-exclamation-circle"></i>
+					</a>
+					<ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+						<a class="dropdown-item" status="pass" href="#"><span>Pass</span><span class="status success pull-right"></span></a>
+						
+						
+						
+						
+						
+						<div class="dropdown-divider"></div>
+						<a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
+					</ul>
+				</li>
+			</ul>
+		</div>
+		<div class="test-list-wrapper scrollable">
+			<ul class="test-list-item">
+				<li class="test-item"  status="pass" test-id="1"
+					author=""
+					tag=""
+					device="">
+					<div class="status-avatar pass-bg">
+						<i class="fa fa-check text-white"></i>
+					</div>
+					<div class="open-test">
+						<div class="test-detail">
+							<p class="name">"AUTH"</p>
+							<p class="duration text-sm">0h 0m 4s+650ms</p>
+							<span class="datetime">11:43:23 AM</span>
+						</div>
+					</div>
+					<div class="test-contents d-none">
+						<div class="detail-head">
+							<div class="p-v-10 d-inline-block">
+								<div class="info">
+									<h5 class="test-status text-pass">"AUTH"</h5>
+									<span class='badge badge-success'>05.15.2020 11:43:23</span>
+									<span class='badge badge-danger'>05.15.2020 11:43:28</span>
+									<span class='badge badge-default'>0h 0m 4s+650ms</span>
+								</div>
+								<div class="m-t-10 m-l-5">
+									
+								</div>
+							</div>
+						</div>
+<div class="mt-4">
+	<div class="accordion">
+			<div class="card">
+				<div class="card-header" role="tab">
+					<div class="card-title">
+						<div class="node">""TC_ID_11" Message Format as JSON"</div> 
+						<div class="status-avatar float-right pass-bg">
+						    <i class="fa fa-check text-white"></i>
+						</div>
+					</div>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Test case ID is :TC_ID_11
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Environment is set as : QA
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Application URL is : http://qa4.tsysacquiring.org:6012/servlets/Transnox_API_server
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						********INFO : JsonMessageProcessor object of IMessageProcessor type has been created
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//deviceID] has been updated to "11050666655501"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionKey] has been updated to "Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionAmount] has been updated to "1111"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Key content-type Value text/xml; charset=iso-8859-1 added to header
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : REST Method being executed :<b>POST</b>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Request sent to Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	{"Auth":{"deviceID":"11050666655501","transactionKey":"Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8","cardDataSource":"MANUAL","transactionAmount":"80","tip":"1","salesTax":"2","currencyCode":"USD","cardNumber":"4111111111111111","expirationDate":"1212","cvv2":"999","cardHolderName":"Jhon Smith","addressLine1":"a","zip":"12547","transactionMID":"000000000000","externalReferenceID":"12569","operatorID":"1254","orderNumber":"125","tokenRequired":"Y","notifyEmailID":"ACQ-TransITQAAlerts@tsysacquring.org","firstName":"Abhishek","lastName":"Shrivastav","transDiscountDetails":{"transTotalDiscountAmount":"10","transDiscount":{"transDiscountName":"testTransDiscount1","transDiscountAmount":"2","transDiscountPercentage":"0.01"}},"productDetails":{"productCode":"89765","productName":"TestProductName","price":"1","quantity":"1","measurementUnit":"1","productDiscountDetails":{"productDiscountName":"testProductDiscountName1","productDiscountAmount":"10","productDiscountPercentage":"1","productDiscountType":"a"},"productTaxDetails":{"productTaxName":"TestProductTaxName01","productTaxAmount":"1","productTaxPercentage":"0.01"}},"developerID":"00"}}
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:29 AM</td>
+				<td>
+						*********INFO : Response received from Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:29 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	{"AuthResponse":{"status":"PASS","responseCode":"A0000","responseMessage":"Success","authCode":"TAS507","hostReferenceNumber":"013606401791","hostResponseCode":"00","taskID":"15667417","transactionID":"21196707","transactionTimestamp":"2020-05-14T23:13:26","transactionAmount":"80","processedAmount":"80","totalAmount":"80","tip":"1","salesTax":"2","addressVerificationCode":"N","cvvVerificationCode":"M","cardType":"V","maskedCardNumber":"1111","token":"xZI6fz777h521111","expirationDate":"122012","commercialCard":"0","aci":"K","cardTransactionIdentifier":"000000000087405","firstName":"Abhishek","lastName":"Shrivastav","customerReceipt":"    Automation Merchant - Retail    \\n          980 Hamlin court           \\n          Columbus CA 94089          \\n05/14/2020 23:13:26\\n\\n         CREDIT - AUTH ONLY         \\n\\n  OPERATOR ID : 1254\\nCARD # : **** **** **** 1111\\nCARD TYPE : VISA\\nEntry Mode : MANUAL\\n\\nTRANSACTION ID : 21196707               \\nInvoice number : 125                    \\nAUTH CODE : TAS507\\n--------------------------------------\\nCode         Name                     \\n              Qty                Price\\n--------------------------------------\\n89765        TestProductName          \\n              1       1          $0.01\\n          Discount\\n          [1]testProdu 1%        $0.10\\n          Tax\\n          [1]TestPr 0.01%        $0.01\\n--------------------------------------\\nDiscount                              \\n--------------------------------------\\n[1] testTransDis 0.01%           $0.02\\n\\n--------------------------------------\\nTotal Discount:                  $0.10\\nSubtotal:                       $00.77\\n--------------------------------------\\nTaxes                                 \\n--------------------------------------\\n[1] Sales Tax                   $00.02\\n--------------------------------------\\nTotal Taxes:                    $00.02\\n--------------------------------------\\nTip:                            $00.01\\n--------------------------------------\\nTotal:                          $00.80\\n--------------------------------------\\n\\n\\n\\n             Jhon Smith             \\n\\n CUSTOMER ACKNOWLEDGES RECEIPT OF \\n GOODS AND/OR SERVICES IN THE AMOUNT \\n OF THE TOTAL SHOWN HEREON AND AGREES \\n TO PERFORM THE OBLIGATIONS SET FORTH \\n BY THE CUSTOMER`S AGREEMENT WITH THE \\n ISSUER\\n              APPROVED              \\n\\n                                    \\n                                    \\n\\n            Customer Copy            ","merchantReceipt":"    Automation Merchant - Retail    \\n          980 Hamlin court           \\n          Columbus CA 94089          \\n05/14/2020 23:13:26\\n\\n         CREDIT - AUTH ONLY         \\n\\n  OPERATOR ID : 1254\\nCARD # : **** **** **** 1111\\nCARD TYPE : VISA\\nEntry Mode : MANUAL\\n\\nTRANSACTION ID : 21196707               \\nInvoice number : 125                    \\nAUTH CODE : TAS507\\n--------------------------------------\\nCode         Name                     \\n              Qty                Price\\n--------------------------------------\\n89765        TestProductName          \\n              1       1          $0.01\\n          Discount\\n          [1]testProdu 1%        $0.10\\n          Tax\\n          [1]TestPr 0.01%        $0.01\\n--------------------------------------\\nDiscount                              \\n--------------------------------------\\n[1] testTransDis 0.01%           $0.02\\n\\n--------------------------------------\\nTotal Discount:                  $0.10\\nSubtotal:                       $00.77\\n--------------------------------------\\nTaxes                                 \\n--------------------------------------\\n[1] Sales Tax                   $00.02\\n--------------------------------------\\nTotal Taxes:                    $00.02\\n--------------------------------------\\nTip:                            $00.01\\n--------------------------------------\\nTotal:                          $00.80\\n--------------------------------------\\n\\n\\n\\nSignature :\\n     __________________________     \\n\\n             Jhon Smith             \\n\\n CUSTOMER ACKNOWLEDGES RECEIPT OF \\n GOODS AND/OR SERVICES IN THE AMOUNT \\n OF THE TOTAL SHOWN HEREON AND AGREES \\n TO PERFORM THE OBLIGATIONS SET FORTH \\n BY THE CUSTOMER`S AGREEMENT WITH THE \\n ISSUER\\n              APPROVED              \\n\\n                                    \\n                                    \\n\\n            Merchant Copy            "}}
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:29 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionID] is "21196707"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:29 AM</td>
+				<td>
+						*********INFO : Value of Node [status] as "PASS" has been verified successfully.
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>11:43:29 AM</td>
+				<td>
+						<font size='3' color='LimeGreen'> <b> Test Case Passed </b></font></color>
+				</td>
+			</tr>
+	</tbody>
+</table>
+					</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<div class="card-title">
+						<div class="node">""TC_ID_18" Message Format as XML"</div> 
+						<div class="status-avatar float-right pass-bg">
+						    <i class="fa fa-check text-white"></i>
+						</div>
+					</div>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Test case ID is :TC_ID_18
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Environment is set as : QA
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Application URL is : http://qa4.tsysacquiring.org:6012/servlets/Transnox_API_server
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						********INFO : XMLMessageProcessor object of IMessageProcessor type has been created
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//deviceID] has been updated to "11050666655501"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionKey] has been updated to "Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionAmount] has been updated to "8888"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Key content-type Value text/xml; charset=iso-8859-1 added to header
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : REST Method being executed :<b>POST</b>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Request sent to Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	<?xml version="1.0" encoding="UTF-8"?>
+<Auth>
+ <deviceID>11050666655501</deviceID>
+ <transactionKey>Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8</transactionKey>
+ <cardDataSource>MANUAL</cardDataSource>
+ <transactionAmount>8888</transactionAmount>
+ <cardNumber>4111111111111111</cardNumber>
+ <expirationDate>1220</expirationDate>
+ <healthCareAccountType>HSA</healthCareAccountType>
+</Auth>
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Response received from Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	<?xml version="1.0" encoding="UTF-8"?><AuthResponse><status>PASS</status><responseCode>A0000</responseCode><responseMessage>Success</responseMessage><authCode>TAS705</authCode><hostReferenceNumber>013606401786</hostReferenceNumber><hostResponseCode>00</hostResponseCode><taskID>15667409</taskID><transactionID>21196699</transactionID><transactionTimestamp>2020-05-14T23:13:26</transactionTimestamp><transactionAmount>8888</transactionAmount><processedAmount>8888</processedAmount><totalAmount>8888</totalAmount><addressVerificationCode>0</addressVerificationCode><cardType>V</cardType><maskedCardNumber>1111</maskedCardNumber><commercialCard>0</commercialCard><aci>K</aci><cardTransactionIdentifier>000000000087393</cardTransactionIdentifier><customerReceipt>    Automation Merchant - Retail    \n          980 Hamlin court           \n        Columbus CA 94089 USA        \nMID# 110506666555\nMCC# 5999\nStoreID# 5999\n05/14/2020 23:13:26\n\n         CREDIT - AUTH ONLY         \n\nCARD # : **** **** **** 1111\nCARD TYPE : VISA\nHEALTH CARD TYPE :HSA\nEntry Mode : MANUAL\n\nTRANSACTION ID : 21196699               \nInvoice number : 21196699               \nAUTH CODE : TAS705\n\n--------------------------------------\nSubtotal:                       $88.88\n--------------------------------------\nTotal:                          $88.88\n--------------------------------------\n\n\n\n                                    \n\n CUSTOMER ACKNOWLEDGES RECEIPT OF \n GOODS AND/OR SERVICES IN THE AMOUNT \n OF THE TOTAL SHOWN HEREON AND AGREES \n TO PERFORM THE OBLIGATIONS SET FORTH \n BY THE CUSTOMER`S AGREEMENT WITH THE \n ISSUER\n              APPROVED              \n\n                                    \n                                    \n\n            Customer Copy            </customerReceipt><merchantReceipt>    Automation Merchant - Retail    \n          980 Hamlin court           \n        Columbus CA 94089 USA        \nMID# 110506666555\nMCC# 5999\nStoreID# 5999\n05/14/2020 23:13:26\n\n         CREDIT - AUTH ONLY         \n\nCARD # : **** **** **** 1111\nCARD TYPE : VISA\nHEALTH CARD TYPE :HSA\nEntry Mode : MANUAL\n\nTRANSACTION ID : 21196699               \nInvoice number : 21196699               \nAUTH CODE : TAS705\n\n--------------------------------------\nSubtotal:                       $88.88\n--------------------------------------\nTotal:                          $88.88\n--------------------------------------\n\n\n\nSignature :\n     __________________________     \n\n                                    \n\n CUSTOMER ACKNOWLEDGES RECEIPT OF \n GOODS AND/OR SERVICES IN THE AMOUNT \n OF THE TOTAL SHOWN HEREON AND AGREES \n TO PERFORM THE OBLIGATIONS SET FORTH \n BY THE CUSTOMER`S AGREEMENT WITH THE \n ISSUER\n              APPROVED              \n\n                                    \n                                    \n\n            Merchant Copy            </merchantReceipt></AuthResponse>
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionID] is "21196699"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Value of Node [//status] as "PASS" has been verified successfully.
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						<font size='3' color='LimeGreen'> <b> Test Case Passed </b></font></color>
+				</td>
+			</tr>
+	</tbody>
+</table>
+					</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<div class="card-title">
+						<div class="node">""TC_ID_16" Message Format as XML"</div> 
+						<div class="status-avatar float-right pass-bg">
+						    <i class="fa fa-check text-white"></i>
+						</div>
+					</div>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Test case ID is :TC_ID_16
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Environment is set as : QA
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Application URL is : http://qa4.tsysacquiring.org:6012/servlets/Transnox_API_server
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						********INFO : XMLMessageProcessor object of IMessageProcessor type has been created
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//deviceID] has been updated to "11050666655501"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionKey] has been updated to "Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionAmount] has been updated to "6666"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Key content-type Value text/xml; charset=iso-8859-1 added to header
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : REST Method being executed :<b>POST</b>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Request sent to Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	<?xml version="1.0" encoding="UTF-8"?>
+<Auth>
+ <deviceID>11050666655501</deviceID>
+ <transactionKey>Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8</transactionKey>
+ <cardDataSource>MANUAL</cardDataSource>
+ <transactionAmount>6666</transactionAmount>
+ <cardNumber>4111111111111111</cardNumber>
+ <expirationDate>1220</expirationDate>
+ <healthCareAccountType>HSA</healthCareAccountType>
+</Auth>
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						*********INFO : Response received from Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	<?xml version="1.0" encoding="UTF-8"?><AuthResponse><status>PASS</status><responseCode>A0000</responseCode><responseMessage>Success</responseMessage><authCode>TAS704</authCode><hostReferenceNumber>013606401784</hostReferenceNumber><hostResponseCode>00</hostResponseCode><taskID>15667415</taskID><transactionID>21196705</transactionID><transactionTimestamp>2020-05-14T23:13:26</transactionTimestamp><transactionAmount>6666</transactionAmount><processedAmount>6666</processedAmount><totalAmount>6666</totalAmount><addressVerificationCode>0</addressVerificationCode><cardType>V</cardType><maskedCardNumber>1111</maskedCardNumber><commercialCard>0</commercialCard><aci>K</aci><cardTransactionIdentifier>000000000087392</cardTransactionIdentifier><customerReceipt>    Automation Merchant - Retail    \n          980 Hamlin court           \n        Columbus CA 94089 USA        \nMID# 110506666555\nMCC# 5999\nStoreID# 5999\n05/14/2020 23:13:26\n\n         CREDIT - AUTH ONLY         \n\nCARD # : **** **** **** 1111\nCARD TYPE : VISA\nHEALTH CARD TYPE :HSA\nEntry Mode : MANUAL\n\nTRANSACTION ID : 21196705               \nInvoice number : 21196705               \nAUTH CODE : TAS704\n\n--------------------------------------\nSubtotal:                       $66.66\n--------------------------------------\nTotal:                          $66.66\n--------------------------------------\n\n\n\n                                    \n\n CUSTOMER ACKNOWLEDGES RECEIPT OF \n GOODS AND/OR SERVICES IN THE AMOUNT \n OF THE TOTAL SHOWN HEREON AND AGREES \n TO PERFORM THE OBLIGATIONS SET FORTH \n BY THE CUSTOMER`S AGREEMENT WITH THE \n ISSUER\n              APPROVED              \n\n                                    \n                                    \n\n            Customer Copy            </customerReceipt><merchantReceipt>    Automation Merchant - Retail    \n          980 Hamlin court           \n        Columbus CA 94089 USA        \nMID# 110506666555\nMCC# 5999\nStoreID# 5999\n05/14/2020 23:13:26\n\n         CREDIT - AUTH ONLY         \n\nCARD # : **** **** **** 1111\nCARD TYPE : VISA\nHEALTH CARD TYPE :HSA\nEntry Mode : MANUAL\n\nTRANSACTION ID : 21196705               \nInvoice number : 21196705               \nAUTH CODE : TAS704\n\n--------------------------------------\nSubtotal:                       $66.66\n--------------------------------------\nTotal:                          $66.66\n--------------------------------------\n\n\n\nSignature :\n     __________________________     \n\n                                    \n\n CUSTOMER ACKNOWLEDGES RECEIPT OF \n GOODS AND/OR SERVICES IN THE AMOUNT \n OF THE TOTAL SHOWN HEREON AND AGREES \n TO PERFORM THE OBLIGATIONS SET FORTH \n BY THE CUSTOMER`S AGREEMENT WITH THE \n ISSUER\n              APPROVED              \n\n                                    \n                                    \n\n            Merchant Copy            </merchantReceipt></AuthResponse>
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionID] is "21196705"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						*********INFO : Value of Node [//status] as "PASS" has been verified successfully.
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						<font size='3' color='LimeGreen'> <b> Test Case Passed </b></font></color>
+				</td>
+			</tr>
+	</tbody>
+</table>
+					</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<div class="card-title">
+						<div class="node">""TC_ID_19" Message Format as JSON"</div> 
+						<div class="status-avatar float-right pass-bg">
+						    <i class="fa fa-check text-white"></i>
+						</div>
+					</div>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Test case ID is :TC_ID_19
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Environment is set as : QA
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Application URL is : http://qa4.tsysacquiring.org:6012/servlets/Transnox_API_server
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						********INFO : JsonMessageProcessor object of IMessageProcessor type has been created
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//deviceID] has been updated to "11050666655501"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionKey] has been updated to "Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionAmount] has been updated to "9999"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Key content-type Value text/xml; charset=iso-8859-1 added to header
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : REST Method being executed :<b>POST</b>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Request sent to Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	{"Auth":{"deviceID":"11050666655501","transactionKey":"Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8","cardDataSource":"MANUAL","transactionAmount":"9999","tip":"1","salesTax":"2","currencyCode":"USD","cardNumber":"4111111111111111","expirationDate":"1212","cvv2":"999","cardHolderName":"Jhon Smith","addressLine1":"a","zip":"12547","transactionMID":"000000000000","externalReferenceID":"12569","operatorID":"1254","orderNumber":"125","tokenRequired":"Y","notifyEmailID":"ACQ-TransITQAAlerts@tsysacquring.org","firstName":"Abhishek","lastName":"Shrivastav","transDiscountDetails":{"transTotalDiscountAmount":"10","transDiscount":{"transDiscountName":"testTransDiscount1","transDiscountAmount":"2","transDiscountPercentage":"0.01"}},"productDetails":{"productCode":"89765","productName":"TestProductName","price":"1","quantity":"1","measurementUnit":"1","productDiscountDetails":{"productDiscountName":"testProductDiscountName1","productDiscountAmount":"10","productDiscountPercentage":"1","productDiscountType":"a"},"productTaxDetails":{"productTaxName":"TestProductTaxName01","productTaxAmount":"1","productTaxPercentage":"0.01"}},"developerID":"00"}}
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Response received from Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	{"AuthResponse":{"status":"PASS","responseCode":"A0000","responseMessage":"Success","authCode":"TAS706","hostReferenceNumber":"013606401788","hostResponseCode":"00","taskID":"15667421","transactionID":"21196709","transactionTimestamp":"2020-05-14T23:13:26","transactionAmount":"9999","processedAmount":"9999","totalAmount":"9999","tip":"1","salesTax":"2","addressVerificationCode":"N","cvvVerificationCode":"M","cardType":"V","maskedCardNumber":"1111","token":"xZI6fz777h521111","expirationDate":"122012","commercialCard":"0","aci":"K","cardTransactionIdentifier":"000000000087394","firstName":"Abhishek","lastName":"Shrivastav","customerReceipt":"    Automation Merchant - Retail    \\n          980 Hamlin court           \\n          Columbus CA 94089          \\n05/14/2020 23:13:26\\n\\n         CREDIT - AUTH ONLY         \\n\\n  OPERATOR ID : 1254\\nCARD # : **** **** **** 1111\\nCARD TYPE : VISA\\nEntry Mode : MANUAL\\n\\nTRANSACTION ID : 21196709               \\nInvoice number : 125                    \\nAUTH CODE : TAS706\\n--------------------------------------\\nCode         Name                     \\n              Qty                Price\\n--------------------------------------\\n89765        TestProductName          \\n              1       1          $0.01\\n          Discount\\n          [1]testProdu 1%        $0.10\\n          Tax\\n          [1]TestPr 0.01%        $0.01\\n--------------------------------------\\nDiscount                              \\n--------------------------------------\\n[1] testTransDis 0.01%           $0.02\\n\\n--------------------------------------\\nTotal Discount:                  $0.10\\nSubtotal:                       $99.96\\n--------------------------------------\\nTaxes                                 \\n--------------------------------------\\n[1] Sales Tax                   $00.02\\n--------------------------------------\\nTotal Taxes:                    $00.02\\n--------------------------------------\\nTip:                            $00.01\\n--------------------------------------\\nTotal:                          $99.99\\n--------------------------------------\\n\\n\\n\\n             Jhon Smith             \\n\\n CUSTOMER ACKNOWLEDGES RECEIPT OF \\n GOODS AND/OR SERVICES IN THE AMOUNT \\n OF THE TOTAL SHOWN HEREON AND AGREES \\n TO PERFORM THE OBLIGATIONS SET FORTH \\n BY THE CUSTOMER`S AGREEMENT WITH THE \\n ISSUER\\n              APPROVED              \\n\\n                                    \\n                                    \\n\\n            Customer Copy            ","merchantReceipt":"    Automation Merchant - Retail    \\n          980 Hamlin court           \\n          Columbus CA 94089          \\n05/14/2020 23:13:26\\n\\n         CREDIT - AUTH ONLY         \\n\\n  OPERATOR ID : 1254\\nCARD # : **** **** **** 1111\\nCARD TYPE : VISA\\nEntry Mode : MANUAL\\n\\nTRANSACTION ID : 21196709               \\nInvoice number : 125                    \\nAUTH CODE : TAS706\\n--------------------------------------\\nCode         Name                     \\n              Qty                Price\\n--------------------------------------\\n89765        TestProductName          \\n              1       1          $0.01\\n          Discount\\n          [1]testProdu 1%        $0.10\\n          Tax\\n          [1]TestPr 0.01%        $0.01\\n--------------------------------------\\nDiscount                              \\n--------------------------------------\\n[1] testTransDis 0.01%           $0.02\\n\\n--------------------------------------\\nTotal Discount:                  $0.10\\nSubtotal:                       $99.96\\n--------------------------------------\\nTaxes                                 \\n--------------------------------------\\n[1] Sales Tax                   $00.02\\n--------------------------------------\\nTotal Taxes:                    $00.02\\n--------------------------------------\\nTip:                            $00.01\\n--------------------------------------\\nTotal:                          $99.99\\n--------------------------------------\\n\\n\\n\\nSignature :\\n     __________________________     \\n\\n             Jhon Smith             \\n\\n CUSTOMER ACKNOWLEDGES RECEIPT OF \\n GOODS AND/OR SERVICES IN THE AMOUNT \\n OF THE TOTAL SHOWN HEREON AND AGREES \\n TO PERFORM THE OBLIGATIONS SET FORTH \\n BY THE CUSTOMER`S AGREEMENT WITH THE \\n ISSUER\\n              APPROVED              \\n\\n                                    \\n                                    \\n\\n            Merchant Copy            "}}
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionID] is "21196709"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Value of Node [status] as "PASS" has been verified successfully.
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						<font size='3' color='LimeGreen'> <b> Test Case Passed </b></font></color>
+				</td>
+			</tr>
+	</tbody>
+</table>
+					</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<div class="card-title">
+						<div class="node">""TC_ID_110" Message Format as XML"</div> 
+						<div class="status-avatar float-right pass-bg">
+						    <i class="fa fa-check text-white"></i>
+						</div>
+					</div>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Test case ID is :TC_ID_110
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Environment is set as : QA
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Application URL is : http://qa4.tsysacquiring.org:6012/servlets/Transnox_API_server
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						********INFO : XMLMessageProcessor object of IMessageProcessor type has been created
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//deviceID] has been updated to "11050666655501"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionKey] has been updated to "Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionAmount] has been updated to "1000"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Key content-type Value text/xml; charset=iso-8859-1 added to header
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : REST Method being executed :<b>POST</b>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Request sent to Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	<?xml version="1.0" encoding="UTF-8"?>
+<Auth>
+ <deviceID>11050666655501</deviceID>
+ <transactionKey>Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8</transactionKey>
+ <cardDataSource>MANUAL</cardDataSource>
+ <transactionAmount>1000</transactionAmount>
+ <cardNumber>4111111111111111</cardNumber>
+ <expirationDate>1220</expirationDate>
+ <healthCareAccountType>HSA</healthCareAccountType>
+</Auth>
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						*********INFO : Response received from Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	<?xml version="1.0" encoding="UTF-8"?><AuthResponse><status>PASS</status><responseCode>A0000</responseCode><responseMessage>Success</responseMessage><authCode>TAS703</authCode><hostReferenceNumber>013606401782</hostReferenceNumber><hostResponseCode>00</hostResponseCode><taskID>15667407</taskID><transactionID>21196697</transactionID><transactionTimestamp>2020-05-14T23:13:26</transactionTimestamp><transactionAmount>1000</transactionAmount><processedAmount>1000</processedAmount><totalAmount>1000</totalAmount><addressVerificationCode>0</addressVerificationCode><cardType>V</cardType><maskedCardNumber>1111</maskedCardNumber><commercialCard>0</commercialCard><aci>K</aci><cardTransactionIdentifier>000000000087391</cardTransactionIdentifier><customerReceipt>    Automation Merchant - Retail    \n          980 Hamlin court           \n        Columbus CA 94089 USA        \nMID# 110506666555\nMCC# 5999\nStoreID# 5999\n05/14/2020 23:13:26\n\n         CREDIT - AUTH ONLY         \n\nCARD # : **** **** **** 1111\nCARD TYPE : VISA\nHEALTH CARD TYPE :HSA\nEntry Mode : MANUAL\n\nTRANSACTION ID : 21196697               \nInvoice number : 21196697               \nAUTH CODE : TAS703\n\n--------------------------------------\nSubtotal:                       $10.00\n--------------------------------------\nTotal:                          $10.00\n--------------------------------------\n\n\n\n                                    \n\n CUSTOMER ACKNOWLEDGES RECEIPT OF \n GOODS AND/OR SERVICES IN THE AMOUNT \n OF THE TOTAL SHOWN HEREON AND AGREES \n TO PERFORM THE OBLIGATIONS SET FORTH \n BY THE CUSTOMER`S AGREEMENT WITH THE \n ISSUER\n              APPROVED              \n\n                                    \n                                    \n\n            Customer Copy            </customerReceipt><merchantReceipt>    Automation Merchant - Retail    \n          980 Hamlin court           \n        Columbus CA 94089 USA        \nMID# 110506666555\nMCC# 5999\nStoreID# 5999\n05/14/2020 23:13:26\n\n         CREDIT - AUTH ONLY         \n\nCARD # : **** **** **** 1111\nCARD TYPE : VISA\nHEALTH CARD TYPE :HSA\nEntry Mode : MANUAL\n\nTRANSACTION ID : 21196697               \nInvoice number : 21196697               \nAUTH CODE : TAS703\n\n--------------------------------------\nSubtotal:                       $10.00\n--------------------------------------\nTotal:                          $10.00\n--------------------------------------\n\n\n\nSignature :\n     __________________________     \n\n                                    \n\n CUSTOMER ACKNOWLEDGES RECEIPT OF \n GOODS AND/OR SERVICES IN THE AMOUNT \n OF THE TOTAL SHOWN HEREON AND AGREES \n TO PERFORM THE OBLIGATIONS SET FORTH \n BY THE CUSTOMER`S AGREEMENT WITH THE \n ISSUER\n              APPROVED              \n\n                                    \n                                    \n\n            Merchant Copy            </merchantReceipt></AuthResponse>
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionID] is "21196697"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						*********INFO : Value of Node [//status] as "PASS" has been verified successfully.
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						<font size='3' color='LimeGreen'> <b> Test Case Passed </b></font></color>
+				</td>
+			</tr>
+	</tbody>
+</table>
+					</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<div class="card-title">
+						<div class="node">""TC_ID_14" Message Format as XML"</div> 
+						<div class="status-avatar float-right pass-bg">
+						    <i class="fa fa-check text-white"></i>
+						</div>
+					</div>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Test case ID is :TC_ID_14
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Environment is set as : QA
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Application URL is : http://qa4.tsysacquiring.org:6012/servlets/Transnox_API_server
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						********INFO : XMLMessageProcessor object of IMessageProcessor type has been created
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//deviceID] has been updated to "11050666655501"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionKey] has been updated to "Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionAmount] has been updated to "4444"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Key content-type Value text/xml; charset=iso-8859-1 added to header
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : REST Method being executed :<b>POST</b>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Request sent to Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	<?xml version="1.0" encoding="UTF-8"?>
+<Auth>
+ <deviceID>11050666655501</deviceID>
+ <transactionKey>Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8</transactionKey>
+ <cardDataSource>MANUAL</cardDataSource>
+ <transactionAmount>4444</transactionAmount>
+ <cardNumber>4111111111111111</cardNumber>
+ <expirationDate>1220</expirationDate>
+ <healthCareAccountType>HSA</healthCareAccountType>
+</Auth>
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						*********INFO : Response received from Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	<?xml version="1.0" encoding="UTF-8"?><AuthResponse><status>PASS</status><responseCode>A0000</responseCode><responseMessage>Success</responseMessage><authCode>TAS503</authCode><hostReferenceNumber>013606401783</hostReferenceNumber><hostResponseCode>00</hostResponseCode><taskID>15667413</taskID><transactionID>21196703</transactionID><transactionTimestamp>2020-05-14T23:13:26</transactionTimestamp><transactionAmount>4444</transactionAmount><processedAmount>4444</processedAmount><totalAmount>4444</totalAmount><addressVerificationCode>0</addressVerificationCode><cardType>V</cardType><maskedCardNumber>1111</maskedCardNumber><commercialCard>0</commercialCard><aci>K</aci><cardTransactionIdentifier>000000000087401</cardTransactionIdentifier><customerReceipt>    Automation Merchant - Retail    \n          980 Hamlin court           \n        Columbus CA 94089 USA        \nMID# 110506666555\nMCC# 5999\nStoreID# 5999\n05/14/2020 23:13:26\n\n         CREDIT - AUTH ONLY         \n\nCARD # : **** **** **** 1111\nCARD TYPE : VISA\nHEALTH CARD TYPE :HSA\nEntry Mode : MANUAL\n\nTRANSACTION ID : 21196703               \nInvoice number : 21196703               \nAUTH CODE : TAS503\n\n--------------------------------------\nSubtotal:                       $44.44\n--------------------------------------\nTotal:                          $44.44\n--------------------------------------\n\n\n\n                                    \n\n CUSTOMER ACKNOWLEDGES RECEIPT OF \n GOODS AND/OR SERVICES IN THE AMOUNT \n OF THE TOTAL SHOWN HEREON AND AGREES \n TO PERFORM THE OBLIGATIONS SET FORTH \n BY THE CUSTOMER`S AGREEMENT WITH THE \n ISSUER\n              APPROVED              \n\n                                    \n                                    \n\n            Customer Copy            </customerReceipt><merchantReceipt>    Automation Merchant - Retail    \n          980 Hamlin court           \n        Columbus CA 94089 USA        \nMID# 110506666555\nMCC# 5999\nStoreID# 5999\n05/14/2020 23:13:26\n\n         CREDIT - AUTH ONLY         \n\nCARD # : **** **** **** 1111\nCARD TYPE : VISA\nHEALTH CARD TYPE :HSA\nEntry Mode : MANUAL\n\nTRANSACTION ID : 21196703               \nInvoice number : 21196703               \nAUTH CODE : TAS503\n\n--------------------------------------\nSubtotal:                       $44.44\n--------------------------------------\nTotal:                          $44.44\n--------------------------------------\n\n\n\nSignature :\n     __________________________     \n\n                                    \n\n CUSTOMER ACKNOWLEDGES RECEIPT OF \n GOODS AND/OR SERVICES IN THE AMOUNT \n OF THE TOTAL SHOWN HEREON AND AGREES \n TO PERFORM THE OBLIGATIONS SET FORTH \n BY THE CUSTOMER`S AGREEMENT WITH THE \n ISSUER\n              APPROVED              \n\n                                    \n                                    \n\n            Merchant Copy            </merchantReceipt></AuthResponse>
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionID] is "21196703"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						*********INFO : Value of Node [//status] as "PASS" has been verified successfully.
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>11:43:27 AM</td>
+				<td>
+						<font size='3' color='LimeGreen'> <b> Test Case Passed </b></font></color>
+				</td>
+			</tr>
+	</tbody>
+</table>
+					</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<div class="card-title">
+						<div class="node">""TC_ID_13" Message Format as JSON"</div> 
+						<div class="status-avatar float-right pass-bg">
+						    <i class="fa fa-check text-white"></i>
+						</div>
+					</div>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Test case ID is :TC_ID_13
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Environment is set as : QA
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Application URL is : http://qa4.tsysacquiring.org:6012/servlets/Transnox_API_server
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						********INFO : JsonMessageProcessor object of IMessageProcessor type has been created
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//deviceID] has been updated to "11050666655501"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionKey] has been updated to "Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionAmount] has been updated to "3333"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Key content-type Value text/xml; charset=iso-8859-1 added to header
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : REST Method being executed :<b>POST</b>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Request sent to Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	{"Auth":{"deviceID":"11050666655501","transactionKey":"Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8","cardDataSource":"MANUAL","transactionAmount":"80","tip":"1","salesTax":"2","currencyCode":"USD","cardNumber":"4111111111111111","expirationDate":"1212","cvv2":"999","cardHolderName":"Jhon Smith","addressLine1":"a","zip":"12547","transactionMID":"000000000000","externalReferenceID":"12569","operatorID":"1254","orderNumber":"125","tokenRequired":"Y","notifyEmailID":"ACQ-TransITQAAlerts@tsysacquring.org","firstName":"Abhishek","lastName":"Shrivastav","transDiscountDetails":{"transTotalDiscountAmount":"10","transDiscount":{"transDiscountName":"testTransDiscount1","transDiscountAmount":"2","transDiscountPercentage":"0.01"}},"productDetails":{"productCode":"89765","productName":"TestProductName","price":"1","quantity":"1","measurementUnit":"1","productDiscountDetails":{"productDiscountName":"testProductDiscountName1","productDiscountAmount":"10","productDiscountPercentage":"1","productDiscountType":"a"},"productTaxDetails":{"productTaxName":"TestProductTaxName01","productTaxAmount":"1","productTaxPercentage":"0.01"}},"developerID":"00"}}
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:29 AM</td>
+				<td>
+						*********INFO : Response received from Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:29 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	{"AuthResponse":{"status":"PASS","responseCode":"A0000","responseMessage":"Success","authCode":"TAS707","hostReferenceNumber":"013606401790","hostResponseCode":"00","taskID":"15667425","transactionID":"21196715","transactionTimestamp":"2020-05-14T23:13:27","transactionAmount":"80","processedAmount":"80","totalAmount":"80","tip":"1","salesTax":"2","addressVerificationCode":"N","cvvVerificationCode":"M","cardType":"V","maskedCardNumber":"1111","token":"xZI6fz777h521111","expirationDate":"122012","commercialCard":"0","aci":"K","cardTransactionIdentifier":"000000000087395","firstName":"Abhishek","lastName":"Shrivastav","customerReceipt":"    Automation Merchant - Retail    \\n          980 Hamlin court           \\n          Columbus CA 94089          \\n05/14/2020 23:13:27\\n\\n         CREDIT - AUTH ONLY         \\n\\n  OPERATOR ID : 1254\\nCARD # : **** **** **** 1111\\nCARD TYPE : VISA\\nEntry Mode : MANUAL\\n\\nTRANSACTION ID : 21196715               \\nInvoice number : 125                    \\nAUTH CODE : TAS707\\n--------------------------------------\\nCode         Name                     \\n              Qty                Price\\n--------------------------------------\\n89765        TestProductName          \\n              1       1          $0.01\\n          Discount\\n          [1]testProdu 1%        $0.10\\n          Tax\\n          [1]TestPr 0.01%        $0.01\\n--------------------------------------\\nDiscount                              \\n--------------------------------------\\n[1] testTransDis 0.01%           $0.02\\n\\n--------------------------------------\\nTotal Discount:                  $0.10\\nSubtotal:                       $00.77\\n--------------------------------------\\nTaxes                                 \\n--------------------------------------\\n[1] Sales Tax                   $00.02\\n--------------------------------------\\nTotal Taxes:                    $00.02\\n--------------------------------------\\nTip:                            $00.01\\n--------------------------------------\\nTotal:                          $00.80\\n--------------------------------------\\n\\n\\n\\n             Jhon Smith             \\n\\n CUSTOMER ACKNOWLEDGES RECEIPT OF \\n GOODS AND/OR SERVICES IN THE AMOUNT \\n OF THE TOTAL SHOWN HEREON AND AGREES \\n TO PERFORM THE OBLIGATIONS SET FORTH \\n BY THE CUSTOMER`S AGREEMENT WITH THE \\n ISSUER\\n              APPROVED              \\n\\n                                    \\n                                    \\n\\n            Customer Copy            ","merchantReceipt":"    Automation Merchant - Retail    \\n          980 Hamlin court           \\n          Columbus CA 94089          \\n05/14/2020 23:13:27\\n\\n         CREDIT - AUTH ONLY         \\n\\n  OPERATOR ID : 1254\\nCARD # : **** **** **** 1111\\nCARD TYPE : VISA\\nEntry Mode : MANUAL\\n\\nTRANSACTION ID : 21196715               \\nInvoice number : 125                    \\nAUTH CODE : TAS707\\n--------------------------------------\\nCode         Name                     \\n              Qty                Price\\n--------------------------------------\\n89765        TestProductName          \\n              1       1          $0.01\\n          Discount\\n          [1]testProdu 1%        $0.10\\n          Tax\\n          [1]TestPr 0.01%        $0.01\\n--------------------------------------\\nDiscount                              \\n--------------------------------------\\n[1] testTransDis 0.01%           $0.02\\n\\n--------------------------------------\\nTotal Discount:                  $0.10\\nSubtotal:                       $00.77\\n--------------------------------------\\nTaxes                                 \\n--------------------------------------\\n[1] Sales Tax                   $00.02\\n--------------------------------------\\nTotal Taxes:                    $00.02\\n--------------------------------------\\nTip:                            $00.01\\n--------------------------------------\\nTotal:                          $00.80\\n--------------------------------------\\n\\n\\n\\nSignature :\\n     __________________________     \\n\\n             Jhon Smith             \\n\\n CUSTOMER ACKNOWLEDGES RECEIPT OF \\n GOODS AND/OR SERVICES IN THE AMOUNT \\n OF THE TOTAL SHOWN HEREON AND AGREES \\n TO PERFORM THE OBLIGATIONS SET FORTH \\n BY THE CUSTOMER`S AGREEMENT WITH THE \\n ISSUER\\n              APPROVED              \\n\\n                                    \\n                                    \\n\\n            Merchant Copy            "}}
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:29 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionID] is "21196715"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:29 AM</td>
+				<td>
+						*********INFO : Value of Node [status] as "PASS" has been verified successfully.
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>11:43:29 AM</td>
+				<td>
+						<font size='3' color='LimeGreen'> <b> Test Case Passed </b></font></color>
+				</td>
+			</tr>
+	</tbody>
+</table>
+					</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<div class="card-title">
+						<div class="node">""TC_ID_12" Message Format as XML"</div> 
+						<div class="status-avatar float-right pass-bg">
+						    <i class="fa fa-check text-white"></i>
+						</div>
+					</div>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Test case ID is :TC_ID_12
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Environment is set as : QA
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Application URL is : http://qa4.tsysacquiring.org:6012/servlets/Transnox_API_server
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						********INFO : XMLMessageProcessor object of IMessageProcessor type has been created
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//deviceID] has been updated to "11050666655501"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionKey] has been updated to "Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionAmount] has been updated to "2222"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Key content-type Value text/xml; charset=iso-8859-1 added to header
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : REST Method being executed :<b>POST</b>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Request sent to Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	<?xml version="1.0" encoding="UTF-8"?>
+<Auth>
+ <deviceID>11050666655501</deviceID>
+ <transactionKey>Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8</transactionKey>
+ <cardDataSource>MANUAL</cardDataSource>
+ <transactionAmount>2222</transactionAmount>
+ <cardNumber>4111111111111111</cardNumber>
+ <expirationDate>1220</expirationDate>
+ <healthCareAccountType>HSA</healthCareAccountType>
+</Auth>
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Response received from Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	<?xml version="1.0" encoding="UTF-8"?><AuthResponse><status>PASS</status><responseCode>A0000</responseCode><responseMessage>Success</responseMessage><authCode>TAS504</authCode><hostReferenceNumber>013606401785</hostReferenceNumber><hostResponseCode>00</hostResponseCode><taskID>15667411</taskID><transactionID>21196701</transactionID><transactionTimestamp>2020-05-14T23:13:26</transactionTimestamp><transactionAmount>2222</transactionAmount><processedAmount>2222</processedAmount><totalAmount>2222</totalAmount><addressVerificationCode>0</addressVerificationCode><cardType>V</cardType><maskedCardNumber>1111</maskedCardNumber><commercialCard>0</commercialCard><aci>K</aci><cardTransactionIdentifier>000000000087402</cardTransactionIdentifier><customerReceipt>    Automation Merchant - Retail    \n          980 Hamlin court           \n        Columbus CA 94089 USA        \nMID# 110506666555\nMCC# 5999\nStoreID# 5999\n05/14/2020 23:13:26\n\n         CREDIT - AUTH ONLY         \n\nCARD # : **** **** **** 1111\nCARD TYPE : VISA\nHEALTH CARD TYPE :HSA\nEntry Mode : MANUAL\n\nTRANSACTION ID : 21196701               \nInvoice number : 21196701               \nAUTH CODE : TAS504\n\n--------------------------------------\nSubtotal:                       $22.22\n--------------------------------------\nTotal:                          $22.22\n--------------------------------------\n\n\n\n                                    \n\n CUSTOMER ACKNOWLEDGES RECEIPT OF \n GOODS AND/OR SERVICES IN THE AMOUNT \n OF THE TOTAL SHOWN HEREON AND AGREES \n TO PERFORM THE OBLIGATIONS SET FORTH \n BY THE CUSTOMER`S AGREEMENT WITH THE \n ISSUER\n              APPROVED              \n\n                                    \n                                    \n\n            Customer Copy            </customerReceipt><merchantReceipt>    Automation Merchant - Retail    \n          980 Hamlin court           \n        Columbus CA 94089 USA        \nMID# 110506666555\nMCC# 5999\nStoreID# 5999\n05/14/2020 23:13:26\n\n         CREDIT - AUTH ONLY         \n\nCARD # : **** **** **** 1111\nCARD TYPE : VISA\nHEALTH CARD TYPE :HSA\nEntry Mode : MANUAL\n\nTRANSACTION ID : 21196701               \nInvoice number : 21196701               \nAUTH CODE : TAS504\n\n--------------------------------------\nSubtotal:                       $22.22\n--------------------------------------\nTotal:                          $22.22\n--------------------------------------\n\n\n\nSignature :\n     __________________________     \n\n                                    \n\n CUSTOMER ACKNOWLEDGES RECEIPT OF \n GOODS AND/OR SERVICES IN THE AMOUNT \n OF THE TOTAL SHOWN HEREON AND AGREES \n TO PERFORM THE OBLIGATIONS SET FORTH \n BY THE CUSTOMER`S AGREEMENT WITH THE \n ISSUER\n              APPROVED              \n\n                                    \n                                    \n\n            Merchant Copy            </merchantReceipt></AuthResponse>
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionID] is "21196701"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Value of Node [//status] as "PASS" has been verified successfully.
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						<font size='3' color='LimeGreen'> <b> Test Case Passed </b></font></color>
+				</td>
+			</tr>
+	</tbody>
+</table>
+					</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<div class="card-title">
+						<div class="node">""TC_ID_15" Message Format as JSON"</div> 
+						<div class="status-avatar float-right pass-bg">
+						    <i class="fa fa-check text-white"></i>
+						</div>
+					</div>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Test case ID is :TC_ID_15
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Environment is set as : QA
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Application URL is : http://qa4.tsysacquiring.org:6012/servlets/Transnox_API_server
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						********INFO : JsonMessageProcessor object of IMessageProcessor type has been created
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//deviceID] has been updated to "11050666655501"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionKey] has been updated to "Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionAmount] has been updated to "5555"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Key content-type Value text/xml; charset=iso-8859-1 added to header
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : REST Method being executed :<b>POST</b>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Request sent to Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	{"Auth":{"deviceID":"11050666655501","transactionKey":"Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8","cardDataSource":"MANUAL","transactionAmount":"5555","tip":"1","salesTax":"2","currencyCode":"USD","cardNumber":"4111111111111111","expirationDate":"1212","cvv2":"999","cardHolderName":"Jhon Smith","addressLine1":"a","zip":"12547","transactionMID":"000000000000","externalReferenceID":"12569","operatorID":"1254","orderNumber":"125","tokenRequired":"Y","notifyEmailID":"ACQ-TransITQAAlerts@tsysacquring.org","firstName":"Abhishek","lastName":"Shrivastav","transDiscountDetails":{"transTotalDiscountAmount":"10","transDiscount":{"transDiscountName":"testTransDiscount1","transDiscountAmount":"2","transDiscountPercentage":"0.01"}},"productDetails":{"productCode":"89765","productName":"TestProductName","price":"1","quantity":"1","measurementUnit":"1","productDiscountDetails":{"productDiscountName":"testProductDiscountName1","productDiscountAmount":"10","productDiscountPercentage":"1","productDiscountType":"a"},"productTaxDetails":{"productTaxName":"TestProductTaxName01","productTaxAmount":"1","productTaxPercentage":"0.01"}},"developerID":"00"}}
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Response received from Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	{"AuthResponse":{"status":"PASS","responseCode":"A0000","responseMessage":"Success","authCode":"TAS506","hostReferenceNumber":"013606401789","hostResponseCode":"00","taskID":"15667423","transactionID":"21196713","transactionTimestamp":"2020-05-14T23:13:27","transactionAmount":"5555","processedAmount":"5555","totalAmount":"5555","tip":"1","salesTax":"2","addressVerificationCode":"N","cvvVerificationCode":"M","cardType":"V","maskedCardNumber":"1111","token":"xZI6fz777h521111","expirationDate":"122012","commercialCard":"0","aci":"K","cardTransactionIdentifier":"000000000087404","firstName":"Abhishek","lastName":"Shrivastav","customerReceipt":"    Automation Merchant - Retail    \\n          980 Hamlin court           \\n          Columbus CA 94089          \\n05/14/2020 23:13:27\\n\\n         CREDIT - AUTH ONLY         \\n\\n  OPERATOR ID : 1254\\nCARD # : **** **** **** 1111\\nCARD TYPE : VISA\\nEntry Mode : MANUAL\\n\\nTRANSACTION ID : 21196713               \\nInvoice number : 125                    \\nAUTH CODE : TAS506\\n--------------------------------------\\nCode         Name                     \\n              Qty                Price\\n--------------------------------------\\n89765        TestProductName          \\n              1       1          $0.01\\n          Discount\\n          [1]testProdu 1%        $0.10\\n          Tax\\n          [1]TestPr 0.01%        $0.01\\n--------------------------------------\\nDiscount                              \\n--------------------------------------\\n[1] testTransDis 0.01%           $0.02\\n\\n--------------------------------------\\nTotal Discount:                  $0.10\\nSubtotal:                       $55.52\\n--------------------------------------\\nTaxes                                 \\n--------------------------------------\\n[1] Sales Tax                   $00.02\\n--------------------------------------\\nTotal Taxes:                    $00.02\\n--------------------------------------\\nTip:                            $00.01\\n--------------------------------------\\nTotal:                          $55.55\\n--------------------------------------\\n\\n\\n\\n             Jhon Smith             \\n\\n CUSTOMER ACKNOWLEDGES RECEIPT OF \\n GOODS AND/OR SERVICES IN THE AMOUNT \\n OF THE TOTAL SHOWN HEREON AND AGREES \\n TO PERFORM THE OBLIGATIONS SET FORTH \\n BY THE CUSTOMER`S AGREEMENT WITH THE \\n ISSUER\\n              APPROVED              \\n\\n                                    \\n                                    \\n\\n            Customer Copy            ","merchantReceipt":"    Automation Merchant - Retail    \\n          980 Hamlin court           \\n          Columbus CA 94089          \\n05/14/2020 23:13:27\\n\\n         CREDIT - AUTH ONLY         \\n\\n  OPERATOR ID : 1254\\nCARD # : **** **** **** 1111\\nCARD TYPE : VISA\\nEntry Mode : MANUAL\\n\\nTRANSACTION ID : 21196713               \\nInvoice number : 125                    \\nAUTH CODE : TAS506\\n--------------------------------------\\nCode         Name                     \\n              Qty                Price\\n--------------------------------------\\n89765        TestProductName          \\n              1       1          $0.01\\n          Discount\\n          [1]testProdu 1%        $0.10\\n          Tax\\n          [1]TestPr 0.01%        $0.01\\n--------------------------------------\\nDiscount                              \\n--------------------------------------\\n[1] testTransDis 0.01%           $0.02\\n\\n--------------------------------------\\nTotal Discount:                  $0.10\\nSubtotal:                       $55.52\\n--------------------------------------\\nTaxes                                 \\n--------------------------------------\\n[1] Sales Tax                   $00.02\\n--------------------------------------\\nTotal Taxes:                    $00.02\\n--------------------------------------\\nTip:                            $00.01\\n--------------------------------------\\nTotal:                          $55.55\\n--------------------------------------\\n\\n\\n\\nSignature :\\n     __________________________     \\n\\n             Jhon Smith             \\n\\n CUSTOMER ACKNOWLEDGES RECEIPT OF \\n GOODS AND/OR SERVICES IN THE AMOUNT \\n OF THE TOTAL SHOWN HEREON AND AGREES \\n TO PERFORM THE OBLIGATIONS SET FORTH \\n BY THE CUSTOMER`S AGREEMENT WITH THE \\n ISSUER\\n              APPROVED              \\n\\n                                    \\n                                    \\n\\n            Merchant Copy            "}}
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionID] is "21196713"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Value of Node [status] as "PASS" has been verified successfully.
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						<font size='3' color='LimeGreen'> <b> Test Case Passed </b></font></color>
+				</td>
+			</tr>
+	</tbody>
+</table>
+					</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<div class="card-title">
+						<div class="node">""TC_ID_17" Message Format as JSON"</div> 
+						<div class="status-avatar float-right pass-bg">
+						    <i class="fa fa-check text-white"></i>
+						</div>
+					</div>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Test case ID is :TC_ID_17
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Environment is set as : QA
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Application URL is : http://qa4.tsysacquiring.org:6012/servlets/Transnox_API_server
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						********INFO : JsonMessageProcessor object of IMessageProcessor type has been created
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//deviceID] has been updated to "11050666655501"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionKey] has been updated to "Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionAmount] has been updated to "7777"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Key content-type Value text/xml; charset=iso-8859-1 added to header
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : REST Method being executed :<b>POST</b>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						*********INFO : Request sent to Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:24 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	{"Auth":{"deviceID":"11050666655501","transactionKey":"Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8","cardDataSource":"MANUAL","transactionAmount":"7777","tip":"1","salesTax":"2","currencyCode":"USD","cardNumber":"4111111111111111","expirationDate":"1212","cvv2":"999","cardHolderName":"Jhon Smith","addressLine1":"a","zip":"12547","transactionMID":"000000000000","externalReferenceID":"12569","operatorID":"1254","orderNumber":"125","tokenRequired":"Y","notifyEmailID":"ACQ-TransITQAAlerts@tsysacquring.org","firstName":"Abhishek","lastName":"Shrivastav","transDiscountDetails":{"transTotalDiscountAmount":"10","transDiscount":{"transDiscountName":"testTransDiscount1","transDiscountAmount":"2","transDiscountPercentage":"0.01"}},"productDetails":{"productCode":"89765","productName":"TestProductName","price":"1","quantity":"1","measurementUnit":"1","productDiscountDetails":{"productDiscountName":"testProductDiscountName1","productDiscountAmount":"10","productDiscountPercentage":"1","productDiscountType":"a"},"productTaxDetails":{"productTaxName":"TestProductTaxName01","productTaxAmount":"1","productTaxPercentage":"0.01"}},"developerID":"00"}}
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Response received from Server :
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						<textarea readonly class='code-block'>
+	{"AuthResponse":{"status":"PASS","responseCode":"A0000","responseMessage":"Success","authCode":"TAS505","hostReferenceNumber":"013606401787","hostResponseCode":"00","taskID":"15667419","transactionID":"21196711","transactionTimestamp":"2020-05-14T23:13:26","transactionAmount":"7777","processedAmount":"7777","totalAmount":"7777","tip":"1","salesTax":"2","addressVerificationCode":"N","cvvVerificationCode":"M","cardType":"V","maskedCardNumber":"1111","token":"xZI6fz777h521111","expirationDate":"122012","commercialCard":"0","aci":"K","cardTransactionIdentifier":"000000000087403","firstName":"Abhishek","lastName":"Shrivastav","customerReceipt":"    Automation Merchant - Retail    \\n          980 Hamlin court           \\n          Columbus CA 94089          \\n05/14/2020 23:13:26\\n\\n         CREDIT - AUTH ONLY         \\n\\n  OPERATOR ID : 1254\\nCARD # : **** **** **** 1111\\nCARD TYPE : VISA\\nEntry Mode : MANUAL\\n\\nTRANSACTION ID : 21196711               \\nInvoice number : 125                    \\nAUTH CODE : TAS505\\n--------------------------------------\\nCode         Name                     \\n              Qty                Price\\n--------------------------------------\\n89765        TestProductName          \\n              1       1          $0.01\\n          Discount\\n          [1]testProdu 1%        $0.10\\n          Tax\\n          [1]TestPr 0.01%        $0.01\\n--------------------------------------\\nDiscount                              \\n--------------------------------------\\n[1] testTransDis 0.01%           $0.02\\n\\n--------------------------------------\\nTotal Discount:                  $0.10\\nSubtotal:                       $77.74\\n--------------------------------------\\nTaxes                                 \\n--------------------------------------\\n[1] Sales Tax                   $00.02\\n--------------------------------------\\nTotal Taxes:                    $00.02\\n--------------------------------------\\nTip:                            $00.01\\n--------------------------------------\\nTotal:                          $77.77\\n--------------------------------------\\n\\n\\n\\n             Jhon Smith             \\n\\n CUSTOMER ACKNOWLEDGES RECEIPT OF \\n GOODS AND/OR SERVICES IN THE AMOUNT \\n OF THE TOTAL SHOWN HEREON AND AGREES \\n TO PERFORM THE OBLIGATIONS SET FORTH \\n BY THE CUSTOMER`S AGREEMENT WITH THE \\n ISSUER\\n              APPROVED              \\n\\n                                    \\n                                    \\n\\n            Customer Copy            ","merchantReceipt":"    Automation Merchant - Retail    \\n          980 Hamlin court           \\n          Columbus CA 94089          \\n05/14/2020 23:13:26\\n\\n         CREDIT - AUTH ONLY         \\n\\n  OPERATOR ID : 1254\\nCARD # : **** **** **** 1111\\nCARD TYPE : VISA\\nEntry Mode : MANUAL\\n\\nTRANSACTION ID : 21196711               \\nInvoice number : 125                    \\nAUTH CODE : TAS505\\n--------------------------------------\\nCode         Name                     \\n              Qty                Price\\n--------------------------------------\\n89765        TestProductName          \\n              1       1          $0.01\\n          Discount\\n          [1]testProdu 1%        $0.10\\n          Tax\\n          [1]TestPr 0.01%        $0.01\\n--------------------------------------\\nDiscount                              \\n--------------------------------------\\n[1] testTransDis 0.01%           $0.02\\n\\n--------------------------------------\\nTotal Discount:                  $0.10\\nSubtotal:                       $77.74\\n--------------------------------------\\nTaxes                                 \\n--------------------------------------\\n[1] Sales Tax                   $00.02\\n--------------------------------------\\nTotal Taxes:                    $00.02\\n--------------------------------------\\nTip:                            $00.01\\n--------------------------------------\\nTotal:                          $77.77\\n--------------------------------------\\n\\n\\n\\nSignature :\\n     __________________________     \\n\\n             Jhon Smith             \\n\\n CUSTOMER ACKNOWLEDGES RECEIPT OF \\n GOODS AND/OR SERVICES IN THE AMOUNT \\n OF THE TOTAL SHOWN HEREON AND AGREES \\n TO PERFORM THE OBLIGATIONS SET FORTH \\n BY THE CUSTOMER`S AGREEMENT WITH THE \\n ISSUER\\n              APPROVED              \\n\\n                                    \\n                                    \\n\\n            Merchant Copy            "}}
+</textarea>
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Value of Node [//transactionID] is "21196711"
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						*********INFO : Value of Node [status] as "PASS" has been verified successfully.
+				</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>11:43:28 AM</td>
+				<td>
+						<font size='3' color='LimeGreen'> <b> Test Case Passed </b></font></color>
+				</td>
+			</tr>
+	</tbody>
+</table>
+					</div>
+				</div>
+			</div>
+	</div>
+</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+	<div class="test-content scrollable">
+		<div class="test-content-tools">
+			<ul>
+				<li>
+					<a class="back-to-test" href="javascript:void(0)">
+					<i class="fa fa-arrow-left"></i>
+					</a>
+				</li>
+			</ul>
+		</div>
+		<div class="test-content-detail">
+			<div class="detail-body"></div>
+		</div>
+	</div>
+</div>                    <!-- dashboard -->
+<div class="container-fluid p-4 dashboard-view">
+	<div class="row">
+		<div class="col-sm-12 col-md-4">
+			<div class="card">
+				<div class="card-header">
+					<h6 class="card-title">Tests</h6>
+				</div>
+				<div class="card-body">
+					<div class="">
+						<canvas id='parent-analysis' width='115' height='90'></canvas>
+					</div>
+				</div>
+				<div class="card-footer">
+					<div><small data-tooltip='100%'>
+						<b>1</b> tests passed
+						</small>
+					</div>
+					<div>
+						<small data-tooltip='0%'><b>0</b> tests failed, 
+						<b>0</b> skipped, <b data-tooltip='0%'>0</b> others
+						</small>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-12 col-md-4">
+			<div class="card">
+				<div class="card-header">
+					<h6 class="card-title">Steps</h6>
+				</div>
+				<div class="card-body">
+					<div class="">
+						<canvas id='child-analysis' width='115' height='90'></canvas>
+					</div>
+				</div>
+				<div class="card-footer">
+					<div><small data-tooltip='100%'><b>10</b> steps passed</small></div>
+					<div>
+						<small data-tooltip='0%'><b>0</b> steps failed, 
+						<b>0</b> skipped, <b data-tooltip='0%'>0</b> others
+						</small>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-12 col-md-4">
+			<div class="card">
+				<div class="card-header">
+					<h6 class="card-title">Log events</h6>
+				</div>
+				<div class="card-body">
+					<div class="">
+						<canvas id='events-analysis' width='115' height='90'></canvas>
+					</div>
+				</div>
+				<div class="card-footer">
+					<div><small data-tooltip='6.25%'><b>10</b> events passed</small></div>
+					<div>
+						<small data-tooltip='0%'><b>0</b> events failed, 
+						<b data-tooltip='93.75%'>150</b> others
+						</small>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-3">
+			<div class="card">
+				<div class="card-body box-height-150">
+					<div class="media justify-content-between">
+						<div class="card-header">
+							<h6 class="card-title">Tests</h6>
+							<h2 class="font-size-28 font-weight-light mt-3">1</h2>
+							<span class="text-semibold text-success font-size-15">
+							<i class="ti-arrow-up font-size-11"></i> 
+							<span>100.00%</span>
+							</span>
+						</div>
+						<div class="align-self-end">
+							<i class="fa fa-align-left font-size-70 opacity-01"></i>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-3">
+			<div class="card">
+				<div class="card-body box-height-150">
+					<div class="media justify-content-between">
+						<div class="card-header">
+							<h6 class="card-title">Steps</h6>
+							<h2 class="font-size-28 font-weight-light mt-3">10</h2>
+							<span class="text-semibold text-success font-size-15">
+							<i class="ti-arrow-up font-size-11"></i> 
+							<span>100.00%</span>
+							</span>
+						</div>
+						<div class="align-self-end">
+							<i class="fa fa-align-left font-size-70 opacity-01"></i>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-3">
+			<div class="card">
+				<div class="card-body box-height-150">
+					<div class="media justify-content-between">
+						<div class="card-header">
+							<h6 class="card-title">Start</h6>
+							<h4 class="font-weight-light mt-4">May 15, 2020 11:43:23 AM</h4>
+							<span class="text-semibold text-success font-size-15">
+						</div>
+						<div class="align-self-end">
+							<i class="fa fa-clock-o font-size-70 text-success opacity-01"></i>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-3">
+			<div class="card">
+				<div class="card-body box-height-150">
+					<div class="media justify-content-between">
+						<div class="card-header">
+							<h6 class="card-title">Duration</h6>
+							<h4 class="font-weight-light mt-4">0h 0m 5s+454ms</h4>
+							<span class="text-semibold font-size-15">
+						</div>
+						<div class="align-self-end">
+							<i class="fa fa-clock-o font-size-70 opacity-01"></i>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-12">
+			<div class="card">
+				<div class="card-header">
+					<h6 class="card-title">Timeline</h6>
+				</div>
+				<div class="card-body">
+					<div class="">
+						<canvas id="timeline" height="120"></canvas>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+	</div>
+</div>
+<script>
+	var statusGroup = {
+	    parentCount: 1,
+		passParent: 1,
+		failParent: 0,
+		fatalParent: 0,
+		errorParent: 0,
+		warningParent: 0,
+		skipParent: 0,
+		exceptionsParent: 0,
+		childCount: 10,
+		passChild: 10,
+		failChild: 0,
+		fatalChild: 0,
+		errorChild: 0,
+		warningChild: 0,
+		skipChild: 0,
+		infoChild: 0,
+		debugChild: 0,
+		exceptionsChild: 0,
+		grandChildCount: 0,
+		passGrandChild: 0,
+		failGrandChild: 0,
+		fatalGrandChild: 0,
+		errorGrandChild: 0,
+		warningGrandChild: 0,
+		skipGrandChild: 0,
+		infoGrandChild: 0,
+		debugGrandChild: 0,
+		exceptionsGrandChild: 0,
+		eventsCount: 160,
+		passEvents: 10,
+		failEvents: 0,
+		fatalEvents: 0,
+		errorEvents: 0,
+		warningEvents: 0,
+		skipEvents: 0,
+		infoEvents: 150,
+		debugEvents: 0,
+		exceptionsEvents: 0
+	};
+</script>
+<script>
+	var timeline = {
+	        ""AUTH"":4.65
+	};
+</script>
+                </div>
+            </div>
+        </div>
+    </div>
+        <script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/spark/js/spark-script.js"></script>
+</body>
+</html>
