@@ -37,12 +37,11 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		String preProcessOperation = "default";
 
 		Map<String, String> keyWordsSwitchCasesMap = new HashMap<>();
-		keyWordsSwitchCasesMap.put("DS-res", "Use Previous Step Response Value");
-		keyWordsSwitchCasesMap.put("{{{RANDOM}}}", "Generate RANDOM Value");
-		keyWordsSwitchCasesMap.put("DS-RANDOM", "Use RANDOM Value");
+		keyWordsSwitchCasesMap.put("RES_", "Use Previous Step Response Value");
+		keyWordsSwitchCasesMap.put("<<<RANDOM_NUMBER", "Generate RANDOM Value");
+		keyWordsSwitchCasesMap.put("REQ-RANDOM", "Use RANDOM Value");
 		keyWordsSwitchCasesMap.put("SysDate", "Use Sysdate");
-		keyWordsSwitchCasesMap.put("DS-SysDate", "Use Previous Step Sysdate value");
-		keyWordsSwitchCasesMap.put("RANDOM_NUMBER", "RANDOM NUMBER");
+		keyWordsSwitchCasesMap.put("REQ-SysDate", "Use Previous Step Sysdate value");
 
 		for (String keyword : keyWordsSwitchCasesMap.keySet()) {
 			if (valueToBeUpdated.contains(keyword)) {
@@ -66,7 +65,7 @@ public class JsonMessageProcessor implements IMessageProcessor {
 			valueToBeUpdated = UtilityFunctions.generateUniqueValue(valueToBeUpdated);
 			String[] splitXpathNodes = preProcessNodeXpath.replace("//", "/").split("/");
 			String nodeName = splitXpathNodes[splitXpathNodes.length - 1];
-			testResponseValueMap.put("DS-RANDOM_" + nodeName, valueToBeUpdated);
+			testResponseValueMap.put("REQ-RANDOM_" + nodeName, valueToBeUpdated);
 			break;
 
 		case "Use RANDOM Value":
@@ -77,17 +76,11 @@ public class JsonMessageProcessor implements IMessageProcessor {
 			valueToBeUpdated = UtilityFunctions.getDateValue(valueToBeUpdated);
 			String[] splitXpathNodes1 = preProcessNodeXpath.replace("//", "/").split("/");
 			String nodeName1 = splitXpathNodes1[splitXpathNodes1.length - 1];
-			testResponseValueMap.put("DS-SysDate_" + nodeName1, valueToBeUpdated);
+			testResponseValueMap.put("REQ-SysDate_" + nodeName1, valueToBeUpdated);
 			break;
 
 		case "Use Previous Step Sysdate value":
 			valueToBeUpdated = testResponseValueMap.get(valueToBeUpdated);
-			break;
-
-		case "RANDOM NUMBER":
-			valueToBeUpdated = valueToBeUpdated.replaceAll("<<<", "").replaceAll(">>>", "");
-			String[] tempArray = valueToBeUpdated.split("_");
-			valueToBeUpdated = UtilityFunctions.generateUniqueNumberOfDigit(new Integer(tempArray[2]));
 			break;
 
 		case "default":
@@ -117,14 +110,9 @@ public class JsonMessageProcessor implements IMessageProcessor {
 	public Map<String, String> applyPostProcessOnTestResponse(String strResponse,
 			Map<String, String> testResponseValueMap, String postProcessNode, String postProcessValue) {
 
-		// CustomApiLogger.logInfo("\n**********INFO : Response:"+strResponse);
 		try {
 			postProcessNodeXpath = postProcessNode;
-			// CustomApiLogger.logInfo("*********INFO : PostProcess Node
-			// Xpath---->"+postProcessNodeXpath);
 			valueToBeStored = JsonFunctions.postProcessJson(strResponse, postProcessNodeXpath);
-			// CustomApiLogger.logInfo("*********INFO :
-			// valueToBeStored---->"+valueToBeStored);
 			testResponseValueMap.put(postProcessValue, valueToBeStored);
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -148,16 +136,14 @@ public class JsonMessageProcessor implements IMessageProcessor {
 
 		boolean testResultFlag = false;
 		assertionNodeXpath = assertionNode;
-		// CustomApiLogger.logInfo("*********INFO : Assertions Node
-		// Xpath---->"+assertionNodeXpath+"\n");
 		valueToBeCompared = assertionValue;
 
 		String assertionOperation = "default";
 
 		Map<String, String> keyWordsSwitchCasesMap = new HashMap<>();
-		keyWordsSwitchCasesMap.put("DS-res", "Verify Previous Step stored Response Value");
-		keyWordsSwitchCasesMap.put("DS-RANDOM", "Verify Randomly Generated Value");
-		keyWordsSwitchCasesMap.put("DS-SysDate", "Verify Previous Step stored Date Value");
+		keyWordsSwitchCasesMap.put("RES_", "Verify Previous Step stored Response Value");
+		keyWordsSwitchCasesMap.put("REQ-RANDOM_", "Verify Randomly Generated Value");
+		keyWordsSwitchCasesMap.put("REQ-SysDate", "Verify Previous Step stored Date Value");
 
 		for (String keyword : keyWordsSwitchCasesMap.keySet()) {
 			if (valueToBeCompared.contains(keyword)) {
