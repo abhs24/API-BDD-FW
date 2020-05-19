@@ -14,9 +14,8 @@ public class ExtentReportTestFactory {
 	private static Map<String, ExtentTest> moduleMap = new HashMap<String, ExtentTest>();
 
 	static {
-		//ExtentSparkReporter htmlReporter = new ExtentSparkReporter("extent.html");
-		ExtentSparkReporter htmlReporter = new ExtentSparkReporter(System.getProperty("user.dir") + "extent.html");
-		htmlReporter.config().setTheme(Theme.DARK);
+		ExtentSparkReporter htmlReporter = new ExtentSparkReporter("extent.html");
+		htmlReporter.config().setTheme(Theme.STANDARD);
 		htmlReporter.config().setDocumentTitle("TransIT API Automation Dashboard");
 		htmlReporter.config().setEncoding("utf-8");
 		htmlReporter.config().setReportName("API Test Results");
