@@ -26,18 +26,16 @@ public class UtilityFunctions {
 	}
 
 	public static String generateUniqueValue(String preProcessValue) {
-
-		String uniqueValue = null;
-		if (preProcessValue.contains("RANDOM")) {
-
-			String[] splitArr = null;
-			splitArr = preProcessValue.split("&");
-			Random rand = new Random();
-			int randomNum = rand.nextInt(900000) + 100000;
-			uniqueValue = splitArr[0] + randomNum;
-		}
-
-		return uniqueValue;
+		
+		String randomPreProcessValue = null;
+		randomPreProcessValue=preProcessValue.replaceAll("RANDOM_NUMBER", "").replaceAll("<<<", "").replaceAll(">>>", "");
+		String[] tempArray = randomPreProcessValue.split("_");
+		
+		String preProcessPart1= tempArray[0];
+		String preProcessPart2= generateUniqueNumberOfDigit(tempArray[1]);
+		
+		randomPreProcessValue =preProcessPart1+preProcessPart2;
+		return randomPreProcessValue;
 	}
 
 	public static String getDateValue(String preProcessValue) {
@@ -97,10 +95,11 @@ public class UtilityFunctions {
 		return Integer.parseInt(seconds) * 1000;
 	}
 
-	public static String generateUniqueNumberOfDigit(Integer lengthOfRandomNumber) {
+	public static String generateUniqueNumberOfDigit(String lengthOfRandomNumber) {
+		
 		String randomNumber = "";
 		randomNumber = ("" + System.currentTimeMillis() + "" + System.currentTimeMillis());
-		randomNumber = randomNumber.substring(randomNumber.length() - lengthOfRandomNumber, randomNumber.length());
+		randomNumber = randomNumber.substring(randomNumber.length() - Integer.parseInt(lengthOfRandomNumber), randomNumber.length());
 		return randomNumber;
 	}
 
@@ -150,7 +149,7 @@ public class UtilityFunctions {
 
 	public static String getTemplateRequestFromReqPath(String templateName, String requestFormat, String messageName) {
 
-		String requestPath = PropertyHolder.generalProperties.getProperty("REQUEST_PATH") + "/" + requestFormat + "/"
+		String requestPath = PropertyHolder.generalProperties.getProperty("application.request.template.path") + "/" + requestFormat + "/"
 				+ templateName;
 		String templateRequest = null;
 		if (requestFormat.equalsIgnoreCase("XML")) {

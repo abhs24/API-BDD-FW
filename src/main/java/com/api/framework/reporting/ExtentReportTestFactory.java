@@ -1,6 +1,7 @@
 package com.api.framework.reporting;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.testng.IInvokedMethod;
 import com.aventstack.extentreports.ExtentReports;
@@ -14,9 +15,8 @@ public class ExtentReportTestFactory {
 	private static Map<String, ExtentTest> moduleMap = new HashMap<String, ExtentTest>();
 
 	static {
-		//ExtentSparkReporter htmlReporter = new ExtentSparkReporter("extent.html");
-		ExtentSparkReporter htmlReporter = new ExtentSparkReporter(System.getProperty("user.dir") + "extent.html");
-		htmlReporter.config().setTheme(Theme.DARK);
+		ExtentSparkReporter htmlReporter = new ExtentSparkReporter("extent.html");
+		htmlReporter.config().setTheme(Theme.STANDARD);
 		htmlReporter.config().setDocumentTitle("TransIT API Automation Dashboard");
 		htmlReporter.config().setEncoding("utf-8");
 		htmlReporter.config().setReportName("API Test Results");
@@ -52,4 +52,32 @@ public class ExtentReportTestFactory {
 	synchronized public static ExtentTest getTest() {
 		return extentTest.get();
 	}
+	
+	synchronized public static void assignTestCategories(List<String> tags) {
+		for(String category:tags)
+		{
+			getTest().assignCategory(category);
+		}
+	}
+	
+	synchronized public static void assignTestCategory(String category) {
+			getTest().assignCategory(category);
+	}
+	
+//	synchronized public static void assignCategory(List<PickleStep> steps)
+//	{
+//		for(PickleStep step:steps)
+//		{
+//			if(step.getText().contains("Group is "))
+//			{
+//				String categories=step.getText().replaceAll("Group is ", "").replaceAll("\"", "").replaceAll("'", "");
+//				String [] arrCategories=categories.split(",");			
+//				for (String category : arrCategories ){
+//					ExtentManager.getExtentTest().assignCategory(category.trim());
+//				}
+//				return;
+//			}
+//		}
+//		ExtentManager.getExtentTest().assignCategory("NoCategory");
+//	}
 }

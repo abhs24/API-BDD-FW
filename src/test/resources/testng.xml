@@ -3,11 +3,21 @@
 <listeners>
  	<listener class-name="com.api.framework.listeners.ApiTestListener"></listener>
  </listeners>
- <parameter name="featureFilePath" value="src/test/resources/features/TransIT_Test.feature" />
- <parameter name="glueCodePackageName" value="com.api.framework.test.stepDefs" />
+<parameter name="featureFilePath" value="src/test/resources/features/Template.feature" /><!--  Mandatory : Run specific feature file -->
+<!-- <parameter name="featureFilePath" value="src/test/resources/features/"/>   Mandatory : Folder of feature file -->
+<parameter name="glueCodePackageName" value="com.api.framework.test.stepDefs"/> <!--  Mandatory : Folder of Step Definitions of features -->
+ <parameter name="tagsToExecute" value=""/>
+<!-- Mandatory value can be {
+								<parameter name="tagsToExecute" value=""> //ignore tags
+								<parameter name="tagsToExecute" value="@High or @SanityTest">
+								<parameter name="tagsToExecute" value="@High and @SanityTest">
+								<parameter name="tagsToExecute" value="@High">
+							} 
+-->
   <test name="Test">
     <classes>
       <class name="com.api.framework.runner.ParallelTestRunner" />
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->
+
