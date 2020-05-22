@@ -16,10 +16,15 @@ public class BaseRunner {
 
 	public TestNGCucumberRunner cucumberRunner;
 
-	@Parameters({ "featureFilePath", "glueCodePackageName" })
+	@Parameters({ "featureFilePath", "glueCodePackageName", "tagsToExecute" })
 	@BeforeSuite
-	public void beforeSuite(String featureFilePath, String glueCodePackageName) {
-		System.setProperty("cucumber.options", featureFilePath + " --glue " + glueCodePackageName + " ");
+	public void beforeSuite(String featureFilePath, String glueCodePackageName, String tagsToExecute) {
+		String tagToIncludeCommandOption = tagsToExecute.trim() != "" && tagsToExecute != null
+				? " --tags \"" + tagsToExecute + "\""
+				: "";
+		System.out.println("********* tagExclue command" + tagToIncludeCommandOption);
+		System.setProperty("cucumber.options",
+				featureFilePath + " --glue " + glueCodePackageName + " " + tagToIncludeCommandOption);
 		cucumberRunner = new TestNGCucumberRunner(this.getClass());
 		PropertyHolder.loadGeneralConfig();
 	}

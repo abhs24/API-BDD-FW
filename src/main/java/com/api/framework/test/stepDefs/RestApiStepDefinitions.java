@@ -36,7 +36,7 @@ public class RestApiStepDefinitions {
 
 		String ENVIRONMENT = PropertyHolder.generalProperties.getProperty("ENVIRONMENT");
 		testExecutionDataHolder
-				.setTestCaseApplicationUrl(PropertyHolder.generalProperties.getProperty(ENVIRONMENT + "_Base_URL"));
+				.setTestCaseApplicationUrl(PropertyHolder.generalProperties.getProperty(ENVIRONMENT + "_application.base.url"));
 
 		ExtentLogger.info("*********INFO : Environment is set as : " + ENVIRONMENT);
 		ExtentLogger
@@ -109,7 +109,7 @@ public class RestApiStepDefinitions {
 		ExtentLogger.info("*********INFO : REST Method being executed :<b>" + restHttpMethod + "</b>");
 		logger.info("*********INFO : REST Method being executed :" + restHttpMethod);
 
-		testExecutionDataHolder.setEndPointURL(PropertyHolder.generalProperties.getProperty("ENDPOINT_URI") + "/"
+		testExecutionDataHolder.setEndPointURL(PropertyHolder.generalProperties.getProperty("application.endpoint.uri") + "/"
 				+ testExecutionDataHolder.getRestService() + endPoint);
 
 		ExtentLogger.info("*********INFO : REST API request will be sent to <b> End point URL </b> :"

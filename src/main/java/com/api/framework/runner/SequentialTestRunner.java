@@ -11,6 +11,7 @@ public class SequentialTestRunner extends BaseRunner {
 	@Test(groups = "cucumber", description = "Runs Cucumber Feature", dataProvider = "cucumber-examples-parallel")
 	public void runScenarios(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) throws Throwable {
 		ExtentReportTestFactory.createNewTest(featureWrapper.toString(), pickleWrapper.toString());
+		ExtentReportTestFactory.assignTestCategories(pickleWrapper.getPickle().getTags());
 		cucumberRunner.runScenario(pickleWrapper.getPickle());
 	}
 

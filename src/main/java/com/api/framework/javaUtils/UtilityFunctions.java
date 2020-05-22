@@ -149,7 +149,7 @@ public class UtilityFunctions {
 
 	public static String getTemplateRequestFromReqPath(String templateName, String requestFormat, String messageName) {
 
-		String requestPath = PropertyHolder.generalProperties.getProperty("REQUEST_PATH") + "/" + requestFormat + "/"
+		String requestPath = PropertyHolder.generalProperties.getProperty("application.request.template.path") + "/" + requestFormat + "/"
 				+ templateName;
 		String templateRequest = null;
 		if (requestFormat.equalsIgnoreCase("XML")) {

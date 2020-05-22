@@ -1,4 +1,4 @@
-Feature: REST API Automation
+Feature: REST API Template
 
   @REST_API_TEST
   Scenario Outline: To verify if the user is able to send <restHttpMethod> REST service

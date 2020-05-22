@@ -33,5 +33,9 @@ public class ExtentLogger {
 		// TODO Auto-generated method stub
 		ExtentReportTestFactory.getTest().log(Status.INFO, createCodeBlock);
 	}
+	
+	public static void assignCategory(String category) {
+		ExtentReportTestFactory.getTest().assignCategory(category);
+	}
 
 }

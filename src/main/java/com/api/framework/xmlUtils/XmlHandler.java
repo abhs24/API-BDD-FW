@@ -68,7 +68,6 @@ public class XmlHandler {
 		} catch (Exception e) {
 			ExtentLogger.error("*********ERROR : Exception occurred while reading the XML request !!!");
 			ExtentLogger.error(e);
-			Assert.fail("Error in reading XML Request!!!");
 		}
 		return objXmlReqDocument;
 	}
@@ -95,8 +94,8 @@ public class XmlHandler {
 			SAXReader reader = new SAXReader();
 			objXmlResDocument = reader.read(new InputSource(new StringReader(xmlResMessage)));
 		} catch (Exception e) {
-			ExtentLogger.info("*********ERROR : Exception occurred while receiving response from server !!!");
-			Assert.fail("Error in reading XML Response!!!");
+			ExtentLogger.error("*********ERROR : Exception occurred while receiving response from server !!!");
+			ExtentLogger.error(e);
 		}
 
 		return objXmlResDocument;
