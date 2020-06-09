@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suite name="rest-api-bdd-test" parallel="methods" thread-count = "50">
+<suite name="rest-api-bdd-test" parallel="methods" thread-count = "10">
 <listeners>
  	<listener class-name="com.api.framework.listeners.ApiTestListener"></listener>
  </listeners>
-<parameter name="featureFilePath" value="src/test/resources/features/Template.feature" /><!--  Mandatory : Run specific feature file -->
+<parameter name="featureFilePath" value="src/test/resources/features/RestTemplate.feature" /><!--  Mandatory : Run specific feature file -->
 <!-- <parameter name="featureFilePath" value="src/test/resources/features/"/>   Mandatory : Folder of feature file -->
 <parameter name="glueCodePackageName" value="com.api.framework.test.stepDefs"/> <!--  Mandatory : Package name of Step Definitions code. 
 If there are multiple step definitions file, please provide those comma(,) separated -->
@@ -19,6 +19,9 @@ If there are multiple step definitions file, please provide those comma(,) separ
     <classes>
       <class name="com.api.framework.runner.ParallelTestRunner" />
     </classes>
+  <!--<classes>
+      <class name="com.api.framework.runner.SequentialTestRunner" />
+    </classes> This runner can be used for sequential execution-->
   </test> <!-- Test -->
 </suite> <!-- Suite -->
 

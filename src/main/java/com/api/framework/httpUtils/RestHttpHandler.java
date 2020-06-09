@@ -7,8 +7,12 @@ import java.util.Map;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpDelete;
 import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.methods.HttpHead;
+import org.apache.http.client.methods.HttpOptions;
+import org.apache.http.client.methods.HttpPatch;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.client.methods.HttpPut;
+import org.apache.http.client.methods.HttpTrace;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
@@ -31,19 +35,35 @@ public class RestHttpHandler {
 		String httpResponseFromServer = "";
 		switch (httpRestMethod) {
 		case "GET":
-			httpResponseFromServer = sendGETRestApiToServer(uri);
+			httpResponseFromServer = sendGetRestApiToServer(uri);
 			break;
 
 		case "POST":
-			httpResponseFromServer = sendPOSTRestApiToServer(request, uri, headerMap);
+			httpResponseFromServer = sendPostRestApiToServer(request, uri, headerMap);
 			break;
 
 		case "PUT":
-			httpResponseFromServer = sendPUTRestApiToServer(request, uri, headerMap);
+			httpResponseFromServer = sendPutRestApiToServer(request, uri, headerMap);
 			break;
 
 		case "DELETE":
-			httpResponseFromServer = sendDELETERestApiToServer(uri);
+			httpResponseFromServer = sendDeleteRestApiToServer(uri);
+			break;
+			
+		case "PATCH":
+			httpResponseFromServer = sendPatchRestApiToServer(request, uri, headerMap);
+			break;
+			
+		case "OPTIONS":
+			httpResponseFromServer = sendOptionsRestApiToServer(uri);
+			break;
+			
+		case "HEAD":
+			httpResponseFromServer = sendHeadRestApiToServer(uri);
+			break;
+			
+		case "TRACE":
+			httpResponseFromServer = sendTraceRestApiToServer(uri);
 			break;
 		}
 
@@ -56,7 +76,7 @@ public class RestHttpHandler {
 	 * 
 	 * @param String uri - This is the Service endpoint URI
 	 */
-	public String sendGETRestApiToServer(String uri) {
+	public String sendGetRestApiToServer(String uri) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpGet httpGetRequest = new HttpGet(uri);
@@ -81,9 +101,9 @@ public class RestHttpHandler {
 	 * @param String headerMap - This is the map which will contain header parameter
 	 *               and values in key value pairs
 	 */
-	public static String sendPOSTRestApiToServer(String request, String uri, Map<String, String> headerMap) {
+	public static String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap) {
 
-		CloseableHttpClient httpClientNew = HttpClients.createDefault();
+		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPost httpPost = new HttpPost(uri);
 		CloseableHttpResponse httpResponse;
 
@@ -99,7 +119,7 @@ public class RestHttpHandler {
 		try {
 			entity = new StringEntity(request);
 			httpPost.setEntity(entity);
-			httpResponse = httpClientNew.execute(httpPost);
+			httpResponse = httpClient.execute(httpPost);
 			httpPostResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e1) {
 			// TODO Auto-generated catch block
@@ -117,8 +137,8 @@ public class RestHttpHandler {
 	 * @param String headerMap - This is the map which will contain header parameter
 	 *               and values in key value pairs
 	 */
-	public String sendPUTRestApiToServer(String request, String uri, Map<String, String> headerMap) {
-		CloseableHttpClient httpClientNew = HttpClients.createDefault();
+	public String sendPutRestApiToServer(String request, String uri, Map<String, String> headerMap) {
+		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPut httpPutRequest = new HttpPut(uri);
 		CloseableHttpResponse httpResponse;
 
@@ -134,7 +154,7 @@ public class RestHttpHandler {
 		try {
 			entity = new StringEntity(request);
 			httpPutRequest.setEntity(entity);
-			httpResponse = httpClientNew.execute(httpPutRequest);
+			httpResponse = httpClient.execute(httpPutRequest);
 			httpPutResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e1) {
 			// TODO Auto-generated catch block
@@ -149,7 +169,7 @@ public class RestHttpHandler {
 	 * 
 	 * @param String uri - This is the Service endpoint URI
 	 */
-	public String sendDELETERestApiToServer(String uri) {
+	public String sendDeleteRestApiToServer(String uri) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpDelete httpDeleteRequest = new HttpDelete(uri);
@@ -163,6 +183,107 @@ public class RestHttpHandler {
 			e.printStackTrace();
 		}
 		return httpDeleteResponse;
+	}
+
+	/**
+	 * This method will execute OPTIONS REST Http Method
+	 * 
+	 * @param String uri - This is the Service endpoint URI
+	 */
+	public String sendOptionsRestApiToServer(String uri) {
+
+		CloseableHttpClient httpClient = HttpClients.createDefault();
+		HttpOptions httpOptionsRequest = new HttpOptions(uri);
+		String httpOptionsResponse = "";
+		CloseableHttpResponse httpResponse;
+		try {
+			httpResponse = httpClient.execute(httpOptionsRequest);
+			httpOptionsResponse = getStringFromInputStream(
+					new InputStreamReader(httpResponse.getEntity().getContent()));
+		} catch (UnsupportedOperationException | IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return httpOptionsResponse;
+	}
+
+	/**
+	 * This method will execute HEAD REST Http Method
+	 * 
+	 * @param String uri - This is the Service endpoint URI
+	 */
+	public String sendHeadRestApiToServer(String uri) {
+
+		CloseableHttpClient httpClient = HttpClients.createDefault();
+		HttpHead httpHeadRequest = new HttpHead(uri);
+		String httpHeadResponse = "";
+		CloseableHttpResponse httpResponse;
+		try {
+			httpResponse = httpClient.execute(httpHeadRequest);
+			httpHeadResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+		} catch (UnsupportedOperationException | IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return httpHeadResponse;
+	}
+
+	/**
+	 * This method will execute PATCH REST Http Method
+	 * 
+	 * @param String request - Request template to be sent to server
+	 * @param String uri - This is the Service endpoint URI
+	 * @param String headerMap - This is the map which will contain header parameter
+	 *               and values in key value pairs
+	 */
+	public String sendPatchRestApiToServer(String request, String uri, Map<String, String> headerMap) {
+
+		CloseableHttpClient httpClient = HttpClients.createDefault();
+		HttpPatch httpPatchRequest = new HttpPatch(uri);
+		CloseableHttpResponse httpResponse;
+
+		if (headerMap.isEmpty()) {
+			httpPatchRequest.setHeader("content-type", "application/json");
+		} else {
+			for (String hederKey : headerMap.keySet())
+				httpPatchRequest.setHeader(hederKey, headerMap.get(hederKey));
+		}
+		String httpPatchResponse = "";
+		StringEntity entity;
+
+		try {
+			entity = new StringEntity(request);
+			httpPatchRequest.setEntity(entity);
+			httpResponse = httpClient.execute(httpPatchRequest);
+			httpPatchResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+		} catch (UnsupportedOperationException | IOException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+
+		return httpPatchResponse;
+	}
+
+	/**
+	 * This method will execute TRACE REST Http Method
+	 * 
+	 * @param String uri - This is the Service endpoint URI
+	 */
+	public String sendTraceRestApiToServer(String uri) {
+
+		CloseableHttpClient httpClient = HttpClients.createDefault();
+		HttpTrace httpTraceRequest = new HttpTrace(uri);
+
+		String httpPatchResponse = "";
+		CloseableHttpResponse httpResponse;
+		try {
+			httpResponse = httpClient.execute(httpTraceRequest);
+			httpPatchResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+		} catch (UnsupportedOperationException | IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return httpPatchResponse;
 	}
 
 	/**
