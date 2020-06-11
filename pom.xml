@@ -49,6 +49,22 @@
 			<version>1.4</version>
 		</dependency>
 	</dependencies>
+	
+		<distributionManagement>
+		<repository>
+			<uniqueVersion>false</uniqueVersion>
+			<id>nexus</id>
+			<name>Company central maven respository</name>
+			<url>https://artifactrepoqa.vitalps.com:8443/repository/maven-releases/</url>
+		</repository>
+		<snapshotRepository>
+			<id>nexus</id>
+			<name>company-snapshots</name>
+			<url>https://artifactrepoqa.vitalps.com:8443/repository/maven-snapshots/</url>
+		</snapshotRepository>
+		<downloadUrl>https://artifactrepoqa.vitalps.com:8443/repository/maven-public/</downloadUrl>
+	</distributionManagement>
+
 	<build>
 		<pluginManagement>
 			<plugins>
