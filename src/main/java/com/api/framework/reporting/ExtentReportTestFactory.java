@@ -1,6 +1,7 @@
 package com.api.framework.reporting;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.testng.IInvokedMethod;
 import com.aventstack.extentreports.ExtentReports;
@@ -51,4 +52,32 @@ public class ExtentReportTestFactory {
 	synchronized public static ExtentTest getTest() {
 		return extentTest.get();
 	}
+	
+	synchronized public static void assignTestCategories(List<String> tags) {
+		for(String category:tags)
+		{
+			getTest().assignCategory(category);
+		}
+	}
+	
+	synchronized public static void assignTestCategory(String category) {
+			getTest().assignCategory(category);
+	}
+	
+//	synchronized public static void assignCategory(List<PickleStep> steps)
+//	{
+//		for(PickleStep step:steps)
+//		{
+//			if(step.getText().contains("Group is "))
+//			{
+//				String categories=step.getText().replaceAll("Group is ", "").replaceAll("\"", "").replaceAll("'", "");
+//				String [] arrCategories=categories.split(",");			
+//				for (String category : arrCategories ){
+//					ExtentManager.getExtentTest().assignCategory(category.trim());
+//				}
+//				return;
+//			}
+//		}
+//		ExtentManager.getExtentTest().assignCategory("NoCategory");
+//	}
 }
