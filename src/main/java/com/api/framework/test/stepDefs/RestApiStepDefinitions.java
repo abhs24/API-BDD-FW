@@ -108,7 +108,12 @@ public class RestApiStepDefinitions {
 	public void the_user_sends_the_request_to_endpoint_URI(String restHttpMethod, String endPoint) {
 		ExtentLogger.info("*********INFO : REST Method being executed :<b>" + restHttpMethod + "</b>");
 		logger.info("*********INFO : REST Method being executed :" + restHttpMethod);
-
+		
+		if(null != endPoint && endPoint.contains("<<<")) {
+			String [] endPointParts=endPoint.replaceAll(">>>", "").split("<<<");
+			endPoint=endPointParts[0]+testExecutionDataHolder.getTestCaseResponseValueMap().get(endPointParts[1]);		
+		}
+		
 		testExecutionDataHolder.setEndPointURL(PropertyHolder.generalProperties.getProperty("application.endpoint.uri") + "/"
 				+ testExecutionDataHolder.getRestService() + endPoint);
 

@@ -22,9 +22,15 @@ public class BaseRunner {
 		String tagToIncludeCommandOption = tagsToExecute.trim() != "" && tagsToExecute != null
 				? " --tags \"" + tagsToExecute + "\""
 				: "";
-		System.out.println("********* tagExclue command" + tagToIncludeCommandOption);
+		System.out.println("********* tagExclue command :" + tagToIncludeCommandOption);
+		
+		String glueCodePackagesToBeIncluded=null != glueCodePackageName && glueCodePackageName.trim() != ""
+                ? glueCodePackageName.replaceAll(","," --glue " )
+                : "";
+        System.out.println("*********** glue packages in command :--glue "+glueCodePackagesToBeIncluded);
+				
 		System.setProperty("cucumber.options",
-				featureFilePath + " --glue " + glueCodePackageName + " " + tagToIncludeCommandOption);
+				featureFilePath + " --glue " + glueCodePackagesToBeIncluded + " " + tagToIncludeCommandOption);
 		cucumberRunner = new TestNGCucumberRunner(this.getClass());
 		PropertyHolder.loadGeneralConfig();
 	}
