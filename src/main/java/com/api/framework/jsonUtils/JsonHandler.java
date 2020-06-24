@@ -187,7 +187,7 @@ public class JsonHandler {
 			jsonPart3=jsonTemp.substring(index);
 			updatedJson = jsonPart1 +jsonPart2+jsonPart3;
 		}else {
-			updatedJson = jsonPart1 +jsonPart2+"}"; // will get executed only when there is single code
+			updatedJson = jsonPart1 +jsonPart2; // will get executed only when there is single code
 		}
 		return updatedJson;
 	}
