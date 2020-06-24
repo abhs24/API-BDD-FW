@@ -183,8 +183,12 @@ public class JsonHandler {
 		}
 		
 		int index=jsonTemp.indexOf(",");
-		jsonPart3=jsonTemp.substring(index);
-		updatedJson = jsonPart1 +jsonPart2+jsonPart3;	
+		if(index != -1) {
+			jsonPart3=jsonTemp.substring(index);
+			updatedJson = jsonPart1 +jsonPart2+jsonPart3;
+		}else {
+			updatedJson = jsonPart1 +jsonPart2+"}"; // will get executed only when there is single code
+		}
 		return updatedJson;
 	}
 
