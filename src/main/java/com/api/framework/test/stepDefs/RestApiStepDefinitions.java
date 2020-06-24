@@ -2,6 +2,7 @@ package com.api.framework.test.stepDefs;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.testng.Assert;
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.common.TestExecutionDataHolder;
 import com.api.framework.httpUtils.RestHttpHandlerObjectFactory;
@@ -96,8 +97,7 @@ public class RestApiStepDefinitions {
 		testExecutionDataHolder.setTestCaseHttpResponse(
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						testExecutionDataHolder.getTestCaseTemplateRequest(),
-						testExecutionDataHolder.getTestCaseApplicationUrl(), testExecutionDataHolder.getHeadersMap(),
-						restHttpResponseHolder.get()));
+						testExecutionDataHolder.getTestCaseApplicationUrl(), testExecutionDataHolder.getHeadersMap()));
 
 		ExtentLogger.info("*********INFO : Response received from Server : \n");
 		ExtentLogger.info(MarkupHelper.createCodeBlock(testExecutionDataHolder.getTestCaseHttpResponse()));
@@ -121,10 +121,12 @@ public class RestApiStepDefinitions {
 				+ testExecutionDataHolder.getEndPointURL());
 		logger.info("*********INFO : REST API request will be sent to End point URL : "
 				+ testExecutionDataHolder.getEndPointURL());
-
-		ExtentLogger.info("*********INFO : Request sent to Server : \n");
-		ExtentLogger.info(MarkupHelper.createCodeBlock(testExecutionDataHolder.getTestCaseTemplateRequest()));
-		logger.info(testExecutionDataHolder.getTestCaseTemplateRequest());
+		
+		if(restHttpMethod.contains("POST") || restHttpMethod.contains("PUT")) {
+			ExtentLogger.info("*********INFO : Request sent to Server : \n");
+			ExtentLogger.info(MarkupHelper.createCodeBlock(testExecutionDataHolder.getTestCaseTemplateRequest()));
+			logger.info(testExecutionDataHolder.getTestCaseTemplateRequest());
+		}
 
 		testExecutionDataHolder.setTestCaseResponseHolder(new RestHttpResponseHolder());
 		restHttpResponseHolder.set(new RestHttpResponseHolder());
@@ -132,7 +134,7 @@ public class RestApiStepDefinitions {
 		testExecutionDataHolder.setTestCaseHttpResponse(
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						testExecutionDataHolder.getTestCaseTemplateRequest(), testExecutionDataHolder.getEndPointURL(),
-						testExecutionDataHolder.getHeadersMap(), restHttpResponseHolder.get()));
+						testExecutionDataHolder.getHeadersMap()));
 
 		ExtentLogger.info("*********INFO : Response received from Server : \n");
 		ExtentLogger.info(MarkupHelper.createCodeBlock(testExecutionDataHolder.getTestCaseHttpResponse()));
@@ -162,8 +164,16 @@ public class RestApiStepDefinitions {
 	}
 
 	@Then("the user verifies status code as {string}")
-	public void the_user_verifies_status_code_as(String string) {
+	public void the_user_verifies_status_code_as(String expectedStatusCode) {
 		// Write code here that turns the phrase above into concrete actions
-
+		int actualStatusCode=RestHttpResponseHolder.getStatusCode();
+		if(actualStatusCode == Integer.parseInt(expectedStatusCode)) {
+			ExtentLogger.info("*********INFO : Status code is matching with expected status code - "+actualStatusCode+".");
+			logger.info("*********INFO : Status code is matching with expected status code - "+actualStatusCode+".");
+		}else {
+			ExtentLogger.error("*********ERROR : Status code is NOT matching with expected status code - actualStatusCode : "+actualStatusCode+" expectedStatusCode : "+expectedStatusCode+"!!!");	
+			logger.error("*********ERROR : Status code is NOT matching with expected status code - actualStatusCode : "+actualStatusCode+" expectedStatusCode : "+expectedStatusCode+"!!!");
+			Assert.fail("Status Code Mismatch !!!");
+		}
 	}
 }
