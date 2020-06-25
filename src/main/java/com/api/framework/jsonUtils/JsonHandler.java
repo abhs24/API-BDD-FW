@@ -10,6 +10,7 @@ public class JsonHandler {
 
 	public static String updateJsonNodeValue(String strJsonRequest, String xpathOfJsonNode, String valueToBeUpdated) {
 		String nodeName = "";
+		strJsonRequest = strJsonRequest. replaceAll("(\r\n|\n)", "").replaceAll(" ", "");
 		int repeatIndex, startindex, endindex = 0;
 		try {
 			nodeName = getJsonNodeName(xpathOfJsonNode);
@@ -32,7 +33,7 @@ public class JsonHandler {
 					.error("*********ERROR : Exception Occurred while fetching value of [" + xpathOfJsonNode + "] !!!");
 			 ExtentLogger.error(e);
 		}
-
+		updatedJsonRequestAfterPreProcess=getFormattedJsonRequest(updatedJsonRequestAfterPreProcess);
 		return updatedJsonRequestAfterPreProcess;
 	}
 
@@ -40,6 +41,7 @@ public class JsonHandler {
 
 		String jsonNodeName = null;
 		int postStartindex = 0, postEndindex = 0;
+		strJsonResponse = strJsonResponse. replaceAll("(\r\n|\n)", "").replaceAll(" ", "");
 		try {
 			jsonNodeName = getJsonNodeName(xpathOfJsonNode);
 			int repeatIndex2 = getPreProcessJsonNodeRepeatIndex(xpathOfJsonNode);
@@ -68,6 +70,7 @@ public class JsonHandler {
 
 		String assertionNodeName = "";
 		int repeatIndex3, assertStartindex = 0, assertEndindex = 0;
+		strJsonResponse = strJsonResponse. replaceAll("(\r\n|\n)", "").replaceAll(" ", "");
 		try {
 
 			assertionNodeName = getJsonNodeName(xpathOfJsonNode);
@@ -107,9 +110,15 @@ public class JsonHandler {
 
 		String jsonNodeValue = "";
 		if (inputJsonResponse.contains(postProcessNodeName)) {
-			String jsonPart = inputJsonResponse.substring(endIndex + 3);
-			int indexOfEndOfValue = jsonPart.indexOf("\",");
-			jsonNodeValue = jsonPart.substring(0, indexOfEndOfValue);
+			String jsonTemp = inputJsonResponse.substring(endIndex);
+			
+			if (jsonTemp.startsWith("\":\"")) {
+				jsonTemp=jsonTemp.substring(3);			
+			}else if ((jsonTemp.startsWith("\":"))){
+				jsonTemp=jsonTemp.substring(2);	
+			}
+			int indexOfEndOfValue = jsonTemp.indexOf(",");
+			jsonNodeValue = jsonTemp.substring(0, indexOfEndOfValue);
 		}
 		return jsonNodeValue;
 	}
@@ -119,9 +128,15 @@ public class JsonHandler {
 
 		boolean flag;
 		String jsonNodeValue = "";
-		String jsonPart = inputJsonResponse.substring(endIndex + 3);
-		int indexOfEndOfValue = jsonPart.indexOf("\",");
-		jsonNodeValue = jsonPart.substring(0, indexOfEndOfValue);
+		String jsonTemp = inputJsonResponse.substring(endIndex);
+		
+		if (jsonTemp.startsWith("\":\"")) {
+			jsonTemp=jsonTemp.substring(3);			
+		}else if ((jsonTemp.startsWith("\":"))){
+			jsonTemp=jsonTemp.substring(2);	
+		}
+		int indexOfEndOfValue = jsonTemp.indexOf(",");
+		jsonNodeValue = jsonTemp.substring(0, indexOfEndOfValue);
 
 		if (jsonNodeValue.contentEquals(valueToBeCompared)) {
 			flag = true;
@@ -153,14 +168,27 @@ public class JsonHandler {
 
 	private static String getUpdatedJsonRequestAfterPreProcess(String inputJsonRequest, String preProcessNodeName,
 			int endIndex, String preProcessValueToBeUpdated) {
-
+		
+		String jsonPart1,jsonTemp,jsonPart2,jsonPart3="";
 		String updatedJson = "";
-		String jsonPart1 = inputJsonRequest.substring(0, endIndex + 3);
-		String jsonPart2 = inputJsonRequest.substring(endIndex + 3);
-		int indexOfEndOfValue = jsonPart2.indexOf("\"");
-		String jsonRemainingString = jsonPart2.substring(indexOfEndOfValue);
-		String jsonPart3 = preProcessValueToBeUpdated + jsonRemainingString;
-		updatedJson = jsonPart1 + jsonPart3;
+		jsonPart1 = inputJsonRequest.substring(0, endIndex);
+		jsonTemp = inputJsonRequest.substring(endIndex);
+		
+		if (jsonTemp.startsWith("\":\"")) {
+			jsonPart1=jsonPart1+"\":\"";
+			jsonPart2=preProcessValueToBeUpdated+"\"";			
+		}else {
+			jsonPart1=jsonPart1+"\":";
+			jsonPart2=preProcessValueToBeUpdated;
+		}
+		
+		int index=jsonTemp.indexOf(",");
+		if(index != -1) {
+			jsonPart3=jsonTemp.substring(index);
+			updatedJson = jsonPart1 +jsonPart2+jsonPart3;
+		}else {
+			updatedJson = jsonPart1 +jsonPart2+"}"; // will get executed only when there is single code
+		}
 		return updatedJson;
 	}
 
@@ -176,6 +204,12 @@ public class JsonHandler {
 		}
 		return startindex;
 
+	}
+	
+	private static String getFormattedJsonRequest(String inputPreProcessedJsonRequest) {
+		String strJsonRequest;
+		strJsonRequest = inputPreProcessedJsonRequest.replaceAll(":\\{\"", ":{\n\"").replaceAll("\\}", "\n}").replaceAll(",", ",\n");
+		return strJsonRequest;
 	}
 
 }

@@ -2,27 +2,34 @@ package com.api.framework.httpUtils;
 
 public class RestHttpResponseHolder {
 	
-	private String responseCode;
-	private String responseMessage;
-	private String responseBody;
+	private static String responseCode;
+	private static String responseMessage;
+	private static String responseBody;
+	private static int statusCode;
 	
-	public String getResponseCode() {
+	public synchronized static int getStatusCode() {
+		return statusCode;
+	}
+	public synchronized static void setStatusCode(int inputStatusCode) {
+		statusCode = inputStatusCode;
+	}	
+	public static String getResponseCode() {
 		return responseCode;
 	}
-	public void setResponseCode(String responseCode) {
-		this.responseCode = responseCode;
+	public static void setResponseCode(String inputResponseCode) {
+		responseCode = inputResponseCode;
 	}
-	public String getResponseMessage() {
+	public static String getResponseMessage() {
 		return responseMessage;
 	}
-	public void setResponseMessage(String responseMessage) {
-		this.responseMessage = responseMessage;
+	public static void setResponseMessage(String inputResponseMessage) {
+		responseMessage = inputResponseMessage;
 	}
-	public String getResponseBody() {
+	public static String getResponseBody() {
 		return responseBody;
 	}
-	public void setResponseBody(String responseBody) {
-		this.responseBody = responseBody;
+	public static void setResponseBody(String inputResponseBody) {
+		responseBody = inputResponseBody;
 	}
 
 }
