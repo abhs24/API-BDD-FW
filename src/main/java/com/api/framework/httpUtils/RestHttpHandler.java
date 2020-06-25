@@ -28,14 +28,14 @@ public class RestHttpHandler {
 	 * @param String uri - This is the Service endpoint URI
 	 */
 	public String getHttpResponseUsingHttpRestMethod(String httpRestMethod, String request, String uri,
-			Map<String, String> headerMap, RestHttpResponseHolder restHttpResponseHolder) {
+			Map<String, String> headerMap) {
 
 		if (httpRestMethod.isEmpty())
 			return null;
 		String httpResponseFromServer = "";
 		switch (httpRestMethod) {
 		case "GET":
-			httpResponseFromServer = sendGetRestApiToServer(uri);
+			httpResponseFromServer = sendGetRestApiToServer(uri,headerMap);
 			break;
 
 		case "POST":
@@ -47,7 +47,7 @@ public class RestHttpHandler {
 			break;
 
 		case "DELETE":
-			httpResponseFromServer = sendDeleteRestApiToServer(uri);
+			httpResponseFromServer = sendDeleteRestApiToServer(uri,headerMap);
 			break;
 			
 		case "PATCH":
@@ -76,14 +76,23 @@ public class RestHttpHandler {
 	 * 
 	 * @param String uri - This is the Service endpoint URI
 	 */
-	public String sendGetRestApiToServer(String uri) {
+	public String sendGetRestApiToServer(String uri,Map<String, String> headerMap) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpGet httpGetRequest = new HttpGet(uri);
 		String httpGetResponse = "";
+		int statusCode=0;
 		CloseableHttpResponse httpResponse;
+		if (headerMap.isEmpty()) {
+			httpGetRequest.setHeader("content-type", "application/json");
+		} else {
+			for (String hederKey : headerMap.keySet())
+				httpGetRequest.setHeader(hederKey, headerMap.get(hederKey));
+		}
 		try {
 			httpResponse = httpClient.execute(httpGetRequest);
+			statusCode = httpResponse.getStatusLine().getStatusCode();
+			RestHttpResponseHolder.setStatusCode(statusCode);
 			httpGetResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
 			// TODO Auto-generated catch block
@@ -104,22 +113,24 @@ public class RestHttpHandler {
 	public static String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
-		HttpPost httpPost = new HttpPost(uri);
+		HttpPost httpPostRequest = new HttpPost(uri);
 		CloseableHttpResponse httpResponse;
-
+		int statusCode=0;
 		if (headerMap.isEmpty()) {
-			httpPost.setHeader("content-type", "application/json");
+			httpPostRequest.setHeader("content-type", "application/json");
 		} else {
 			for (String hederKey : headerMap.keySet())
-				httpPost.setHeader(hederKey, headerMap.get(hederKey));
+				httpPostRequest.setHeader(hederKey, headerMap.get(hederKey));
 		}
 		String httpPostResponse = "";
 		StringEntity entity;
 
 		try {
 			entity = new StringEntity(request);
-			httpPost.setEntity(entity);
-			httpResponse = httpClient.execute(httpPost);
+			httpPostRequest.setEntity(entity);
+			httpResponse = httpClient.execute(httpPostRequest);
+			statusCode = httpResponse.getStatusLine().getStatusCode();
+			RestHttpResponseHolder.setStatusCode(statusCode);
 			httpPostResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e1) {
 			// TODO Auto-generated catch block
@@ -141,7 +152,8 @@ public class RestHttpHandler {
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPut httpPutRequest = new HttpPut(uri);
 		CloseableHttpResponse httpResponse;
-
+		int statusCode=0;
+		
 		if (headerMap.isEmpty()) {
 			httpPutRequest.setHeader("content-type", "application/json");
 		} else {
@@ -155,6 +167,8 @@ public class RestHttpHandler {
 			entity = new StringEntity(request);
 			httpPutRequest.setEntity(entity);
 			httpResponse = httpClient.execute(httpPutRequest);
+			statusCode = httpResponse.getStatusLine().getStatusCode();
+			RestHttpResponseHolder.setStatusCode(statusCode);
 			httpPutResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e1) {
 			// TODO Auto-generated catch block
@@ -169,14 +183,24 @@ public class RestHttpHandler {
 	 * 
 	 * @param String uri - This is the Service endpoint URI
 	 */
-	public String sendDeleteRestApiToServer(String uri) {
+	public String sendDeleteRestApiToServer(String uri,Map<String, String> headerMap) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpDelete httpDeleteRequest = new HttpDelete(uri);
 		String httpDeleteResponse = "";
 		CloseableHttpResponse httpResponse;
+		if (headerMap.isEmpty()) {
+			httpDeleteRequest.setHeader("content-type", "application/json");
+		} else {
+			for (String hederKey : headerMap.keySet())
+				httpDeleteRequest.setHeader(hederKey, headerMap.get(hederKey));
+		}
+		int statusCode=0;
+		
 		try {
 			httpResponse = httpClient.execute(httpDeleteRequest);
+			statusCode = httpResponse.getStatusLine().getStatusCode();
+			RestHttpResponseHolder.setStatusCode(statusCode);
 			httpDeleteResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
 			// TODO Auto-generated catch block
@@ -196,8 +220,12 @@ public class RestHttpHandler {
 		HttpOptions httpOptionsRequest = new HttpOptions(uri);
 		String httpOptionsResponse = "";
 		CloseableHttpResponse httpResponse;
+		int statusCode=0;
+		
 		try {
 			httpResponse = httpClient.execute(httpOptionsRequest);
+			statusCode = httpResponse.getStatusLine().getStatusCode();
+			RestHttpResponseHolder.setStatusCode(statusCode);
 			httpOptionsResponse = getStringFromInputStream(
 					new InputStreamReader(httpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
@@ -218,8 +246,12 @@ public class RestHttpHandler {
 		HttpHead httpHeadRequest = new HttpHead(uri);
 		String httpHeadResponse = "";
 		CloseableHttpResponse httpResponse;
+		int statusCode=0;
+		
 		try {
 			httpResponse = httpClient.execute(httpHeadRequest);
+			statusCode = httpResponse.getStatusLine().getStatusCode();
+			RestHttpResponseHolder.setStatusCode(statusCode);
 			httpHeadResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
 			// TODO Auto-generated catch block
@@ -241,7 +273,8 @@ public class RestHttpHandler {
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPatch httpPatchRequest = new HttpPatch(uri);
 		CloseableHttpResponse httpResponse;
-
+		int statusCode=0;
+		
 		if (headerMap.isEmpty()) {
 			httpPatchRequest.setHeader("content-type", "application/json");
 		} else {
@@ -255,6 +288,8 @@ public class RestHttpHandler {
 			entity = new StringEntity(request);
 			httpPatchRequest.setEntity(entity);
 			httpResponse = httpClient.execute(httpPatchRequest);
+			statusCode = httpResponse.getStatusLine().getStatusCode();
+			RestHttpResponseHolder.setStatusCode(statusCode);
 			httpPatchResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e1) {
 			// TODO Auto-generated catch block
@@ -273,11 +308,14 @@ public class RestHttpHandler {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpTrace httpTraceRequest = new HttpTrace(uri);
-
+		
 		String httpPatchResponse = "";
 		CloseableHttpResponse httpResponse;
+		int statusCode=0;
 		try {
 			httpResponse = httpClient.execute(httpTraceRequest);
+			statusCode = httpResponse.getStatusLine().getStatusCode();
+			RestHttpResponseHolder.setStatusCode(statusCode);
 			httpPatchResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
 			// TODO Auto-generated catch block
