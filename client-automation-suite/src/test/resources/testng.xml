@@ -14,9 +14,14 @@ If there are multiple step definitions file, please provide those comma(,) separ
 							} 
 -->
   <test name="Test">
+  <!--  For Parallel Execution -->
     <classes>
       <class name="com.api.framework.runner.ParallelTestRunner" />
     </classes>
+   <!--  For Sequential Execution --> 
+    <!-- <classes>
+      <class name="com.api.framework.runner.SequentialTestRunner" />
+    </classes> -->
   </test> <!-- Test -->
 </suite> <!-- Suite -->
 
