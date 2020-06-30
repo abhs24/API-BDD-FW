@@ -1,0 +1,14 @@
+
+<Customer>
+	<customerCode>1111111</customerCode>
+	<customerId>123456</customerId>
+	<firstName>PRASHANT</firstName>
+	<lastName>BHANGE</lastName>
+	<middleName>BHASKAR</middleName>
+	<ssn>1234567890</ssn>
+	<gender>Male</gender>
+	<occupation>Service</occupation>
+	<customerStatus>ACTIVE</customerStatus>
+
+</Customer>
+ 		
