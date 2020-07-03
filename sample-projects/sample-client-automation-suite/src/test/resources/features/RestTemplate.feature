@@ -13,9 +13,7 @@ Feature: REST API Template
       | SrNo | serviceName | restHttpMethod | endpoint            | MessageFormat | userAgent   | contentType      | statusCode |
       | 1    | customer    | GET            | /getAllCustomerList | JSON          | Mozilla/5.0 | application/json | 200        |
       | 2    | customer    | OPTIONS        | /getAllCustomerList | JSON          | Mozilla/5.0 | application/json | 200        |
-      | 3    | customer    | HEAD           | /getAllCustomerList | JSON          | Mozilla/5.0 | application/json | 200        |
-      | 4    | customer    | TRACE          | /getAllCustomerList | JSON          | Mozilla/5.0 | application/json | 200        |
-
+    
   #*************************************************************************************************************************************
   @REST_API_POST_DELETE
   Scenario Outline: To verify if the is able to send POST request and then send DELETE request with parameter from POST response
@@ -80,7 +78,6 @@ Feature: REST API Template
     And the user sets the request header parameter "content-type" as "<contentType>"
     And the user sends the "PUT" request to endpoint URI "/updateCustomer/<<<RES_customerCode>>>"
     Then the user verifies status code as "<statusCode>"
-    And the user verifies response value of node "//firstName" as "ABC"
 
     Examples: 
       | SrNo | serviceName | MessageFormat | userAgent   | contentType      | statusCode |
