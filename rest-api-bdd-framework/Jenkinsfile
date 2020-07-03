@@ -1,4 +1,4 @@
-def mvnCommandLine = "mvn -f pom.xml clean org.jacoco:jacoco-maven-plugin:prepare-agent"
+def mvnCommandLine = "mvn -f rest-api-bdd-framework/pom.xml clean org.jacoco:jacoco-maven-plugin:prepare-agent"
                     
 pipeline {
     agent {label 'master'}
