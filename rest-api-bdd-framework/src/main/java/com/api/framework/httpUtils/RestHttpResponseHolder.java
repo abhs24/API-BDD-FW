@@ -2,34 +2,40 @@ package com.api.framework.httpUtils;
 
 public class RestHttpResponseHolder {
 	
-	private static String responseCode;
+	/*private static String responseCode; 
 	private static String responseMessage;
-	private static String responseBody;
-	private static int statusCode;
+	private static String responseBody;*/
+
+	private int statusCode;
 	
-	public synchronized static int getStatusCode() {
-		return statusCode;
+	private static ThreadLocal<RestHttpResponseHolder> responseHolder = new ThreadLocal<RestHttpResponseHolder>();
+
+	public static int getStatusCode() {
+	    return responseHolder.get().statusCode;
 	}
-	public synchronized static void setStatusCode(int inputStatusCode) {
-		statusCode = inputStatusCode;
-	}	
-	public static String getResponseCode() {
+	public static void setStatusCode(int inputStatusCode) {
+		responseHolder.set(new RestHttpResponseHolder());
+	    responseHolder.get().statusCode = inputStatusCode;
+	}    
+	/*public synchronized static String getResponseCode() {
 		return responseCode;
 	}
-	public static void setResponseCode(String inputResponseCode) {
+	public synchronized static void setResponseCode(String inputResponseCode) {
 		responseCode = inputResponseCode;
 	}
-	public static String getResponseMessage() {
+	public synchronized static String getResponseMessage() {
 		return responseMessage;
 	}
-	public static void setResponseMessage(String inputResponseMessage) {
+	public synchronized static void setResponseMessage(String inputResponseMessage) {
 		responseMessage = inputResponseMessage;
 	}
-	public static String getResponseBody() {
+	public synchronized static String getResponseBody() {
 		return responseBody;
 	}
-	public static void setResponseBody(String inputResponseBody) {
+	public synchronized static void setResponseBody(String inputResponseBody) {
 		responseBody = inputResponseBody;
-	}
+	}*/
 
 }
+
+
