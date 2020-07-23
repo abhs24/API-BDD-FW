@@ -110,7 +110,7 @@ public class RestHttpHandler {
 	 * @param String headerMap - This is the map which will contain header parameter
 	 *               and values in key value pairs
 	 */
-	public static String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap) {
+	public String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPost httpPostRequest = new HttpPost(uri);
@@ -330,7 +330,7 @@ public class RestHttpHandler {
 	 * @param InputStreamReader
 	 */
 
-	public static String getStringFromInputStream(InputStreamReader is) {
+	private String getStringFromInputStream(InputStreamReader is) {
 		BufferedReader br = null;
 		StringBuilder sb = new StringBuilder();
 

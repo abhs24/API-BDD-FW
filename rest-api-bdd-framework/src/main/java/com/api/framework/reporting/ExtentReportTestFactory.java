@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.testng.IInvokedMethod;
+
+import com.api.framework.common.PropertyHolder;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
@@ -17,12 +19,18 @@ public class ExtentReportTestFactory {
 	static {
 		ExtentSparkReporter htmlReporter = new ExtentSparkReporter("extent.html");
 		htmlReporter.config().setTheme(Theme.STANDARD);
-		htmlReporter.config().setDocumentTitle("TransIT API Automation Dashboard");
+		String testSuiteName="";
+		if(null != PropertyHolder.generalProperties.getProperty("test.suite.name")) {
+			testSuiteName=PropertyHolder.generalProperties.getProperty("test.suite.name");
+		}else {
+			testSuiteName="Test Result";
+		}
+		htmlReporter.config().setDocumentTitle(testSuiteName);
 		htmlReporter.config().setEncoding("utf-8");
-		htmlReporter.config().setReportName("API Test Results");
+		htmlReporter.config().setReportName(testSuiteName);
 		extentReport = new ExtentReports();
 		extentReport.attachReporter(htmlReporter);
-
+		
 	}
 
 	synchronized public static ExtentTest getModule(String className) {
