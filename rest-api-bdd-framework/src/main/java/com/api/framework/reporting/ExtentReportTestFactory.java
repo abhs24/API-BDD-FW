@@ -17,11 +17,17 @@ public class ExtentReportTestFactory {
 	private static Map<String, ExtentTest> moduleMap = new HashMap<String, ExtentTest>();
 
 	static {
-		ExtentSparkReporter htmlReporter = new ExtentSparkReporter(PropertyHolder.generalProperties.getProperty("extent.html.report.name"));
+		ExtentSparkReporter htmlReporter = new ExtentSparkReporter("extent.html");
 		htmlReporter.config().setTheme(Theme.STANDARD);
-		htmlReporter.config().setDocumentTitle(PropertyHolder.generalProperties.getProperty("extent.report.title"));
+		String testSuiteName="";
+		if(null != PropertyHolder.generalProperties.getProperty("test.suite.name")) {
+			testSuiteName=PropertyHolder.generalProperties.getProperty("test.suite.name");
+		}else {
+			testSuiteName="Test Result";
+		}
+		htmlReporter.config().setDocumentTitle(testSuiteName);
 		htmlReporter.config().setEncoding("utf-8");
-		htmlReporter.config().setReportName(PropertyHolder.generalProperties.getProperty("extent.report.name"));
+		htmlReporter.config().setReportName(testSuiteName);
 		extentReport = new ExtentReports();
 		extentReport.attachReporter(htmlReporter);
 		

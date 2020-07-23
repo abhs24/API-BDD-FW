@@ -22,7 +22,7 @@ public class JsonHandler {
 			ExtentLogger.info(
 					"*********INFO : Value of Node [" + jsonKey + "] has been updated to \"" + valueToBeUpdated + "\"");
 		} catch (Exception e) {
-			ExtentLogger.info("*********ERROR : Exception Occurred while updating value of [" + jsonKey + "] !!!");
+			ExtentLogger.error("*********ERROR : Exception Occurred while updating value of [" + jsonKey + "] !!!");
 			ExtentLogger.error(e);
 		}
 
