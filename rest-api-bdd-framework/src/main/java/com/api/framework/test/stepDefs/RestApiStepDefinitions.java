@@ -1,5 +1,7 @@
 package com.api.framework.test.stepDefs;
 
+import java.util.List;
+
 import org.apache.http.Header;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -111,8 +113,12 @@ public class RestApiStepDefinitions {
 		logger.info("*********INFO : REST Method being executed :" + restHttpMethod);
 
 		if (null != endPoint && endPoint.contains("<<<")) {
-			String[] endPointParts = endPoint.replaceAll(">>>", "").split("<<<");
-			endPoint = endPointParts[0] + testExecutionDataHolder.getTestCaseResponseValueMap().get(endPointParts[1]);
+			List<String> endPointParameters = UtilityFunctions.findAllByRegEx("<<<\\w+>>>", endPoint);
+			for (String endPointParameter : endPointParameters) {
+				String strEndPointValue = testExecutionDataHolder.getTestCaseResponseValueMap()
+						.get(endPointParameter.replaceAll(">>>", "").replaceAll("<<<", ""));
+				endPoint = endPoint.replaceAll(endPointParameter, strEndPointValue);
+			}
 		}
 
 		testExecutionDataHolder.setEndPointURL(PropertyHolder.generalProperties.getProperty("application.endpoint.uri")
@@ -123,7 +129,7 @@ public class RestApiStepDefinitions {
 		logger.info("*********INFO : REST API request will be sent to End point URL : "
 				+ testExecutionDataHolder.getEndPointURL());
 
-		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT")) {
+		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")) {
 			ExtentLogger.info("*********INFO : Request sent to Server : \n");
 			ExtentLogger.info(MarkupHelper.createCodeBlock(testExecutionDataHolder.getTestCaseTemplateRequest()));
 			logger.info(testExecutionDataHolder.getTestCaseTemplateRequest());
@@ -145,7 +151,7 @@ public class RestApiStepDefinitions {
 					.getMessageProcessorInstance(messageFormat);
 			MessageProcessorFactory.setIMessageProcessorTypeInstance(iMessageProcessor);
 		}
-		
+
 		ExtentLogger.info("*********INFO : Response received from Server : \n");
 		ExtentLogger.info(MarkupHelper.createCodeBlock(testExecutionDataHolder.getTestCaseHttpResponse()));
 		logger.info(testExecutionDataHolder.getTestCaseHttpResponse());

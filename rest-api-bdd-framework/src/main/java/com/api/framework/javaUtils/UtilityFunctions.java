@@ -6,9 +6,14 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 import java.util.Random;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.xmlUtils.XmlHandler;
 
@@ -26,15 +31,16 @@ public class UtilityFunctions {
 	}
 
 	public static String generateUniqueValue(String preProcessValue) {
-		
+
 		String randomPreProcessValue = null;
-		randomPreProcessValue=preProcessValue.replaceAll("RANDOM_NUMBER", "").replaceAll("<<<", "").replaceAll(">>>", "");
+		randomPreProcessValue = preProcessValue.replaceAll("RANDOM_NUMBER", "").replaceAll("<<<", "").replaceAll(">>>",
+				"");
 		String[] tempArray = randomPreProcessValue.split("_");
-		
-		String preProcessPart1= tempArray[0];
-		String preProcessPart2= generateUniqueNumberOfDigit(tempArray[1]);
-		
-		randomPreProcessValue =preProcessPart1+preProcessPart2;
+
+		String preProcessPart1 = tempArray[0];
+		String preProcessPart2 = generateUniqueNumberOfDigit(tempArray[1]);
+
+		randomPreProcessValue = preProcessPart1 + preProcessPart2;
 		return randomPreProcessValue;
 	}
 
@@ -96,10 +102,11 @@ public class UtilityFunctions {
 	}
 
 	public static String generateUniqueNumberOfDigit(String lengthOfRandomNumber) {
-		
+
 		String randomNumber = "";
 		randomNumber = ("" + System.currentTimeMillis() + "" + System.currentTimeMillis());
-		randomNumber = randomNumber.substring(randomNumber.length() - Integer.parseInt(lengthOfRandomNumber), randomNumber.length());
+		randomNumber = randomNumber.substring(randomNumber.length() - Integer.parseInt(lengthOfRandomNumber),
+				randomNumber.length());
 		return randomNumber;
 	}
 
@@ -149,8 +156,8 @@ public class UtilityFunctions {
 
 	public static String getTemplateRequestFromReqPath(String templateName, String requestFormat, String messageName) {
 
-		String requestPath = PropertyHolder.generalProperties.getProperty("application.request.template.path") + "/" + requestFormat + "/"
-				+ templateName;
+		String requestPath = PropertyHolder.generalProperties.getProperty("application.request.template.path") + "/"
+				+ requestFormat + "/" + templateName;
 		String templateRequest = null;
 		if (requestFormat.equalsIgnoreCase("XML")) {
 			requestPath = requestPath + ".xml";
@@ -163,6 +170,26 @@ public class UtilityFunctions {
 		}
 		return templateRequest;
 
+	}
+
+	public static List<String> findAllByRegEx(String regExp, String sourceString) {
+		Integer count = 0;
+		String[] ResultArray = null;
+		String pattern = regExp;
+		Pattern r = Pattern.compile(pattern);
+		Matcher m = r.matcher(sourceString);
+
+		while (m.find()) {
+			count++;
+		}
+		ResultArray = new String[count];
+		count = 0;
+		m.reset();
+		while (m.find()) {
+			count++;
+			ResultArray[count - 1] = m.group();
+		}
+		return Arrays.asList(ResultArray);
 	}
 
 }
