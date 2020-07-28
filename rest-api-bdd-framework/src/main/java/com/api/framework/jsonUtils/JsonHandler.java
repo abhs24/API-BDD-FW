@@ -84,16 +84,16 @@ public class JsonHandler {
 	private static String readJsonNodeValueFromJsonPath(JsonPath jsonPath, String strJsonResponse) {
 
 		List<Object> jsonObjectlist = null;
-		String jsonNodeValue = "";
+		Object jsonNodeValue = "";
 
 		if (null != jsonPath && jsonPath.isDefinite()) {
 			jsonNodeValue = jsonPath.read(strJsonResponse);
 		} else {
 			jsonObjectlist = jsonPath.read(strJsonResponse);
-			jsonNodeValue = jsonObjectlist.get(0).toString();
+			jsonNodeValue = jsonObjectlist.get(0);
 		}
 
-		return jsonNodeValue;
+		return jsonNodeValue.toString();
 
 	}
 
