@@ -1,11 +1,10 @@
 package com.api.framework.jsonUtils;
 
-
+import java.util.ArrayList;
 import java.util.List;
 import com.api.framework.reporting.ExtentLogger;
 import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
-
 
 public class JsonHandler {
 
@@ -32,17 +31,11 @@ public class JsonHandler {
 	public static String getNodeValue(String strJsonResponse, String xpathOfJsonNode) {
 
 		String nodeValue = "";
-		List<Object> jsonObjectList = null;
 		JsonPath jsonPath = null;
+
 		try {
 			jsonPath = JsonPath.compile(xpathOfJsonNode);
-			if (null != jsonPath && jsonPath.isDefinite()) {
-				nodeValue = jsonPath.read(strJsonResponse);
-
-			} else {
-				jsonObjectList = jsonPath.read(strJsonResponse);
-				nodeValue = jsonObjectList.get(0).toString();
-			}
+			nodeValue = readJsonNodeValueFromJsonPath(jsonPath, strJsonResponse);
 
 			if (null != nodeValue) {
 				ExtentLogger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] is \"" + nodeValue + "\"");
@@ -61,18 +54,13 @@ public class JsonHandler {
 			String valueToBeCompared) {
 
 		Boolean result = null;
-		List<Object> jsonObjectList = null;
 		String actualValue = "";
+
 		JsonPath jsonPath = null;
 		try {
 			jsonPath = JsonPath.compile(xpathOfJsonNode);
-			if (null != jsonPath && jsonPath.isDefinite()) {
-				actualValue = jsonPath.read(strJsonResponse);
+			actualValue = readJsonNodeValueFromJsonPath(jsonPath, strJsonResponse);
 
-			} else {
-				jsonObjectList = jsonPath.read(strJsonResponse);
-				actualValue = jsonObjectList.get(0).toString();
-			}
 			if (actualValue.equalsIgnoreCase(valueToBeCompared)) {
 				result = true;
 				ExtentLogger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \"" + valueToBeCompared
@@ -91,6 +79,22 @@ public class JsonHandler {
 		}
 
 		return result;
+	}
+
+	private static String readJsonNodeValueFromJsonPath(JsonPath jsonPath, String strJsonResponse) {
+
+		List<Object> jsonObjectlist = null;
+		String jsonNodeValue = "";
+
+		if (null != jsonPath && jsonPath.isDefinite()) {
+			jsonNodeValue = jsonPath.read(strJsonResponse);
+		} else {
+			jsonObjectlist = jsonPath.read(strJsonResponse);
+			jsonNodeValue = jsonObjectlist.get(0).toString();
+		}
+
+		return jsonNodeValue;
+
 	}
 
 }
