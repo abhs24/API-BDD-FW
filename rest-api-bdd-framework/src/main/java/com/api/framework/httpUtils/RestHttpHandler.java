@@ -4,6 +4,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Map;
+
+import org.apache.http.Header;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpDelete;
 import org.apache.http.client.methods.HttpGet;
@@ -82,7 +84,7 @@ public class RestHttpHandler {
 		HttpGet httpGetRequest = new HttpGet(uri);
 		String httpGetResponse = "";
 		int statusCode=0;
-		CloseableHttpResponse httpResponse;
+		CloseableHttpResponse closeableHttpResponse;
 		if (headerMap.isEmpty()) {
 			httpGetRequest.setHeader("content-type", "application/json");
 		} else {
@@ -90,10 +92,11 @@ public class RestHttpHandler {
 				httpGetRequest.setHeader(hederKey, headerMap.get(hederKey));
 		}
 		try {
-			httpResponse = httpClient.execute(httpGetRequest);
-			statusCode = httpResponse.getStatusLine().getStatusCode();
+			closeableHttpResponse = httpClient.execute(httpGetRequest);
+			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
-			httpGetResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
+			httpGetResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -114,7 +117,7 @@ public class RestHttpHandler {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPost httpPostRequest = new HttpPost(uri);
-		CloseableHttpResponse httpResponse;
+		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
 		if (headerMap.isEmpty()) {
 			httpPostRequest.setHeader("content-type", "application/json");
@@ -128,10 +131,12 @@ public class RestHttpHandler {
 		try {
 			entity = new StringEntity(request);
 			httpPostRequest.setEntity(entity);
-			httpResponse = httpClient.execute(httpPostRequest);
-			statusCode = httpResponse.getStatusLine().getStatusCode();
+			closeableHttpResponse = httpClient.execute(httpPostRequest);		
+			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
-			httpPostResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
+			//getContentTypeFromHttpResponse(closeableHttpResponse);
+			httpPostResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e1) {
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
@@ -151,7 +156,7 @@ public class RestHttpHandler {
 	public String sendPutRestApiToServer(String request, String uri, Map<String, String> headerMap) {
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPut httpPutRequest = new HttpPut(uri);
-		CloseableHttpResponse httpResponse;
+		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
 		
 		if (headerMap.isEmpty()) {
@@ -166,10 +171,11 @@ public class RestHttpHandler {
 		try {
 			entity = new StringEntity(request);
 			httpPutRequest.setEntity(entity);
-			httpResponse = httpClient.execute(httpPutRequest);
-			statusCode = httpResponse.getStatusLine().getStatusCode();
+			closeableHttpResponse = httpClient.execute(httpPutRequest);
+			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
-			httpPutResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
+			httpPutResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e1) {
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
@@ -188,7 +194,7 @@ public class RestHttpHandler {
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpDelete httpDeleteRequest = new HttpDelete(uri);
 		String httpDeleteResponse = "";
-		CloseableHttpResponse httpResponse;
+		CloseableHttpResponse closeableHttpResponse;
 		if (headerMap.isEmpty()) {
 			httpDeleteRequest.setHeader("content-type", "application/json");
 		} else {
@@ -198,10 +204,11 @@ public class RestHttpHandler {
 		int statusCode=0;
 		
 		try {
-			httpResponse = httpClient.execute(httpDeleteRequest);
-			statusCode = httpResponse.getStatusLine().getStatusCode();
+			closeableHttpResponse = httpClient.execute(httpDeleteRequest);
+			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
-			httpDeleteResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
+			httpDeleteResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -219,15 +226,16 @@ public class RestHttpHandler {
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpOptions httpOptionsRequest = new HttpOptions(uri);
 		String httpOptionsResponse = "";
-		CloseableHttpResponse httpResponse;
+		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
 		
 		try {
-			httpResponse = httpClient.execute(httpOptionsRequest);
-			statusCode = httpResponse.getStatusLine().getStatusCode();
+			closeableHttpResponse = httpClient.execute(httpOptionsRequest);
+			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
+			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
 			httpOptionsResponse = getStringFromInputStream(
-					new InputStreamReader(httpResponse.getEntity().getContent()));
+					new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -245,14 +253,14 @@ public class RestHttpHandler {
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpHead httpHeadRequest = new HttpHead(uri);
 		String httpHeadResponse = "";
-		CloseableHttpResponse httpResponse;
+		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
 		
 		try {
-			httpResponse = httpClient.execute(httpHeadRequest);
-			statusCode = httpResponse.getStatusLine().getStatusCode();
+			closeableHttpResponse = httpClient.execute(httpHeadRequest);
+			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
-			httpHeadResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+			httpHeadResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -272,7 +280,7 @@ public class RestHttpHandler {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPatch httpPatchRequest = new HttpPatch(uri);
-		CloseableHttpResponse httpResponse;
+		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
 		
 		if (headerMap.isEmpty()) {
@@ -287,10 +295,11 @@ public class RestHttpHandler {
 		try {
 			entity = new StringEntity(request);
 			httpPatchRequest.setEntity(entity);
-			httpResponse = httpClient.execute(httpPatchRequest);
-			statusCode = httpResponse.getStatusLine().getStatusCode();
+			closeableHttpResponse = httpClient.execute(httpPatchRequest);
+			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
-			httpPatchResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
+			httpPatchResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e1) {
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
@@ -310,13 +319,14 @@ public class RestHttpHandler {
 		HttpTrace httpTraceRequest = new HttpTrace(uri);
 		
 		String httpPatchResponse = "";
-		CloseableHttpResponse httpResponse;
+		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
 		try {
-			httpResponse = httpClient.execute(httpTraceRequest);
-			statusCode = httpResponse.getStatusLine().getStatusCode();
+			closeableHttpResponse = httpClient.execute(httpTraceRequest);
+			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
-			httpPatchResponse = getStringFromInputStream(new InputStreamReader(httpResponse.getEntity().getContent()));
+			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
+			httpPatchResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -354,6 +364,23 @@ public class RestHttpHandler {
 			}
 		}
 		return sb.toString();
+	}
+	
+	public String getMessageFormatFromHttpResponseContentType(CloseableHttpResponse closeableHttpResponse) {
+		
+		String contentType="";
+		String messageFormat="";
+		Header[] contentTypeHeader = closeableHttpResponse.getHeaders("Content-Type");
+		if (contentTypeHeader != null && contentTypeHeader.length > 0) {
+			contentType=contentTypeHeader[0].getValue();
+			if(contentType.contains("xml")) {
+				messageFormat="XML";
+			}else if(contentType.contains("json")) {
+				messageFormat="JSON";
+			}
+		}
+		return messageFormat;
+			
 	}
 
 }
