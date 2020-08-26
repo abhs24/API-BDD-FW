@@ -11,6 +11,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Random;
+import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -57,10 +58,29 @@ public class UtilityFunctions {
 			if (splitArr[0].contains("+")) {
 
 				String[] splitArrDate = splitArr[0].split("\\+");
-				date = addDays(date, Integer.parseInt(splitArrDate[1]));
+				
+				String number = findByRegEx("\\d+", splitArrDate[1], null);
+				String format = findByRegEx("[a-zA-Z]+", splitArrDate[1], null);
+				
+				if (format != null) {
+					date = addValueToDate(date, Integer.parseInt(number), format);
+				} else {
+					date = addDays(date, Integer.parseInt(number));
+				}
+				
+				//date = addDays(date, Integer.parseInt(splitArrDate[1]));
 			} else if (splitArr[0].contains("-")) {
 				String[] splitArrDate = splitArr[0].split("\\-");
-				date = substractDays(date, Integer.parseInt(splitArrDate[1]));
+				String number = findByRegEx("\\d+", splitArrDate[1], null);
+				String format = findByRegEx("[a-zA-Z]+", splitArrDate[1], null);
+
+				if (format != null) {
+					date = addValueToDate(date, Integer.parseInt("-" + number), format);
+				} else {
+					date = addDays(date, Integer.parseInt(number));
+				}
+				
+				//date = substractDays(date, Integer.parseInt(splitArrDate[1]));
 			} else {
 
 				date = getCurrentDate(date);
@@ -192,4 +212,39 @@ public class UtilityFunctions {
 		return Arrays.asList(ResultArray);
 	}
 
+	public static String generateUUIDValue() {
+		return UUID.randomUUID().toString();
+	}
+	
+	public static String findByRegEx(String regExp, String sourceString, Integer index_opt) {
+		Integer count = 0;
+		if (index_opt == null) {
+			index_opt = 1;
+		}
+
+		String pattern = regExp;
+		Pattern r = Pattern.compile(pattern, Pattern.CASE_INSENSITIVE);
+		Matcher m = r.matcher(sourceString);
+		while (m.find()) {
+			count++;
+			if (count == index_opt) {
+				return m.group();
+			}
+		}
+		return null;
+	}
+	
+	public static Date addValueToDate(Date date, int value, String format) {
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(date);
+
+		if (format.equalsIgnoreCase("yy") || format.equalsIgnoreCase("yyyy")) {
+			cal.add(Calendar.YEAR, value);
+		} else if (format.equalsIgnoreCase("MM")) {
+			cal.add(Calendar.MONTH, value);
+		} else if (format.equalsIgnoreCase("dd")) {
+			cal.add(Calendar.DATE, value);
+		}
+		return cal.getTime();
+	}
 }
