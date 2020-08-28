@@ -1,6 +1,7 @@
 package com.api.framework.message.processor;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.testng.Assert;
 import com.api.framework.javaUtils.UtilityFunctions;
@@ -151,6 +152,13 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		assertionNodeXpath = assertionNode;
 		valueToBeCompared = assertionValue;
 
+		if (assertionNode.contains("<<<")) {
+			List<String> parameters = UtilityFunctions.findAllByRegEx("<<<(.*)?>>>", assertionNode);
+			for (String param : parameters) {
+				assertionNodeXpath = assertionNodeXpath.replaceAll(param, testResponseValueMap.get(param.replaceAll(">>>", "").replaceAll("<<<", "")));
+			}
+		}
+		
 		String assertionOperation = "default";
 
 		Map<String, String> keyWordsSwitchCasesMap = new HashMap<>();
