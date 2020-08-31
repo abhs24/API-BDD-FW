@@ -66,7 +66,7 @@ public class JsonMessageProcessor implements IMessageProcessor {
 
 		case "Generate RANDOM Value":
 			valueToBeUpdated = UtilityFunctions.generateUniqueValue(valueToBeUpdated);
-			String[] splitXpathNodes = preProcessNodeXpath.replace("//", "/").split("/");
+			String[] splitXpathNodes = preProcessNodeXpath.split("\\.");
 			String nodeName = splitXpathNodes[splitXpathNodes.length - 1];
 			testResponseValueMap.put("REQ-RANDOM_" + nodeName, valueToBeUpdated);
 			break;
@@ -81,7 +81,7 @@ public class JsonMessageProcessor implements IMessageProcessor {
 			
 		case "Use Sysdate":
 			valueToBeUpdated = UtilityFunctions.getDateValue(valueToBeUpdated);
-			String[] splitXpathNodes1 = preProcessNodeXpath.replace("//", "/").split("/");
+			String[] splitXpathNodes1 = preProcessNodeXpath.split("\\.");
 			String nodeName1 = splitXpathNodes1[splitXpathNodes1.length - 1];
 			testResponseValueMap.put("REQ-SysDate_" + nodeName1, valueToBeUpdated);
 			break;
