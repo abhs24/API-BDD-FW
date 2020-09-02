@@ -3,6 +3,8 @@ package com.api.framework.message.processor;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+
 import org.testng.Assert;
 import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.jsonUtils.JsonFunctions;
@@ -158,37 +160,8 @@ public class JsonMessageProcessor implements IMessageProcessor {
 				assertionNodeXpath = assertionNodeXpath.replaceAll(param, testResponseValueMap.get(param.replaceAll(">>>", "").replaceAll("<<<", "")));
 			}
 		}
-		
-		String assertionOperation = "default";
 
-		Map<String, String> keyWordsSwitchCasesMap = new HashMap<>();
-		keyWordsSwitchCasesMap.put("RES_", "Verify Previous Step stored Response Value");
-		keyWordsSwitchCasesMap.put("REQ-RANDOM_", "Verify Randomly Generated Value");
-		keyWordsSwitchCasesMap.put("REQ-SysDate", "Verify Previous Step stored Date Value");
-		keyWordsSwitchCasesMap.put("REQ-UUID_", "Verify UUID Generated Value");
-		
-		for (String keyword : keyWordsSwitchCasesMap.keySet()) {
-			if (valueToBeCompared.contains(keyword)) {
-				assertionOperation = keyWordsSwitchCasesMap.get(keyword);
-				break;
-			}
-		}
-		switch (assertionOperation) {
-		case "Verify Previous Step stored Response Value":
-			valueToBeCompared = testResponseValueMap.get(valueToBeCompared);
-			break;
-		case "Verify Randomly Generated Value":
-			valueToBeCompared = testResponseValueMap.get(valueToBeCompared);
-			break;
-		case "Verify Previous Step stored Date Value":
-			valueToBeCompared = testResponseValueMap.get(valueToBeCompared);
-			break;
-		case "Verify UUID Generated Value":
-			valueToBeCompared = testResponseValueMap.get(valueToBeCompared);
-			break;						
-		case "default":
-			break;
-		}
+		valueToBeCompared = getComparedValues(assertionValue, testResponseValueMap);
 		testResultFlag = JsonFunctions.compareEqualsJson(strResponse, assertionNodeXpath, valueToBeCompared);
 
 		if (testResultFlag) {
@@ -200,4 +173,43 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		return testResultFlag;
 	}
 
+	private String getComparedValues(String assertionValue, Map<String, String> testResponseValueMap) {
+		valueToBeCompared = assertionValue;
+		Stream.of(assertionValue.split("\\|\\|")).forEach(p -> {
+			String value = p.trim();
+
+			String assertionOperation = "default";
+
+			Map<String, String> keyWordsSwitchCasesMap = new HashMap<>();
+			keyWordsSwitchCasesMap.put("RES_", "Verify Previous Step stored Response Value");
+			keyWordsSwitchCasesMap.put("REQ-RANDOM_", "Verify Randomly Generated Value");
+			keyWordsSwitchCasesMap.put("REQ-SysDate", "Verify Previous Step stored Date Value");
+			keyWordsSwitchCasesMap.put("REQ-UUID_", "Verify UUID Generated Value");
+
+			for (String keyword : keyWordsSwitchCasesMap.keySet()) {
+				if (value.contains(keyword)) {
+					assertionOperation = keyWordsSwitchCasesMap.get(keyword);
+					break;
+				}
+			}
+			switch (assertionOperation) {
+			case "Verify Previous Step stored Response Value":
+				valueToBeCompared = valueToBeCompared.replaceAll(value, testResponseValueMap.get(value));
+				break;
+			case "Verify Randomly Generated Value":
+				valueToBeCompared = valueToBeCompared.replaceAll(value, testResponseValueMap.get(value));
+				break;
+			case "Verify Previous Step stored Date Value":
+				valueToBeCompared = valueToBeCompared.replaceAll(value, testResponseValueMap.get(value));
+				break;
+			case "Verify UUID Generated Value":
+				valueToBeCompared = valueToBeCompared.replaceAll(value, testResponseValueMap.get(value));
+				break;
+			case "default":
+				break;
+			}
+
+		});
+		return valueToBeCompared;
+	}
 }
