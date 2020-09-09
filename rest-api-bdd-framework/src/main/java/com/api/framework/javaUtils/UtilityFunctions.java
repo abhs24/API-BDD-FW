@@ -10,7 +10,7 @@ import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import java.util.Random;
+import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -21,6 +21,7 @@ public class UtilityFunctions {
 
 	private static DateTimeFormatter dtf;
 	private static LocalDateTime now;
+	private static String defaultDateFormt = "yyyy-MM-dd";
 
 	public static String getCurrentDateWithTime() {
 
@@ -33,8 +34,7 @@ public class UtilityFunctions {
 	public static String generateUniqueValue(String preProcessValue) {
 
 		String randomPreProcessValue = null;
-		randomPreProcessValue = preProcessValue.replaceAll("RANDOM_NUMBER", "").replaceAll("<<<", "").replaceAll(">>>",
-				"");
+		randomPreProcessValue = preProcessValue.replaceAll("RANDOM_NUMBER", "").replaceAll("<<<", "").replaceAll(">>>", "");
 		String[] tempArray = randomPreProcessValue.split("_");
 
 		String preProcessPart1 = tempArray[0];
@@ -57,16 +57,31 @@ public class UtilityFunctions {
 			if (splitArr[0].contains("+")) {
 
 				String[] splitArrDate = splitArr[0].split("\\+");
-				date = addDays(date, Integer.parseInt(splitArrDate[1]));
+
+				String number = findByRegEx("\\d+", splitArrDate[1], null);
+				String format = findByRegEx("[a-zA-Z]+", splitArrDate[1], null);
+				format = format == null ? "d" : format;
+				date = addValueToDate(date, Integer.parseInt(number), format);
+
 			} else if (splitArr[0].contains("-")) {
 				String[] splitArrDate = splitArr[0].split("\\-");
-				date = substractDays(date, Integer.parseInt(splitArrDate[1]));
+				String number = findByRegEx("\\d+", splitArrDate[1], null);
+				String format = findByRegEx("[a-zA-Z]+", splitArrDate[1], null);
+				format = format == null ? "d" : format;
+				date = addValueToDate(date, Integer.parseInt("-" + number), format);
+
 			} else {
 
 				date = getCurrentDate(date);
 			}
 
-			SimpleDateFormat formatter = new SimpleDateFormat(splitArr[1]);
+			SimpleDateFormat formatter = null;
+			if (preProcessValue.contains("&")) {
+				formatter = new SimpleDateFormat(splitArr[1]);
+			} else {
+				formatter = new SimpleDateFormat(defaultDateFormt);
+			}
+
 			strDate = formatter.format(date);
 
 		}
@@ -105,8 +120,7 @@ public class UtilityFunctions {
 
 		String randomNumber = "";
 		randomNumber = ("" + System.currentTimeMillis() + "" + System.currentTimeMillis());
-		randomNumber = randomNumber.substring(randomNumber.length() - Integer.parseInt(lengthOfRandomNumber),
-				randomNumber.length());
+		randomNumber = randomNumber.substring(randomNumber.length() - Integer.parseInt(lengthOfRandomNumber), randomNumber.length());
 		return randomNumber;
 	}
 
@@ -156,8 +170,7 @@ public class UtilityFunctions {
 
 	public static String getTemplateRequestFromReqPath(String templateName, String requestFormat, String messageName) {
 
-		String requestPath = PropertyHolder.generalProperties.getProperty("application.request.template.path") + "/"
-				+ requestFormat + "/" + templateName;
+		String requestPath = PropertyHolder.generalProperties.getProperty("application.request.template.path") + "/" + requestFormat + "/" + templateName;
 		String templateRequest = null;
 		if (requestFormat.equalsIgnoreCase("XML")) {
 			requestPath = requestPath + ".xml";
@@ -192,4 +205,46 @@ public class UtilityFunctions {
 		return Arrays.asList(ResultArray);
 	}
 
+	public static String generateUUIDValue() {
+		return UUID.randomUUID().toString();
+	}
+
+	public static String findByRegEx(String regExp, String sourceString, Integer index_opt) {
+		Integer count = 0;
+		if (index_opt == null) {
+			index_opt = 1;
+		}
+
+		String pattern = regExp;
+		Pattern r = Pattern.compile(pattern, Pattern.CASE_INSENSITIVE);
+		Matcher m = r.matcher(sourceString);
+		while (m.find()) {
+			count++;
+			if (count == index_opt) {
+				return m.group();
+			}
+		}
+		return null;
+	}
+
+	public static Date addValueToDate(Date date, int value, String format) {
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(date);
+
+		if (format.equalsIgnoreCase("y")) {
+			cal.add(Calendar.YEAR, value);
+		} else if (format.equalsIgnoreCase("M")) {
+			cal.add(Calendar.MONTH, value);
+		} else if (format.equalsIgnoreCase("d")) {
+			cal.add(Calendar.DATE, value);
+		} else if (format.equalsIgnoreCase("min")) {
+			cal.add(Calendar.MINUTE, value);
+		} else if (format.equalsIgnoreCase("H")) {
+			cal.add(Calendar.HOUR, value);
+		} else if (format.equalsIgnoreCase("S")) {
+			cal.add(Calendar.SECOND, value);
+		}
+
+		return cal.getTime();
+	}
 }

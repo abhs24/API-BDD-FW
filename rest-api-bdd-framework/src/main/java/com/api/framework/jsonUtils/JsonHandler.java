@@ -61,14 +61,22 @@ public class JsonHandler {
 			jsonPath = JsonPath.compile(xpathOfJsonNode);
 			actualValue = readJsonNodeValueFromJsonPath(jsonPath, strJsonResponse);
 
-			if (actualValue.equalsIgnoreCase(valueToBeCompared)) {
-				result = true;
-				ExtentLogger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \"" + valueToBeCompared
-						+ "\" has been verified successfully.");
+			if (valueToBeCompared.contains("||")) {
+				if (actualValue.equalsIgnoreCase(valueToBeCompared.split("\\|\\|")[0].trim()) || actualValue.equalsIgnoreCase(valueToBeCompared.split("\\|\\|")[1].trim())) {
+					result = true;
+					ExtentLogger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \"" + valueToBeCompared + "\" has been verified successfully.");
+				} else {
+					result = false;
+					ExtentLogger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]" + "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
+				}
 			} else {
-				result = false;
-				ExtentLogger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]"
-						+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
+				if (actualValue.equalsIgnoreCase(valueToBeCompared)) {
+					result = true;
+					ExtentLogger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \"" + valueToBeCompared + "\" has been verified successfully.");
+				} else {
+					result = false;
+					ExtentLogger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]" + "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
+				}
 			}
 
 		} catch (Exception e) {
