@@ -1,7 +1,10 @@
 package com.api.framework.message.processor;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+
 import org.testng.Assert;
 import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.jsonUtils.JsonFunctions;
@@ -40,9 +43,11 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		keyWordsSwitchCasesMap.put("RES_", "Use Previous Step Response Value");
 		keyWordsSwitchCasesMap.put("<<<RANDOM_NUMBER", "Generate RANDOM Value");
 		keyWordsSwitchCasesMap.put("REQ-RANDOM", "Use RANDOM Value");
+		keyWordsSwitchCasesMap.put("REQ-UUID", "Use UUID Value");
 		keyWordsSwitchCasesMap.put("SysDate", "Use Sysdate");
 		keyWordsSwitchCasesMap.put("REQ-SysDate", "Use Previous Step Sysdate value");
-
+		keyWordsSwitchCasesMap.put("<<<UUID_STRING", "Generate UUID Value");
+		
 		for (String keyword : keyWordsSwitchCasesMap.keySet()) {
 			if (valueToBeUpdated.contains(keyword)) {
 				preProcessOperation = keyWordsSwitchCasesMap.get(keyword);
@@ -63,7 +68,7 @@ public class JsonMessageProcessor implements IMessageProcessor {
 
 		case "Generate RANDOM Value":
 			valueToBeUpdated = UtilityFunctions.generateUniqueValue(valueToBeUpdated);
-			String[] splitXpathNodes = preProcessNodeXpath.replace("//", "/").split("/");
+			String[] splitXpathNodes = preProcessNodeXpath.split("\\.");
 			String nodeName = splitXpathNodes[splitXpathNodes.length - 1];
 			testResponseValueMap.put("REQ-RANDOM_" + nodeName, valueToBeUpdated);
 			break;
@@ -71,10 +76,14 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		case "Use RANDOM Value":
 			valueToBeUpdated = testResponseValueMap.get(valueToBeUpdated);
 			break;
-
+			
+		case "Use UUID Value":
+			valueToBeUpdated = testResponseValueMap.get(valueToBeUpdated);
+			break;
+			
 		case "Use Sysdate":
 			valueToBeUpdated = UtilityFunctions.getDateValue(valueToBeUpdated);
-			String[] splitXpathNodes1 = preProcessNodeXpath.replace("//", "/").split("/");
+			String[] splitXpathNodes1 = preProcessNodeXpath.split("\\.");
 			String nodeName1 = splitXpathNodes1[splitXpathNodes1.length - 1];
 			testResponseValueMap.put("REQ-SysDate_" + nodeName1, valueToBeUpdated);
 			break;
@@ -82,7 +91,14 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		case "Use Previous Step Sysdate value":
 			valueToBeUpdated = testResponseValueMap.get(valueToBeUpdated);
 			break;
-
+			
+		case "Generate UUID Value":
+			valueToBeUpdated = UtilityFunctions.generateUUIDValue();
+			String[] splitJsonXpathNodes = preProcessNodeXpath.split("\\.");
+			String jsonNodeName = splitJsonXpathNodes[splitJsonXpathNodes.length - 1];
+			testResponseValueMap.put("REQ-UUID_" + jsonNodeName, valueToBeUpdated);
+			break;
+			
 		case "default":
 			// CustomApiLogger.logInfo("*********INFO : Pre-Process Value is applied to Node
 			// without any change.");
@@ -138,32 +154,14 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		assertionNodeXpath = assertionNode;
 		valueToBeCompared = assertionValue;
 
-		String assertionOperation = "default";
-
-		Map<String, String> keyWordsSwitchCasesMap = new HashMap<>();
-		keyWordsSwitchCasesMap.put("RES_", "Verify Previous Step stored Response Value");
-		keyWordsSwitchCasesMap.put("REQ-RANDOM_", "Verify Randomly Generated Value");
-		keyWordsSwitchCasesMap.put("REQ-SysDate", "Verify Previous Step stored Date Value");
-
-		for (String keyword : keyWordsSwitchCasesMap.keySet()) {
-			if (valueToBeCompared.contains(keyword)) {
-				assertionOperation = keyWordsSwitchCasesMap.get(keyword);
-				break;
+		if (assertionNode.contains("<<<")) {
+			List<String> parameters = UtilityFunctions.findAllByRegEx("<<<(.*)?>>>", assertionNode);
+			for (String param : parameters) {
+				assertionNodeXpath = assertionNodeXpath.replaceAll(param, testResponseValueMap.get(param.replaceAll(">>>", "").replaceAll("<<<", "")));
 			}
 		}
-		switch (assertionOperation) {
-		case "Verify Previous Step stored Response Value":
-			valueToBeCompared = testResponseValueMap.get(valueToBeCompared);
-			break;
-		case "Verify Randomly Generated Value":
-			valueToBeCompared = testResponseValueMap.get(valueToBeCompared);
-			break;
-		case "Verify Previous Step stored Date Value":
-			valueToBeCompared = testResponseValueMap.get(valueToBeCompared);
-			break;
-		case "default":
-			break;
-		}
+
+		valueToBeCompared = getComparedValues(assertionValue, testResponseValueMap);
 		testResultFlag = JsonFunctions.compareEqualsJson(strResponse, assertionNodeXpath, valueToBeCompared);
 
 		if (testResultFlag) {
@@ -175,4 +173,43 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		return testResultFlag;
 	}
 
+	private String getComparedValues(String assertionValue, Map<String, String> testResponseValueMap) {
+		valueToBeCompared = assertionValue;
+		Stream.of(assertionValue.split("\\|\\|")).forEach(p -> {
+			String value = p.trim();
+
+			String assertionOperation = "default";
+
+			Map<String, String> keyWordsSwitchCasesMap = new HashMap<>();
+			keyWordsSwitchCasesMap.put("RES_", "Verify Previous Step stored Response Value");
+			keyWordsSwitchCasesMap.put("REQ-RANDOM_", "Verify Randomly Generated Value");
+			keyWordsSwitchCasesMap.put("REQ-SysDate", "Verify Previous Step stored Date Value");
+			keyWordsSwitchCasesMap.put("REQ-UUID_", "Verify UUID Generated Value");
+
+			for (String keyword : keyWordsSwitchCasesMap.keySet()) {
+				if (value.contains(keyword)) {
+					assertionOperation = keyWordsSwitchCasesMap.get(keyword);
+					break;
+				}
+			}
+			switch (assertionOperation) {
+			case "Verify Previous Step stored Response Value":
+				valueToBeCompared = valueToBeCompared.replaceAll(value, testResponseValueMap.get(value));
+				break;
+			case "Verify Randomly Generated Value":
+				valueToBeCompared = valueToBeCompared.replaceAll(value, testResponseValueMap.get(value));
+				break;
+			case "Verify Previous Step stored Date Value":
+				valueToBeCompared = valueToBeCompared.replaceAll(value, testResponseValueMap.get(value));
+				break;
+			case "Verify UUID Generated Value":
+				valueToBeCompared = valueToBeCompared.replaceAll(value, testResponseValueMap.get(value));
+				break;
+			case "default":
+				break;
+			}
+
+		});
+		return valueToBeCompared;
+	}
 }
