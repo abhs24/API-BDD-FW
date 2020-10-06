@@ -1,6 +1,6 @@
 package com.springsoap.endpoint;
 
-import com.sample.calculator.*;
+import localhost.types.calculator.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ws.server.endpoint.annotation.Endpoint;
