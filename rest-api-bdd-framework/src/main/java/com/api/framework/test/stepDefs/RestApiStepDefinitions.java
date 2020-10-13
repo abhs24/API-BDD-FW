@@ -75,6 +75,10 @@ public class RestApiStepDefinitions {
 
 	@When("the user sets the request header parameter {string} as {string}")
 	public void the_user_sets_the_request_header_parameter_as(String headerKey, String headerValue) {
+
+		if (headerValue != "" && headerValue.startsWith("HASH_KEY")) {
+			headerValue = TestContext.getTestExecutionDataHolder().getTestCaseResponseValueMap().get(headerValue);
+		}
 		TestContext.getTestExecutionDataHolder().setTestCaseHeaderParameter(headerKey);
 		TestContext.getTestExecutionDataHolder().setTestCaseHeaderValue(headerValue);
 		TestContext.getTestExecutionDataHolder().setHeadersMap(
