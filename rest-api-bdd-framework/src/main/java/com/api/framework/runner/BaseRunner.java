@@ -32,7 +32,9 @@ public class BaseRunner {
 		System.setProperty("cucumber.options",
 				featureFilePath + " --glue " + glueCodePackagesToBeIncluded + " " + tagToIncludeCommandOption);
 		cucumberRunner = new TestNGCucumberRunner(this.getClass());
-		PropertyHolder.loadGeneralConfig();
+		PropertyHolder.loadTestSuiteConfigurationsProperties();
+		String environment=PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
+		PropertyHolder.loadEnvironmentConfigProperties(environment.toUpperCase());
 	}
 
 	@AfterClass(alwaysRun = true)

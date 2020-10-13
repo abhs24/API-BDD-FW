@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.xmlUtils.XmlHandler;
 
@@ -34,7 +33,8 @@ public class UtilityFunctions {
 	public static String generateUniqueValue(String preProcessValue) {
 
 		String randomPreProcessValue = null;
-		randomPreProcessValue = preProcessValue.replaceAll("RANDOM_NUMBER", "").replaceAll("<<<", "").replaceAll(">>>", "");
+		randomPreProcessValue = preProcessValue.replaceAll("RANDOM_NUMBER", "").replaceAll("<<<", "").replaceAll(">>>",
+				"");
 		String[] tempArray = randomPreProcessValue.split("_");
 
 		String preProcessPart1 = tempArray[0];
@@ -120,7 +120,8 @@ public class UtilityFunctions {
 
 		String randomNumber = "";
 		randomNumber = ("" + System.currentTimeMillis() + "" + System.currentTimeMillis());
-		randomNumber = randomNumber.substring(randomNumber.length() - Integer.parseInt(lengthOfRandomNumber), randomNumber.length());
+		randomNumber = randomNumber.substring(randomNumber.length() - Integer.parseInt(lengthOfRandomNumber),
+				randomNumber.length());
 		return randomNumber;
 	}
 
@@ -170,7 +171,8 @@ public class UtilityFunctions {
 
 	public static String getTemplateRequestFromReqPath(String templateName, String requestFormat, String messageName) {
 
-		String requestPath = PropertyHolder.generalProperties.getProperty("application.request.template.path") + "/" + requestFormat + "/" + templateName;
+		String requestPath = PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.request.template.path") + "/"
+				+ requestFormat + "/" + templateName;
 		String templateRequest = null;
 		if (requestFormat.equalsIgnoreCase("XML")) {
 			requestPath = requestPath + ".xml";
@@ -179,6 +181,11 @@ public class UtilityFunctions {
 			if (requestFormat.equalsIgnoreCase("JSON")) {
 				requestPath = requestPath + ".json";
 				templateRequest = UtilityFunctions.readStringFromFile(requestPath);
+			} else {
+				if (requestFormat.equalsIgnoreCase("SOAP")) {
+					requestPath = requestPath + ".xml";
+					templateRequest = UtilityFunctions.readStringFromFile(requestPath);
+				}
 			}
 		}
 		return templateRequest;

@@ -25,11 +25,11 @@ public class DBUtils {
 		if (null == conn) {
 			try {
 
-				String driverClassName = PropertyHolder.generalProperties.getProperty("driver.class.name");
-				userName = PropertyHolder.generalProperties.getProperty("dbusername");
-				password = PropertyHolder.generalProperties.getProperty("dbpasssword");
-				String connectionPoolSize = PropertyHolder.generalProperties.getProperty("connection.active");
-				dbUrl = PropertyHolder.generalProperties.getProperty("dbUrl");
+				String driverClassName = PropertyHolder.testSuiteConfigurationsProperties.getProperty("driver.class.name");
+				userName = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbusername");
+				password = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbpasssword");
+				String connectionPoolSize = PropertyHolder.testSuiteConfigurationsProperties.getProperty("connection.active");
+				dbUrl = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbUrl");
 				logger.info("********** in getConnection : connection is not yet created, creating first time.");
 				Class.forName(driverClassName);
 				logger.info("********** in getConnection: Connection driver ...");
