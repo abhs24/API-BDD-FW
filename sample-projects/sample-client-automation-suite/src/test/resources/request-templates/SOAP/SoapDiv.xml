@@ -1,0 +1,9 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:cal="http://localhost/types/calculator">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <cal:DivisionInput>
+            <cal:number1>1234</cal:number1>
+            <cal:number2>0</cal:number2>
+        </cal:DivisionInput>
+    </soapenv:Body>
+</soapenv:Envelope>
