@@ -21,19 +21,19 @@ public class PropertyHolder {
 		try {
 			input = new FileInputStream(propertyPath);
 			testSuiteConfigurationsProperties.load(input);
-		
+
 		} catch (FileNotFoundException e) {
-			System.out.println(
-					"!!!!! "+propertyPath+" file Not found. \n Please create "+propertyPath+" as src/test/resources location and provide configuration properly.");
-			logger.error(
-					"!!!!! "+propertyPath+" file Not found. \n Please create "+propertyPath+" as src/test/resources location and provide configuration properly.");
+			System.out.println("!!!!! " + propertyPath + " file Not found. \n Please create " + propertyPath
+					+ " as src/test/resources location and provide configuration properly.");
+			logger.error("!!!!! " + propertyPath + " file Not found. \n Please create " + propertyPath
+					+ " as src/test/resources location and provide configuration properly.");
 			e.printStackTrace();
 			System.exit(-1);
 		} catch (IOException e) {
-			System.out.println(
-					"Error while loading property "+propertyPath+" file. \n Please check content of property file and try again.");
-			logger.error(
-					"Error while loading property "+propertyPath+" file. \n Please check content of property file and try again.");
+			System.out.println("Error while loading property " + propertyPath
+					+ " file. \n Please check content of property file and try again.");
+			logger.error("Error while loading property " + propertyPath
+					+ " file. \n Please check content of property file and try again.");
 			e.printStackTrace();
 			System.exit(-1);
 		}
@@ -45,10 +45,11 @@ public class PropertyHolder {
 			input = new FileInputStream("src/test/resources/properties/test-suite-configurations.properties");
 			testSuiteConfigurationsProperties = new Properties();
 			testSuiteConfigurationsProperties.load(input);
-			for(Object propertyValueObj : testSuiteConfigurationsProperties.values()) {
-				String propertyValue=propertyValueObj.toString();
-				if(propertyValue.endsWith(".properties")) {
-					
+
+			for (Object propertyValueObj : testSuiteConfigurationsProperties.values()) {
+				String propertyValue = propertyValueObj.toString();
+				if (propertyValue.endsWith(".properties")) {
+					loadPropertyFile(propertyValue);
 				}
 			}
 		} catch (FileNotFoundException e) {
