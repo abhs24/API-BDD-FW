@@ -9,6 +9,7 @@ import org.testng.annotations.Parameters;
 import com.api.framework.reporting.ExtentReportTestFactory;
 import io.cucumber.testng.TestNGCucumberRunner;
 import com.api.framework.common.PropertyHolder;
+import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.listeners.ApiTestListener;
 
 @Listeners(ApiTestListener.class)
@@ -19,22 +20,25 @@ public class BaseRunner {
 	@Parameters({ "featureFilePath", "glueCodePackageName", "tagsToExecute" })
 	@BeforeSuite
 	public void beforeSuite(String featureFilePath, String glueCodePackageName, String tagsToExecute) {
-		String tagToIncludeCommandOption = tagsToExecute.trim() != "" && tagsToExecute != null
-				? " --tags \"" + tagsToExecute + "\""
-				: "";
-		System.out.println("********* tagExclue command :" + tagToIncludeCommandOption);
-		
-		String glueCodePackagesToBeIncluded=null != glueCodePackageName && glueCodePackageName.trim() != ""
-                ? glueCodePackageName.replaceAll(","," --glue " )
-                : "";
-        System.out.println("*********** glue packages in command :--glue "+glueCodePackagesToBeIncluded);
-				
-		System.setProperty("cucumber.options",
-				featureFilePath + " --glue " + glueCodePackagesToBeIncluded + " " + tagToIncludeCommandOption);
-		cucumberRunner = new TestNGCucumberRunner(this.getClass());
-		PropertyHolder.loadTestSuiteConfigurationsProperties();
-		String environment=PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
+
+		PropertyHolder.loadTestSuiteConfigProperties();
+		String environment = PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
 		PropertyHolder.loadEnvironmentConfigProperties(environment.toUpperCase());
+
+		String tagsToBeIncludedCommandOption = " --tags \"" + UtilityFunctions.fetchTagsToBeExecuted(tagsToExecute)
+				+ "\"";
+
+		System.out.println("********* tagExclue command :" + tagsToBeIncludedCommandOption);
+
+		String glueCodePackagesToBeIncluded = null != glueCodePackageName && glueCodePackageName.trim() != ""
+				? glueCodePackageName.replaceAll(",", " --glue ")
+				: "";
+		System.out.println("*********** glue packages in command :--glue " + glueCodePackagesToBeIncluded);
+
+		System.setProperty("cucumber.options",
+				featureFilePath + " --glue " + glueCodePackagesToBeIncluded + " " + tagsToBeIncludedCommandOption);
+		cucumberRunner = new TestNGCucumberRunner(this.getClass());
+
 	}
 
 	@AfterClass(alwaysRun = true)

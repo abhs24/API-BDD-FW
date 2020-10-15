@@ -254,4 +254,40 @@ public class UtilityFunctions {
 
 		return cal.getTime();
 	}
+	
+	public static String fetchTagsToBeExecuted(String tagsToExecuteFromTestNG) {
+
+		String tagsToBeExecuted = "";
+		try {
+		if (!PropertyHolder.testSuiteConfigurationsProperties.getProperty("additional.tags.to.execute").isEmpty()
+				|| !PropertyHolder.testSuiteConfigurationsProperties.getProperty("additional.tags.to.execute")
+						.equalsIgnoreCase("")) {
+			if (tagsToExecuteFromTestNG.trim() != "" && tagsToExecuteFromTestNG != null) {
+				tagsToBeExecuted = tagsToExecuteFromTestNG + " or "
+						+ PropertyHolder.testSuiteConfigurationsProperties.getProperty("additional.tags.to.execute");
+				System.out.println("********* Tags fetched from Property File :: "
+						+ PropertyHolder.testSuiteConfigurationsProperties.getProperty("additional.tags.to.execute"));
+				System.out.println("********* Tags fetched from TestNG.xml File :: " + tagsToExecuteFromTestNG);
+			} else {
+				tagsToBeExecuted = PropertyHolder.testSuiteConfigurationsProperties
+						.getProperty("additional.tags.to.execute");
+				System.out.println("********* Tags fetched only from Property File :: "
+						+ PropertyHolder.testSuiteConfigurationsProperties.getProperty("additional.tags.to.execute"));
+			}
+		} else {
+			if (tagsToExecuteFromTestNG.trim() != "" && tagsToExecuteFromTestNG != null) {
+				tagsToBeExecuted = tagsToExecuteFromTestNG;
+				System.out.println("********* Tags fetched only from TestNG.xml File :: " + tagsToExecuteFromTestNG);
+			} else {
+				tagsToBeExecuted = " ";
+				System.out.println(
+						"********* Tags Not Provided in testNG.xml or RunConfiguration.properties file, ignoring tags and executing all scenarios in the path");
+			}
+		}
+		}catch(Exception e) {
+			System.out.println("Exception*************");
+		}
+		return tagsToBeExecuted;
+	}
+
 }
