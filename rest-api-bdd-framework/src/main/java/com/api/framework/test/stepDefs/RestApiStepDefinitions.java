@@ -1,6 +1,8 @@
 package com.api.framework.test.stepDefs;
 
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.httpUtils.RestHttpHandlerObjectFactory;
@@ -16,6 +18,8 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class RestApiStepDefinitions {
+	
+	private static final Logger logger = LoggerFactory.getLogger(RestApiStepDefinitions.class);
 
 	@Given("the user is verifying {string} service")
 	public void the_user_wants_to_verify(String restService) {
@@ -29,7 +33,7 @@ public class RestApiStepDefinitions {
 		TestContext.getTestExecutionDataHolder().setTestCaseID(testCaseID);
 		ExtentLogger
 				.info("*********INFO : Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
-		TestContext.getLogger()
+		logger
 				.info("*********INFO : Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
 
 		String environment_name = PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
@@ -39,8 +43,8 @@ public class RestApiStepDefinitions {
 		ExtentLogger.info("*********INFO : Environment is set as : " + environment_name);
 		ExtentLogger.info("*********INFO : Application URL is : "
 				+ TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
-		TestContext.getLogger().info("*********INFO : Environment is set as : " + environment_name);
-		TestContext.getLogger().info("*********INFO : Application URL is : "
+		logger.info("*********INFO : Environment is set as : " + environment_name);
+		logger.info("*********INFO : Application URL is : "
 				+ TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
 
 	}
@@ -96,12 +100,12 @@ public class RestApiStepDefinitions {
 	public void the_user_sends_the_request_to_base_URI(String restHttpMethod) {
 
 		ExtentLogger.info("*********INFO : REST Method being executed :<b>" + restHttpMethod + "</b>");
-		TestContext.getLogger().info("*********INFO : REST Method being executed :" + restHttpMethod);
+		logger.info("*********INFO : REST Method being executed :" + restHttpMethod);
 
 		ExtentLogger.info("*********INFO : Request sent to Server : \n");
 		ExtentLogger.info(
 				MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
-		TestContext.getLogger().info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
 
 		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
 		TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
@@ -115,13 +119,13 @@ public class RestApiStepDefinitions {
 		ExtentLogger.info("*********INFO : Response received from Server : \n");
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
-		TestContext.getLogger().info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
+		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
 	}
 
 	@When("the user sends the {string} request to endpoint URI {string}")
 	public void the_user_sends_the_request_to_endpoint_URI(String restHttpMethod, String endPoint) {
 		ExtentLogger.info("*********INFO : REST Method being executed :<b>" + restHttpMethod + "</b>");
-		TestContext.getLogger().info("*********INFO : REST Method being executed :" + restHttpMethod);
+		logger.info("*********INFO : REST Method being executed :" + restHttpMethod);
 
 		if (null != endPoint && endPoint.contains("<<<")) {
 			List<String> endPointParameters = UtilityFunctions.findAllByRegEx("<<<\\w+>>>", endPoint);
@@ -138,14 +142,14 @@ public class RestApiStepDefinitions {
 
 		ExtentLogger.info("*********INFO : REST API request will be sent to <b> End point URL </b> :"
 				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
-		TestContext.getLogger().info("*********INFO : REST API request will be sent to End point URL : "
+		logger.info("*********INFO : REST API request will be sent to End point URL : "
 				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
 
 		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")) {
 			ExtentLogger.info("*********INFO : Request sent to Server : \n");
 			ExtentLogger.info(MarkupHelper
 					.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
-			TestContext.getLogger().info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+			logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
 		}
 
 		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
@@ -169,7 +173,7 @@ public class RestApiStepDefinitions {
 		ExtentLogger.info("*********INFO : Response received from Server : \n");
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
-		TestContext.getLogger().info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
+		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
 	}
 
 	@When("the user stores response node {string} value in property {string}")
@@ -203,13 +207,13 @@ public class RestApiStepDefinitions {
 		if (actualStatusCode == Integer.parseInt(expectedStatusCode)) {
 			ExtentLogger.info(
 					"*********INFO : Status code is matching with expected status code - " + actualStatusCode + ".");
-			TestContext.getLogger().info(
+			logger.info(
 					"*********INFO : Status code is matching with expected status code - " + actualStatusCode + ".");
 		} else {
 			ExtentLogger.error(
 					"*********ERROR : Status code is NOT matching with expected status code - actualStatusCode : "
 							+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode + "!!!");
-			TestContext.getLogger().error(
+			logger.error(
 					"*********ERROR : Status code is NOT matching with expected status code - actualStatusCode : "
 							+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode + "!!!");
 			Assert.fail("Status Code Mismatch !!!");
