@@ -37,7 +37,6 @@ public class PropertyHolder {
 		}
 	}
 
-
 	public static void loadTestSuiteConfigProperties() {
 		InputStream input;
 		try {
@@ -49,14 +48,23 @@ public class PropertyHolder {
 			testSuiteConfigurationsProperties.keySet().forEach(keyObj -> {
 
 				String currentPropertyKey = keyObj.toString();
+				String additionalPropertyPaths = "";
 				if (currentPropertyKey.equalsIgnoreCase("additional.property.files.path")) {
-					System.out.println("*******" + currentPropertyKey);
-					String[] additionalPropertyPaths = testSuiteConfigurationsProperties.get(currentPropertyKey)
-							.toString().split(";");
-					for (String additionalPropertyPath : additionalPropertyPaths) {
-						loadPropertyFile(additionalPropertyPath.trim());
-					}
 
+					additionalPropertyPaths = testSuiteConfigurationsProperties.get(currentPropertyKey).toString();
+
+					if (!additionalPropertyPaths.equalsIgnoreCase("")) {
+						String[] additionalPropertyPathsArray = additionalPropertyPaths.split(";");
+						for (String additionalPropertyPath : additionalPropertyPathsArray) {
+
+							loadPropertyFile(additionalPropertyPath.trim());
+						}
+					} else {
+						System.out.println(
+								"!!!!! additional.property.files.path value is EMPTY. \n Please provide at least one additional property path.");
+						logger.error(
+								"!!!!! additional.property.files.path value is EMPTY. \n Please provide at least one additional property path.");
+					}
 				}
 			});
 
