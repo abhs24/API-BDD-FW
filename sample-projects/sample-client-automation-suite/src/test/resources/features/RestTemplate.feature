@@ -1,5 +1,6 @@
 Feature: REST API Template
 
+	@High
   @REST_API_GET_OPTIONS_HEAD_TRACE
   Scenario Outline: To verify if the user is able to send <restHttpMethod> REST service
     Given Test Case id is "TC_ID_1<SrNo>"
@@ -15,6 +16,7 @@ Feature: REST API Template
       | 2    | customer    | OPTIONS        | /getAllCustomerList | JSON          | Mozilla/5.0 | application/json | 200        |
     
   #*************************************************************************************************************************************
+  @SanityTest
   @REST_API_POST_DELETE
   Scenario Outline: To verify if the is able to send POST request and then send DELETE request with parameter from POST response
     Given Test Case id is "TC_ID_1<SrNo>"
@@ -37,6 +39,7 @@ Feature: REST API Template
       | 1    | customer    | JSON          | Mozilla/5.0 | application/json | 200        |
 
   #*************************************************************************************************************************************
+  	@High
   @REST_API_POST_GET
   Scenario Outline: To verify if the is able to send POST request and then send GET request with parameter from POST response
     Given Test Case id is "TC_ID_1<SrNo>"
