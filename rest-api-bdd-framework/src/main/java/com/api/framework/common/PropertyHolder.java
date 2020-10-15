@@ -9,33 +9,87 @@ import java.util.Properties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.api.framework.listeners.ApiTestListener;
-
 public class PropertyHolder {
 
-	public static Properties webdriverProperties = null;;
-	public static Properties generalProperties = null;;
-	private static final Logger logger = LoggerFactory.getLogger(ApiTestListener.class);
+	public static Properties testSuiteConfigurationsProperties = null;
+	private static final Logger logger = LoggerFactory.getLogger(PropertyHolder.class);
 
-	public static void loadGeneralConfig() {
+	public static void loadPropertyFile(String propertyFilePath) {
 		InputStream input;
-		generalProperties = new Properties();
-		File[] files = new File("src/test/resources/properties").listFiles();
+		try {
+			input = new FileInputStream(propertyFilePath);
+			testSuiteConfigurationsProperties.load(input);
+
+		} catch (FileNotFoundException e) {
+			System.out.println("!!!!! " + propertyFilePath + " file Not found. \n Please create " + propertyFilePath
+					+ " as src/test/resources/properties/user-defined location and provide configuration properly.");
+			logger.error("!!!!! " + propertyFilePath + " file Not found. \n Please create " + propertyFilePath
+					+ " as src/test/resources/properties/user-defined  location and provide configuration properly.");
+			e.printStackTrace();
+			System.exit(-1);
+		} catch (IOException e) {
+			System.out.println("Error while loading property " + propertyFilePath
+					+ " file. \n Please check content of property file and try again.");
+			logger.error("Error while loading property " + propertyFilePath
+					+ " file. \n Please check content of property file and try again.");
+			e.printStackTrace();
+			System.exit(-1);
+		}
+	}
+
+
+	public static void loadTestSuiteConfigProperties() {
+		InputStream input;
+		try {
+			input = new FileInputStream("src/test/resources/properties/framework/test-suite-config.properties");
+			testSuiteConfigurationsProperties = new Properties();
+			testSuiteConfigurationsProperties.load(input);
+			loadPropertyFile("src/test/resources/properties/framework/run-config.properties");
+
+			testSuiteConfigurationsProperties.keySet().forEach(keyObj -> {
+
+				String currentPropertyKey = keyObj.toString();
+				if (currentPropertyKey.equalsIgnoreCase("additional.property.files.path")) {
+					System.out.println("*******" + currentPropertyKey);
+					String[] additionalPropertyPaths = testSuiteConfigurationsProperties.get(currentPropertyKey)
+							.toString().split(";");
+					for (String additionalPropertyPath : additionalPropertyPaths) {
+						loadPropertyFile(additionalPropertyPath.trim());
+					}
+
+				}
+			});
+
+		} catch (FileNotFoundException e) {
+			System.out.println(
+					"!!!!! test-suite-config.properties file Not found. \n Please create test-suite-config.properties as src/test/resources/properties/framework location and provide configuration properly.");
+			logger.error(
+					"!!!!! test-suite-config.properties file Not found. \n Please create test-suite-config.properties as src/test/resources/properties/framework location and provide configuration properly.");
+			e.printStackTrace();
+			System.exit(-1);
+		} catch (IOException e) {
+			System.out.println(
+					"Error while loading property test-suite-config.properties file. \n Please check content of property file and try again.");
+			logger.error(
+					"Error while loading property test-suite-config.properties file. \n Please check content of property file and try again.");
+			e.printStackTrace();
+			System.exit(-1);
+		}
+	}
+
+	public static void loadEnvironmentConfigProperties(String environment) {
+		InputStream input;
+		File[] files = new File("src/test/resources/properties/user-defined").listFiles();
 		for (File file : files) {
-			if (file.isDirectory()) {
-				logger.error(
-						"!!!!! Unexpected structure found : src/test/resources/properties folder contain sub folders. It should contain only properties files. Load properties form sub folder is not yet implemented.");
-			} else {
+			if (file.getName().equalsIgnoreCase(environment + "-env-config.properties")) {
 				try {
 					input = new FileInputStream(file);
-					Properties tempGeneralConfig = new Properties();
-					tempGeneralConfig.load(input);
-					generalProperties.putAll(tempGeneralConfig);
+					Properties environmentConfig = new Properties();
+					environmentConfig.load(input);
+					testSuiteConfigurationsProperties.putAll(environmentConfig);
 				} catch (FileNotFoundException e) {
-					logger.error("!!!!! " + file.getAbsolutePath()
-							+ " file Not found. \n Please create WebDriverConfig.properties as src/test/resources location and provide configuration properly.");
-					logger.error("!!!!!  " + file.getAbsolutePath()
-							+ " file Not found. \n Please create WebDriverConfig.properties as src/test/resources location and provide configuration properly.");
+					logger.error("!!!!! " + file.getAbsolutePath() + " file Not found. \n Please create " + environment
+							+ "-env-config.properties at src/test/resources/properties/user-defined location and provide configuration properly.");
 					e.printStackTrace();
 					// System.exit(-1);
 				} catch (IOException e) {

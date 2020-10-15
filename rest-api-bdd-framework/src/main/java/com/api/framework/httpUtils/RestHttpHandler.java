@@ -3,6 +3,7 @@ package com.api.framework.httpUtils;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 import org.apache.http.Header;
@@ -129,7 +130,7 @@ public class RestHttpHandler {
 		StringEntity entity;
 
 		try {
-			entity = new StringEntity(request);
+			entity = new StringEntity(request,StandardCharsets.UTF_8);
 			httpPostRequest.setEntity(entity);
 			closeableHttpResponse = httpClient.execute(httpPostRequest);		
 			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
@@ -169,7 +170,7 @@ public class RestHttpHandler {
 		StringEntity entity;
 
 		try {
-			entity = new StringEntity(request);
+			entity = new StringEntity(request,StandardCharsets.UTF_8);
 			httpPutRequest.setEntity(entity);
 			closeableHttpResponse = httpClient.execute(httpPutRequest);
 			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
@@ -293,7 +294,7 @@ public class RestHttpHandler {
 		StringEntity entity;
 
 		try {
-			entity = new StringEntity(request);
+			entity = new StringEntity(request,StandardCharsets.UTF_8);
 			httpPatchRequest.setEntity(entity);
 			closeableHttpResponse = httpClient.execute(httpPatchRequest);
 			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();

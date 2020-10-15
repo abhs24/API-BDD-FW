@@ -20,8 +20,8 @@ public class ExtentReportTestFactory {
 		ExtentSparkReporter htmlReporter = new ExtentSparkReporter("extent.html");
 		htmlReporter.config().setTheme(Theme.STANDARD);
 		String testSuiteName="";
-		if(null != PropertyHolder.generalProperties.getProperty("test.suite.name")) {
-			testSuiteName=PropertyHolder.generalProperties.getProperty("test.suite.name");
+		if(null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("test.suite.name")) {
+			testSuiteName=PropertyHolder.testSuiteConfigurationsProperties.getProperty("test.suite.name");
 		}else {
 			testSuiteName="Test Result";
 		}
