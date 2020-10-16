@@ -57,7 +57,11 @@ public class PropertyHolder {
 						String[] additionalPropertyPathsArray = additionalPropertyPaths.split(";");
 						for (String additionalPropertyPath : additionalPropertyPathsArray) {
 
-							loadPropertyFile(additionalPropertyPath.trim());
+							if (additionalPropertyPath.contains("/") && additionalPropertyPath.contains(".properties"))
+								loadPropertyFile(additionalPropertyPath.trim());
+							else
+								loadPropertyFile(
+										"src/test/resources/properties/user-defined/" + additionalPropertyPath.trim());
 						}
 					} else {
 						System.out.println(
