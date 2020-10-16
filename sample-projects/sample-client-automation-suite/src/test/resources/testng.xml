@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suite name="client-api-test" parallel="methods" thread-count = "10">
+<suite name="client-api-test" parallel="methods" data-provider-thread-count="50">
 
 <parameter name="featureFilePath" value="src/test/resources/features/RestTemplate.feature" /><!--  Mandatory : Run specific feature file -->
 <!-- <parameter name="featureFilePath" value="src/test/resources/features/"/>   Mandatory : Folder of feature file -->
 <parameter name="glueCodePackageName" value="com.api.framework.test.stepDefs,com.client.test.stepDefs"/> <!--  Mandatory : Package name of Step Definitions code. 
 If there are multiple step definitions file, please provide those comma(,) separated -->
- <parameter name="tagsToExecute" value=""/>
+ <parameter name="tagsToExecute" value="@High"/>
 <!-- Mandatory value can be {
 								<parameter name="tagsToExecute" value=""> //ignore tags
 								<parameter name="tagsToExecute" value="@High or @SanityTest">
