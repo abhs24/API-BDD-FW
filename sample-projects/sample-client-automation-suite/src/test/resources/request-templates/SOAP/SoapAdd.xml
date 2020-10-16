@@ -1,0 +1,9 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:cal="http://localhost/types/calculator">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <cal:AdditionInput>
+            <cal:number1>111</cal:number1>
+            <cal:number2>222</cal:number2>
+        </cal:AdditionInput>
+    </soapenv:Body>
+</soapenv:Envelope>
