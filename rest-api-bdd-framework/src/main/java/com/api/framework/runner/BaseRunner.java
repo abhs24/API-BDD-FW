@@ -23,7 +23,7 @@ public class BaseRunner {
 
 		PropertyHolder.loadTestSuiteConfigProperties();
 		String environment = PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
-		PropertyHolder.loadEnvironmentConfigProperties(environment.toUpperCase());
+		PropertyHolder.loadEnvironmentConfigProperties(environment.trim());
 
 		String tagsToBeIncludedCommandOption = " --tags \"" + UtilityFunctions.fetchTagsToBeExecuted(tagsToExecute)
 				+ "\"";

@@ -18,7 +18,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class RestApiStepDefinitions {
-	
+
 	private static final Logger logger = LoggerFactory.getLogger(RestApiStepDefinitions.class);
 
 	@Given("the user is verifying {string} service")
@@ -33,8 +33,7 @@ public class RestApiStepDefinitions {
 		TestContext.getTestExecutionDataHolder().setTestCaseID(testCaseID);
 		ExtentLogger
 				.info("*********INFO : Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
-		logger
-				.info("*********INFO : Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
+		logger.info("*********INFO : Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
 
 		String environment_name = PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
 		TestContext.getTestExecutionDataHolder().setTestCaseApplicationUrl(
@@ -213,9 +212,8 @@ public class RestApiStepDefinitions {
 			ExtentLogger.error(
 					"*********ERROR : Status code is NOT matching with expected status code - actualStatusCode : "
 							+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode + "!!!");
-			logger.error(
-					"*********ERROR : Status code is NOT matching with expected status code - actualStatusCode : "
-							+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode + "!!!");
+			logger.error("*********ERROR : Status code is NOT matching with expected status code - actualStatusCode : "
+					+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode + "!!!");
 			Assert.fail("Status Code Mismatch !!!");
 		}
 	}
