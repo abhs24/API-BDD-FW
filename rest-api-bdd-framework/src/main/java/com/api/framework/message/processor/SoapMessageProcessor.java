@@ -17,6 +17,7 @@ public class SoapMessageProcessor implements IMessageProcessor {
 	private String valueToBeUpdated;
 	private String assertionNodeXpath;
 	private String valueToBeCompared;
+	private String nameOfNode;
 	private Document resDocObject;
 
 	/**
@@ -178,28 +179,47 @@ public class SoapMessageProcessor implements IMessageProcessor {
 
 	@Override
 	public String applyPreProcessDeleteNodeInRequest(String strRequest, String preProcessNodePath) {
-		// TODO Auto-generated method stub
-		return null;
+		Document reqDocObject = XmlHandler.parseXmlRequestInStringFormat(strRequest);
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		XmlHandler.deleteNode(reqDocObject, preProcessNodeXpath);
+		updatedRequestAfterPreProcess = reqDocObject.asXML();
+		return updatedRequestAfterPreProcess;
 	}
-
+	
 	@Override
 	public String applyPreProcessAddPrecedingNodeInRequest(String strRequest, String preProcessNodePath,
 			String nodeName) {
-		// TODO Auto-generated method stub
-		return null;
+		Document reqDocObject = XmlHandler.parseXmlRequestInStringFormat(strRequest);
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		nameOfNode = nodeName;
+		XmlHandler.addNodeBeforeReferenceNode(reqDocObject, nameOfNode, preProcessNodeXpath);
+		updatedRequestAfterPreProcess = reqDocObject.asXML();
+		return updatedRequestAfterPreProcess;
 	}
 
 	@Override
 	public String applyPreProcessAddFollowingNodeInRequest(String strRequest, String preProcessNodePath,
 			String nodeName) {
-		// TODO Auto-generated method stub
-		return null;
+		Document reqDocObject = XmlHandler.parseXmlRequestInStringFormat(strRequest);
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		nameOfNode = nodeName;
+		XmlHandler.addNodeAfterReferenceNode(reqDocObject, nameOfNode, preProcessNodeXpath);
+		updatedRequestAfterPreProcess = reqDocObject.asXML();
+		return updatedRequestAfterPreProcess;
 	}
 
 	@Override
 	public String applyPreProcessAddChildNodeInRequest(String strRequest, String preProcessNodePath, String nodeName) {
-		// TODO Auto-generated method stub
-		return null;
+		Document reqDocObject = XmlHandler.parseXmlRequestInStringFormat(strRequest);
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		nameOfNode = nodeName;
+		XmlHandler.addChildNode(reqDocObject, nameOfNode, preProcessNodeXpath);
+		updatedRequestAfterPreProcess = reqDocObject.asXML();
+		return updatedRequestAfterPreProcess;
 	}
 
 }

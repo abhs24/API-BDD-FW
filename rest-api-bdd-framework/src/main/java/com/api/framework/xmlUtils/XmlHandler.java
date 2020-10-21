@@ -172,7 +172,6 @@ public class XmlHandler {
 			Node nodeToBeDeleted = doc.selectSingleNode(xpathOfNode);
 			nodeToBeDeleted.detach();
 			ExtentLogger.info("*********INFO : Node Deleted : [" + xpathOfNode + "] ");
-			formatXmlDocument(doc);
 		} catch (Exception e) {
 			ExtentLogger.info("*********ERROR : Exception Occurred while deleting node [" + xpathOfNode + "] !!!");
 			ExtentLogger.error(e);
@@ -306,23 +305,6 @@ public class XmlHandler {
 		}
 
 		return result;
-	}
-
-	public static void main(String[] args) {
-
-		String template = parseXmlFile("src/main/resources/TestCaseTemplate.xml");
-		Document doc = parseXmlRequestInStringFormat(template);
-		formatXmlDocument(doc);
-//		deleteNode(doc, "//Auth/Practice");
-		addNodeBeforeReferenceNode(doc, "node8", "//Auth/cardDataSource");
-		addNodeAfterReferenceNode(doc, "nodeAfter", "//Auth/cardDataSource");
-//		addNodeText(doc, "text1", "//Auth//node7");
-		addChildNode(doc, "child8", "//Auth/node8");
-//		addNodeText(doc, "text2", "//Auth/node8");
-//		addNodeWithOutValue(doc, "child1", "//Auth/cardDataSource");
-//		addChildNode(doc, "child2", "Sample6", "//Auth/child1");
-		formatXmlDocument(doc);
-
 	}
 
 }
