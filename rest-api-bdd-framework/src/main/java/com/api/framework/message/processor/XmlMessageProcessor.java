@@ -17,6 +17,7 @@ public class XmlMessageProcessor implements IMessageProcessor {
 	private String valueToBeUpdated;
 	private String assertionNodeXpath;
 	private String valueToBeCompared;
+	private String nameOfNode;
 	private Document resDocObject;
 
 	/**
@@ -31,7 +32,7 @@ public class XmlMessageProcessor implements IMessageProcessor {
 	 * @return String updatedReuestAfterPreProcess
 	 */
 	@Override
-	public String applyPreProcessOnTestRequest(String strRequest, Map<String, String> testResponseValueMap,
+	public String applyPreProcessModifyNodeValueInRequest(String strRequest, Map<String, String> testResponseValueMap,
 			String preProcessNode, String preProcessValue) {
 
 		Document reqDocObject = XmlHandler.parseXmlRequestInStringFormat(strRequest);
@@ -174,6 +175,51 @@ public class XmlMessageProcessor implements IMessageProcessor {
 			Assert.fail("*********ERROR : Test Case Failed !!!");
 		}
 		return testResultFlag;
+	}
+
+	@Override
+	public String applyPreProcessDeleteNodeInRequest(String strRequest, String preProcessNodePath) {
+		Document reqDocObject = XmlHandler.parseXmlRequestInStringFormat(strRequest);
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		XmlHandler.deleteNode(reqDocObject, preProcessNodeXpath);
+		updatedRequestAfterPreProcess = reqDocObject.asXML();
+		return updatedRequestAfterPreProcess;
+	}
+	
+	@Override
+	public String applyPreProcessAddPrecedingNodeInRequest(String strRequest, String preProcessNodePath,
+			String nodeName) {
+		Document reqDocObject = XmlHandler.parseXmlRequestInStringFormat(strRequest);
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		nameOfNode = nodeName;
+		XmlHandler.addNodeBeforeReferenceNode(reqDocObject, nameOfNode, preProcessNodeXpath);
+		updatedRequestAfterPreProcess = reqDocObject.asXML();
+		return updatedRequestAfterPreProcess;
+	}
+
+	@Override
+	public String applyPreProcessAddFollowingNodeInRequest(String strRequest, String preProcessNodePath,
+			String nodeName) {
+		Document reqDocObject = XmlHandler.parseXmlRequestInStringFormat(strRequest);
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		nameOfNode = nodeName;
+		XmlHandler.addNodeAfterReferenceNode(reqDocObject, nameOfNode, preProcessNodeXpath);
+		updatedRequestAfterPreProcess = reqDocObject.asXML();
+		return updatedRequestAfterPreProcess;
+	}
+
+	@Override
+	public String applyPreProcessAddChildNodeInRequest(String strRequest, String preProcessNodePath, String nodeName) {
+		Document reqDocObject = XmlHandler.parseXmlRequestInStringFormat(strRequest);
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		nameOfNode = nodeName;
+		XmlHandler.addChildNode(reqDocObject, nameOfNode, preProcessNodeXpath);
+		updatedRequestAfterPreProcess = reqDocObject.asXML();
+		return updatedRequestAfterPreProcess;
 	}
 
 }
