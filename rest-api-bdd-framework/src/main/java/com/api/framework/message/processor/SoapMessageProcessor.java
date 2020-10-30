@@ -182,7 +182,7 @@ public class SoapMessageProcessor implements IMessageProcessor {
 		Document reqDocObject = XmlHandler.parseXmlRequestInStringFormat(strRequest);
 		String updatedRequestAfterPreProcess = "";
 		preProcessNodeXpath = preProcessNodePath;
-		XmlHandler.deleteNode(reqDocObject, preProcessNodeXpath);
+		XmlFunctions.deleteNodeInRequestXml(reqDocObject, preProcessNodeXpath);
 		updatedRequestAfterPreProcess = reqDocObject.asXML();
 		return updatedRequestAfterPreProcess;
 	}
@@ -194,7 +194,7 @@ public class SoapMessageProcessor implements IMessageProcessor {
 		String updatedRequestAfterPreProcess = "";
 		preProcessNodeXpath = preProcessNodePath;
 		nameOfNode = nodeName;
-		XmlHandler.addNodeBeforeReferenceNode(reqDocObject, nameOfNode, preProcessNodeXpath);
+		XmlFunctions.addPrecedingNodeInRequestXml(reqDocObject, preProcessNodeXpath, nameOfNode);
 		updatedRequestAfterPreProcess = reqDocObject.asXML();
 		return updatedRequestAfterPreProcess;
 	}
@@ -206,7 +206,7 @@ public class SoapMessageProcessor implements IMessageProcessor {
 		String updatedRequestAfterPreProcess = "";
 		preProcessNodeXpath = preProcessNodePath;
 		nameOfNode = nodeName;
-		XmlHandler.addNodeAfterReferenceNode(reqDocObject, nameOfNode, preProcessNodeXpath);
+		XmlFunctions.addFollowingNodeInRequestXml(reqDocObject, preProcessNodeXpath, nameOfNode);
 		updatedRequestAfterPreProcess = reqDocObject.asXML();
 		return updatedRequestAfterPreProcess;
 	}
@@ -217,7 +217,7 @@ public class SoapMessageProcessor implements IMessageProcessor {
 		String updatedRequestAfterPreProcess = "";
 		preProcessNodeXpath = preProcessNodePath;
 		nameOfNode = nodeName;
-		XmlHandler.addChildNode(reqDocObject, nameOfNode, preProcessNodeXpath);
+		XmlFunctions.addChildNodeInRequestXml(reqDocObject, preProcessNodeXpath, nameOfNode);
 		updatedRequestAfterPreProcess = reqDocObject.asXML();
 		return updatedRequestAfterPreProcess;
 	}
