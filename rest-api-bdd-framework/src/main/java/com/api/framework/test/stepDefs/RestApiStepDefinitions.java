@@ -69,7 +69,7 @@ public class RestApiStepDefinitions {
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessValue(requestNodeValue);
 		TestContext.getTestExecutionDataHolder().setTestCaseTemplateRequest(
-				MessageProcessorFactory.getIMessageProcessorTypeInstance().applyPreProcessOnTestRequest(
+				MessageProcessorFactory.getIMessageProcessorTypeInstance().applyPreProcessModifyNodeValueInRequest(
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCaseResponseValueMap(),
 						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode(),
@@ -216,6 +216,52 @@ public class RestApiStepDefinitions {
 					+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode + "!!!");
 			Assert.fail("Status Code Mismatch !!!");
 		}
+	}
+	
+	@When("the user deletes request node having path as {string}")
+	public void the_user_deletes_request_node_having_path_as(String requestNodeXpath) {
+
+		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
+		TestContext.getTestExecutionDataHolder().setTestCaseTemplateRequest(
+				MessageProcessorFactory.getIMessageProcessorTypeInstance().applyPreProcessDeleteNodeInRequest(
+						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
+						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode()));
+	}
+	
+	@When("the user creates preceding sibling with name {string} to request node having path {string}")
+	public void the_user_creates_proceding_sibling_with_name_to_request_node_as(String nodeName, String requestNodeXpath) {
+ 
+		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
+		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNodeName(nodeName);
+		TestContext.getTestExecutionDataHolder().setTestCaseTemplateRequest(
+				MessageProcessorFactory.getIMessageProcessorTypeInstance().applyPreProcessAddPrecedingNodeInRequest(
+						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
+						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode(),
+						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNodeName()));
+	}
+	
+	@When("the user creates following sibling with name {string} to request node having path {string}")
+	public void the_user_creates_following_sibling_with_name_to_request_node_as(String nodeName, String requestNodeXpath) {
+ 
+		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
+		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNodeName(nodeName);
+		TestContext.getTestExecutionDataHolder().setTestCaseTemplateRequest(
+				MessageProcessorFactory.getIMessageProcessorTypeInstance().applyPreProcessAddFollowingNodeInRequest(
+						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
+						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode(),
+						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNodeName()));
+	}
+	
+	@When("the user creates child with name {string} to request node having path {string}")
+	public void the_user_creates_child_with_name_to_request_node_as(String nodeName, String requestNodeXpath) {
+ 
+		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
+		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNodeName(nodeName);
+		TestContext.getTestExecutionDataHolder().setTestCaseTemplateRequest(
+				MessageProcessorFactory.getIMessageProcessorTypeInstance().applyPreProcessAddChildNodeInRequest(
+						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
+						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode(),
+						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNodeName()));
 	}
 
 }

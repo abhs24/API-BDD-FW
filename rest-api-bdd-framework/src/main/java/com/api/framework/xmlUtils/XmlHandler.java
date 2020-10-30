@@ -5,14 +5,19 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.StringReader;
+import java.util.List;
+
+import org.dom4j.Branch;
 import org.dom4j.Document;
 import org.dom4j.Element;
 import org.dom4j.Node;
 import org.dom4j.io.OutputFormat;
 import org.dom4j.io.SAXReader;
 import org.dom4j.io.XMLWriter;
-import org.testng.Assert;
+import org.dom4j.tree.DefaultElement;
+import org.dom4j.tree.DefaultText;
 import org.xml.sax.InputSource;
+
 import com.api.framework.reporting.ExtentLogger;
 
 public class XmlHandler {
@@ -156,11 +161,105 @@ public class XmlHandler {
 		return attributeValue;
 	}
 
+	/**
+	 * This method will delete the node
+	 * 
+	 * @param doc
+	 * @param xpathOfNode
+	 */
 	public static void deleteNode(Document doc, String xpathOfNode) {
+		try {
+			Node nodeToBeDeleted = doc.selectSingleNode(xpathOfNode);
+			nodeToBeDeleted.detach();
+			ExtentLogger.info("*********INFO : Node Deleted : [" + xpathOfNode + "] ");
+		} catch (Exception e) {
+			ExtentLogger.info("*********ERROR : Exception Occurred while deleting node [" + xpathOfNode + "] !!!");
+			ExtentLogger.error(e);
+		}
+	}
 
-		Node nodeToBeDeleted = doc.selectSingleNode(xpathOfNode);
-		nodeToBeDeleted.detach();
+	/**
+	 * This method will add child node to given reference node. This should be used
+	 * only if there is no child node
+	 * 
+	 * @param doc
+	 * @param nodeName
+	 * @param nodeValue
+	 * @param xpathOfReferenceNode
+	 */
+	public static void addChildNode(Document doc, String nodeName, String xpathOfReferenceNode) {
+		try {
+			Node node = doc.selectSingleNode(xpathOfReferenceNode);
+			((Branch) node).addElement(nodeName).addText("");
+			ExtentLogger.info("*********INFO : Child Node '" + nodeName + "' Added to [" + xpathOfReferenceNode + "] ");
+		} catch (Exception e) {
+			ExtentLogger.info("*********ERROR : Exception Occurred while addding Child Node '" + nodeName + "' to ["
+					+ xpathOfReferenceNode + "] !!!");
+			ExtentLogger.error(e);
+		}
+	}
 
+	/**
+	 * This method will add preceding sibling node to the given reference node
+	 * 
+	 * @param doc
+	 * @param nodeName
+	 * @param nodeValue
+	 * @param xpathOfReferenceNode
+	 */
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	public static void addNodeBeforeReferenceNode(Document doc, String nodeName, String xpathOfReferenceNode) {
+
+		try {
+			Node refNode = doc.selectSingleNode(xpathOfReferenceNode);
+			Element parentElement = refNode.getParent();
+			int index = parentElement.indexOf(refNode);
+			DefaultElement newElement = new DefaultElement(nodeName);
+			newElement.add(new DefaultText(""));
+			if (index > 0) {
+				List parentContent = doc.getRootElement().content();
+				if (parentContent != null) {
+					parentContent.add(index - 1, newElement);
+				}
+			}
+			ExtentLogger.info(
+					"*********INFO : Node '" + nodeName + "' added before the node [" + xpathOfReferenceNode + "] ");
+		} catch (Exception e) {
+			ExtentLogger.info("*********ERROR : Exception Occurred while adding node '" + nodeName
+					+ "' to the parent node of [" + xpathOfReferenceNode + "] !!!");
+			ExtentLogger.error(e);
+		}
+	}
+
+	/**
+	 * This method will add following sibling node to the given reference node
+	 * 
+	 * @param doc
+	 * @param nodeName
+	 * @param xpathOfReferenceNode
+	 */
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	public static void addNodeAfterReferenceNode(Document doc, String nodeName, String xpathOfReferenceNode) {
+
+		try {
+			Node refNode = doc.selectSingleNode(xpathOfReferenceNode);
+			Element parentElement = refNode.getParent();
+			int index = parentElement.indexOf(refNode);
+			DefaultElement newElement = new DefaultElement(nodeName);
+			newElement.add(new DefaultText(""));
+			if (index > 0) {
+				List parentContent = doc.getRootElement().content();
+				if (parentContent != null) {
+					parentContent.add(index + 1, newElement);
+				}
+			}
+			ExtentLogger.info(
+					"*********INFO : Node '" + nodeName + "' added after the node [" + xpathOfReferenceNode + "] ");
+		} catch (Exception e) {
+			ExtentLogger.info("*********ERROR : Exception Occurred while adding node '" + nodeName
+					+ "' to the parent node of [" + xpathOfReferenceNode + "] !!!");
+			ExtentLogger.error(e);
+		}
 	}
 
 	public static Boolean compareEqualsNodeValue(Document doc, String xpathOfNode, String valueToBeCompared) {
@@ -207,4 +306,5 @@ public class XmlHandler {
 
 		return result;
 	}
+
 }

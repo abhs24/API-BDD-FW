@@ -31,7 +31,8 @@ public class JsonMessageProcessor implements IMessageProcessor {
 	 * @return String updatedReuestAfterPreProcess
 	 */
 	@Override
-	public String applyPreProcessOnTestRequest(String strRequest, Map<String, String> testResponseValueMap,
+
+	public String applyPreProcessModifyNodeValueInRequest(String strRequest, Map<String, String> testResponseValueMap,
 			String preProcessNode, String preProcessValue) {
 
 		String updatedReuestAfterPreProcess = "";
@@ -211,5 +212,31 @@ public class JsonMessageProcessor implements IMessageProcessor {
 
 		});
 		return valueToBeCompared;
+	}
+
+	@Override
+	public String applyPreProcessDeleteNodeInRequest(String strRequest, String preProcessNodePath) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String applyPreProcessAddPrecedingNodeInRequest(String strRequest, String preProcessNodePath,
+			String nodeName) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String applyPreProcessAddFollowingNodeInRequest(String strRequest, String preProcessNodePath,
+			String nodeName) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String applyPreProcessAddChildNodeInRequest(String strRequest, String preProcessNodePath, String nodeName) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 }

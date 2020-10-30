@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -47,10 +48,8 @@ public class PropertyHolder {
 			testSuiteConfigurationsProperties.load(input);
 			loadPropertyFile("src/test/resources/properties/framework/run-config.properties");
 
-			// testSuiteConfigurationsProperties.keySet().forEach(keyObj -> { //lambda 
-			Set<Object> keyObjArray = testSuiteConfigurationsProperties.keySet();
+			Set<Object> keyObjArray = testSuiteConfigurationsProperties.keySet().stream().collect(Collectors.toSet());
 			for (Object keyObj : keyObjArray) {
-
 				String currentPropertyKey = keyObj.toString();
 				String additionalPropertyPaths = "";
 				if (currentPropertyKey.equalsIgnoreCase("additional.property.files.path")) {
@@ -75,7 +74,6 @@ public class PropertyHolder {
 					}
 				}
 			}
-			// });
 
 		} catch (FileNotFoundException e) {
 			System.out.println(
