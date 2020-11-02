@@ -20,5 +20,21 @@ public class JsonFunctions extends JsonHandler {
 		testResult = compareEqualsJsonNodeValue(strJsonResponse, xpathOfJsonNode, valueToBeCompared);
 		return testResult;
 	}
+	
+	public static String deleteNodeInRequestJson(String strJsonRequest, String xpathOfJsonNode) {
+		return deleteJsonNode(strJsonRequest, xpathOfJsonNode);
+	}
+	
+	public static String addPrecedingNodeInRequestJson(String strJsonRequest, String xpathOfJsonNode, String nodeName) {
+		return addPrecedingSiblingJsonNode(strJsonRequest, xpathOfJsonNode, nodeName);
+	}
+	
+	public static String addFollowingNodeInRequestJson(String strJsonRequest, String xpathOfJsonNode, String nodeName) {
+		return addFollowingSiblingJsonNode(strJsonRequest, xpathOfJsonNode, nodeName);
+	}
+	
+	public static String addChildNodeInRequestJson(String strJsonRequest, String xpathOfJsonNode, String nodeName) {
+		return addChildJsonNode(strJsonRequest, xpathOfJsonNode, nodeName);
+	}
 
 }
