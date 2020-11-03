@@ -89,28 +89,28 @@ public class JsonHandler {
 					result = true;
 					ExtentLogger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \""
 							+ valueToBeCompared + "\" has been verified successfully.");
-					logger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \""
-							+ valueToBeCompared + "\" has been verified successfully.");
+					logger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \"" + valueToBeCompared
+							+ "\" has been verified successfully.");
 				} else {
 					result = false;
 					ExtentLogger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode
 							+ "]" + "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
-					logger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode
-							+ "]" + "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
+					logger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]"
+							+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
 				}
 			} else {
 				if (actualValue.equalsIgnoreCase(valueToBeCompared)) {
 					result = true;
 					ExtentLogger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \""
 							+ valueToBeCompared + "\" has been verified successfully.");
-					logger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \""
-							+ valueToBeCompared + "\" has been verified successfully.");
+					logger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \"" + valueToBeCompared
+							+ "\" has been verified successfully.");
 				} else {
 					result = false;
 					ExtentLogger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode
 							+ "]" + "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
-					logger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode
-							+ "]" + "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
+					logger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]"
+							+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
 				}
 			}
 
@@ -187,8 +187,7 @@ public class JsonHandler {
 			ExtentLogger
 					.error("*********ERROR : Exception Occurred while adding node to [" + xpathOfJsonNode + "] !!!");
 			ExtentLogger.error(e);
-			logger
-			.error("*********ERROR : Exception Occurred while adding node to [" + xpathOfJsonNode + "] !!!");
+			logger.error("*********ERROR : Exception Occurred while adding node to [" + xpathOfJsonNode + "] !!!");
 			e.printStackTrace();
 		}
 
@@ -209,15 +208,13 @@ public class JsonHandler {
 		JsonNode jsonNode = null;
 		try {
 			jsonDocumentContext = JsonPath.parse(strJsonRequest);
-			String nameOfNode = "\"" + nodeName + "\" :\"dummy\"";
-
 			// Reformatting the json path as per Jackson libraries requirement
 			String xpathOfRefJsonNode = xpathOfJsonNode.replace(".", "/").replace("$", "");
-
 			ObjectMapper objectMapper = new ObjectMapper();
 			jsonNode = objectMapper.readTree(jsonDocumentContext.jsonString().toString());
-			//logger.info("Before adding node "+jsonNode.toPrettyString());
+			// logger.info("Before adding node "+jsonNode.toPrettyString());
 
+			String nameOfNode = "\"" + nodeName + "\" :\"dummy\"";
 			JsonPointer valueNodePointer = JsonPointer.compile(xpathOfRefJsonNode);
 			JsonPointer containerPointer = valueNodePointer.head();
 			JsonNode parentJsonNode = jsonNode.at(containerPointer);
@@ -231,21 +228,15 @@ public class JsonHandler {
 
 			// Remove the parent node so that we can replace it with newly created parent
 			// node
-			((ObjectNode) parentJsonNode).removeAll();
-			JsonPointer valueNodePointer1 = JsonPointer.compile(containerPointer.toString());
-			JsonPointer containerPointer1 = valueNodePointer1.head();
-			JsonNode parentJsonNode1 = jsonNode.at(containerPointer1);
-			((ObjectNode) parentJsonNode1).replace(parentfieldName, actualObj);
-			// Print the json
-			// System.out.println("After adding node "+jsonNode.toPrettyString());
+			jsonNode = removeAndReplaceWithNewNode(jsonNode, parentJsonNode, containerPointer, parentfieldName,
+					actualObj);
 			ExtentLogger.info("*********INFO : Node [" + nodeName + "] has been added before " + xpathOfJsonNode);
 			logger.info("*********INFO : Node [" + nodeName + "] has been added before " + xpathOfJsonNode);
 		} catch (Exception e) {
 			ExtentLogger.error(
 					"*********ERROR : Exception Occurred while adding node before [" + xpathOfJsonNode + "] !!!");
 			ExtentLogger.error(e);
-			logger.error(
-					"*********ERROR : Exception Occurred while adding node before [" + xpathOfJsonNode + "] !!!");
+			logger.error("*********ERROR : Exception Occurred while adding node before [" + xpathOfJsonNode + "] !!!");
 			e.printStackTrace();
 		}
 
@@ -267,11 +258,11 @@ public class JsonHandler {
 		try {
 			jsonDocumentContext = JsonPath.parse(strJsonRequest);
 			// Using Jackson Library
-			String xpathOfRefJsonNode = xpathOfJsonNode.replace(".", "/").replace("$", "");
-
 			ObjectMapper objectMapper = new ObjectMapper();
 			JsonNode jsonNode = objectMapper.readTree(jsonDocumentContext.jsonString().toString());
-			//logger.info("Before adding node " + jsonNode.toPrettyString());
+			// logger.info("Before adding node " + jsonNode.toPrettyString());
+
+			String xpathOfRefJsonNode = xpathOfJsonNode.replace(".", "/").replace("$", "");
 
 			JsonPointer valueNodePointer = JsonPointer.compile(xpathOfRefJsonNode);
 			JsonPointer containerNodePointer = valueNodePointer.head();
@@ -279,27 +270,13 @@ public class JsonHandler {
 			String fieldName = valueNodePointer.last().toString().replace("/", "");
 			JsonNode parentNodeValue = jsonNode.at(containerNodePointer);
 
-			// Get all the keys in parent node and add them to Array
 			JsonNode parentNodeToBeModified = objectMapper.readTree(parentNodeValue.toPrettyString());
-			Iterator<String> keys = parentNodeToBeModified.fieldNames();
-			ArrayList<String> siblingsArrayList = new ArrayList<String>();
-			while (keys.hasNext()) {
-				String key = keys.next();
-				siblingsArrayList.add(key);
-			}
-
+			ArrayList<String> siblingsArrayList = getAllKeysOfNodeAsArrayList(parentNodeToBeModified);
 			// If the node to be updated is last node in parent, add the node directly
 			if (siblingsArrayList.get(siblingsArrayList.size() - 1).equalsIgnoreCase(fieldName)) {
-				// Putting dummy value to the node created
 				((ObjectNode) parentNodeToBeModified).put(nodeName, "dummy");
-
-				// Remove the parent node and replace it with updated parent node reference
-				((ObjectNode) parentNodeValue).removeAll();
-				JsonPointer valueNodePointer1 = JsonPointer.compile(containerNodePointer.toString());
-				JsonPointer containerPointer1 = valueNodePointer1.head();
-				JsonNode parentJsonNode1 = jsonNode.at(containerPointer1);
-				((ObjectNode) parentJsonNode1).replace(parentFieldName, parentNodeToBeModified);
-				outputJson = jsonNode.toPrettyString();
+				outputJson = removeAndReplaceWithNewNode(jsonNode, parentNodeValue, containerNodePointer,
+						parentFieldName, parentNodeToBeModified).toPrettyString();
 			}
 			// If the node to be updated is not last node, add preceding sibling to the next
 			// node
@@ -315,12 +292,48 @@ public class JsonHandler {
 			ExtentLogger
 					.error("*********ERROR : Exception Occurred while adding node after [" + xpathOfJsonNode + "] !!!");
 			ExtentLogger.error(e);
-			logger
-			.error("*********ERROR : Exception Occurred while adding node after [" + xpathOfJsonNode + "] !!!");
+			logger.error("*********ERROR : Exception Occurred while adding node after [" + xpathOfJsonNode + "] !!!");
 			e.printStackTrace();
 		}
 
 		return outputJson;
+	}
+
+	/**
+	 * This method will return all the keys inside a node as array list
+	 * 
+	 * @param node
+	 * @return arrayList
+	 */
+	public static ArrayList<String> getAllKeysOfNodeAsArrayList(JsonNode node) {
+		Iterator<String> keys = node.fieldNames();
+		ArrayList<String> arrayList = new ArrayList<String>();
+		while (keys.hasNext()) {
+			String key = keys.next();
+			arrayList.add(key);
+		}
+
+		return arrayList;
+	}
+
+	/**
+	 * This method will remove the given node and replace it with new node provided
+	 * 
+	 * @param rootJsonNode
+	 * @param parentJsonNode
+	 * @param parentNodePointer
+	 * @param nodeName
+	 * @param newNode
+	 * @return
+	 */
+	public static JsonNode removeAndReplaceWithNewNode(JsonNode rootJsonNode, JsonNode parentJsonNode,
+			JsonPointer parentNodePointer, String nodeName, JsonNode newNode) {
+		((ObjectNode) parentJsonNode).removeAll();
+		JsonPointer valueNodePointer = JsonPointer.compile(parentNodePointer.toString());
+		JsonPointer containerPointer = valueNodePointer.head();
+		JsonNode parentNode = rootJsonNode.at(containerPointer);
+		((ObjectNode) parentNode).replace(nodeName, newNode);
+		return rootJsonNode;
 	}
 
 }
