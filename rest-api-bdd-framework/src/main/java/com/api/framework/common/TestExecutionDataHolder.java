@@ -22,6 +22,7 @@ public class TestExecutionDataHolder {
 	private ThreadLocal<String> testCasePreProcessValue = new ThreadLocal<String>();
 	private ThreadLocal<String> testCaseHeaderParameter = new ThreadLocal<String>();
 	private ThreadLocal<String> testCaseHeaderValue = new ThreadLocal<String>();
+	private ThreadLocal<String> testCasePreProcessNodeName = new ThreadLocal<String>();
 	private String restService;
 	private String endPointURL;
 	private HashMap<String, String> headersMap = new HashMap<String, String>();
@@ -105,6 +106,10 @@ public class TestExecutionDataHolder {
 	public String getTestCaseHeaderValue() {
 		return testCaseHeaderValue.get();
 	}
+	
+	public String getTestCasePreProcessNodeName() {
+		return testCasePreProcessNodeName.get();
+	}
 
 	public void setTestCaseID(String testCaseID) {
 		this.testCaseID = testCaseID;
@@ -176,5 +181,9 @@ public class TestExecutionDataHolder {
 
 	public void setRestService(String restService) {
 		this.restService = restService;
+	}
+
+	public void setTestCasePreProcessNodeName(String testCasePreProcessNodeName) {
+		this.testCasePreProcessNodeName.set(testCasePreProcessNodeName);
 	}
 }

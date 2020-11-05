@@ -5,17 +5,27 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.StringReader;
+import java.util.List;
+
+import org.dom4j.Branch;
 import org.dom4j.Document;
 import org.dom4j.Element;
 import org.dom4j.Node;
 import org.dom4j.io.OutputFormat;
 import org.dom4j.io.SAXReader;
 import org.dom4j.io.XMLWriter;
-import org.testng.Assert;
+import org.dom4j.tree.DefaultElement;
+import org.dom4j.tree.DefaultText;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xml.sax.InputSource;
+
+import com.api.framework.jsonUtils.JsonHandler;
 import com.api.framework.reporting.ExtentLogger;
 
 public class XmlHandler {
+	
+	private static final Logger logger = LoggerFactory.getLogger(XmlHandler.class);
 
 	private static Element rootElement;
 	private static Document objXmlDocument;
@@ -55,6 +65,8 @@ public class XmlHandler {
 
 			ExtentLogger.error("*********ERROR : Exception occurred while fetching request template !!!");
 			ExtentLogger.error(e);
+			logger.error("*********ERROR : Exception occurred while fetching request template !!!");
+			e.printStackTrace();
 		}
 		return templatePath;
 	}
@@ -68,6 +80,8 @@ public class XmlHandler {
 		} catch (Exception e) {
 			ExtentLogger.error("*********ERROR : Exception occurred while reading the XML request !!!");
 			ExtentLogger.error(e);
+			logger.error("*********ERROR : Exception occurred while reading the XML request !!!");
+			e.printStackTrace();
 		}
 		return objXmlReqDocument;
 	}
@@ -121,8 +135,11 @@ public class XmlHandler {
 			if (node != null) {
 				nodeValue = node.getText();
 				ExtentLogger.info("*********INFO : Value of Node [" + xpathOfNode + "] is \"" + nodeValue + "\"");
-			} else
+				logger.info("*********INFO : Value of Node [" + xpathOfNode + "] is \"" + nodeValue + "\"");
+			} else {
 				ExtentLogger.info("*********INFO : Node [" + xpathOfNode + "] is not present in the response !!!");
+				logger.info("*********INFO : Node [" + xpathOfNode + "] is not present in the response !!!");
+			}
 
 		} catch (Exception e) {
 			ExtentLogger.info("*********ERROR : Exception Occurred while fetching value of [" + xpathOfNode + "] !!!");
@@ -156,11 +173,120 @@ public class XmlHandler {
 		return attributeValue;
 	}
 
+	/**
+	 * This method will delete the node
+	 * 
+	 * @param doc
+	 * @param xpathOfNode
+	 */
 	public static void deleteNode(Document doc, String xpathOfNode) {
+		try {
+			Node nodeToBeDeleted = doc.selectSingleNode(xpathOfNode);
+			nodeToBeDeleted.detach();
+			ExtentLogger.info("*********INFO : Node Deleted : [" + xpathOfNode + "] ");
+		} catch (Exception e) {
+			ExtentLogger.info("*********ERROR : Exception Occurred while deleting node [" + xpathOfNode + "] !!!");
+			ExtentLogger.error(e);
+			logger.info("*********ERROR : Exception Occurred while deleting node [" + xpathOfNode + "] !!!");
+			e.printStackTrace();
+		}
+	}
 
-		Node nodeToBeDeleted = doc.selectSingleNode(xpathOfNode);
-		nodeToBeDeleted.detach();
+	/**
+	 * This method will add child node to given reference node. This should be used
+	 * only if there is no child node
+	 * 
+	 * @param doc
+	 * @param nodeName
+	 * @param nodeValue
+	 * @param xpathOfReferenceNode
+	 */
+	public static void addChildNode(Document doc, String nodeName, String xpathOfReferenceNode) {
+		try {
+			Node node = doc.selectSingleNode(xpathOfReferenceNode);
+			((Branch) node).addElement(nodeName).addText("");
+			ExtentLogger.info("*********INFO : Child Node '" + nodeName + "' Added to [" + xpathOfReferenceNode + "] ");
+			logger.info("*********INFO : Child Node '" + nodeName + "' Added to [" + xpathOfReferenceNode + "] ");
+		} catch (Exception e) {
+			ExtentLogger.info("*********ERROR : Exception Occurred while addding Child Node '" + nodeName + "' to ["
+					+ xpathOfReferenceNode + "] !!!");
+			ExtentLogger.error(e);
+			logger.info("*********INFO : Child Node '" + nodeName + "' Added to [" + xpathOfReferenceNode + "] ");
+			e.printStackTrace();
+		}
+	}
 
+	/**
+	 * This method will add preceding sibling node to the given reference node
+	 * 
+	 * @param doc
+	 * @param nodeName
+	 * @param nodeValue
+	 * @param xpathOfReferenceNode
+	 */
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	public static void addNodeBeforeReferenceNode(Document doc, String nodeName, String xpathOfReferenceNode) {
+
+		try {
+			Node refNode = doc.selectSingleNode(xpathOfReferenceNode);
+			Element parentElement = refNode.getParent();
+			int index = parentElement.indexOf(refNode);
+			DefaultElement newElement = new DefaultElement(nodeName);
+			newElement.add(new DefaultText(""));
+			if (index > 0) {
+				List parentContent = doc.getRootElement().content();
+				if (parentContent != null) {
+					parentContent.add(index - 1, newElement);
+				}
+			}
+			ExtentLogger.info(
+					"*********INFO : Node '" + nodeName + "' added before the node [" + xpathOfReferenceNode + "] ");
+			logger.info(
+					"*********INFO : Node '" + nodeName + "' added before the node [" + xpathOfReferenceNode + "] ");
+		} catch (Exception e) {
+			ExtentLogger.info("*********ERROR : Exception Occurred while adding node '" + nodeName
+					+ "' to the parent node of [" + xpathOfReferenceNode + "] !!!");
+			ExtentLogger.error(e);
+			logger.info("*********ERROR : Exception Occurred while adding node '" + nodeName
+					+ "' to the parent node of [" + xpathOfReferenceNode + "] !!!");
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 * This method will add following sibling node to the given reference node
+	 * 
+	 * @param doc
+	 * @param nodeName
+	 * @param xpathOfReferenceNode
+	 */
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	public static void addNodeAfterReferenceNode(Document doc, String nodeName, String xpathOfReferenceNode) {
+
+		try {
+			Node refNode = doc.selectSingleNode(xpathOfReferenceNode);
+			Element parentElement = refNode.getParent();
+			int index = parentElement.indexOf(refNode);
+			DefaultElement newElement = new DefaultElement(nodeName);
+			newElement.add(new DefaultText(""));
+			if (index > 0) {
+				List parentContent = doc.getRootElement().content();
+				if (parentContent != null) {
+					parentContent.add(index + 1, newElement);
+				}
+			}
+			ExtentLogger.info(
+					"*********INFO : Node '" + nodeName + "' added after the node [" + xpathOfReferenceNode + "] ");
+			logger.info(
+					"*********INFO : Node '" + nodeName + "' added after the node [" + xpathOfReferenceNode + "] ");
+		} catch (Exception e) {
+			ExtentLogger.info("*********ERROR : Exception Occurred while adding node '" + nodeName
+					+ "' to the parent node of [" + xpathOfReferenceNode + "] !!!");
+			ExtentLogger.error(e);
+			logger.info("*********ERROR : Exception Occurred while adding node '" + nodeName
+					+ "' to the parent node of [" + xpathOfReferenceNode + "] !!!");
+			e.printStackTrace();
+		}
 	}
 
 	public static Boolean compareEqualsNodeValue(Document doc, String xpathOfNode, String valueToBeCompared) {
@@ -174,17 +300,23 @@ public class XmlHandler {
 					result = true;
 					ExtentLogger.info("*********INFO : Value of Node [" + xpathOfNode + "] as \"" + valueToBeCompared
 							+ "\" has been verified successfully.");
+					logger.info("*********INFO : Value of Node [" + xpathOfNode + "] as \"" + valueToBeCompared
+							+ "\" has been verified successfully.");
 				} else {
 					result = false;
 					ExtentLogger.info("*********INFO : CompareEquals is unsuccessful for node [" + xpathOfNode + "]"
 							+ "Actual Value : " + actualVaule + " Expected Value : " + valueToBeCompared);
+					logger.info("*********INFO : CompareEquals is unsuccessful for node [" + xpathOfNode + "]"
+							+ "Actual Value : " + actualVaule + " Expected Value : " + valueToBeCompared);
 				}
 			} else {
 				ExtentLogger.info("*********ERROR : Node [" + xpathOfNode + "] is not present ");
+				logger.info("*********ERROR : Node [" + xpathOfNode + "] is not present ");
 				result = false;
 			}
 		} catch (Exception e) {
 			ExtentLogger.error(e);
+			e.printStackTrace();
 		}
 
 		return result;
@@ -199,12 +331,15 @@ public class XmlHandler {
 				result = true;
 			} else {
 				ExtentLogger.info("*********ERROR : Node [" + xpathOfNode + "] is not present ");
+				logger.info("*********ERROR : Node [" + xpathOfNode + "] is not present ");
 				result = false;
 			}
 		} catch (Exception e) {
 			ExtentLogger.error(e);
+			e.printStackTrace();
 		}
 
 		return result;
 	}
+
 }

@@ -31,4 +31,21 @@ public class XmlFunctions extends XmlHandler {
 		return flag;
 
 	}
+	
+	public static void deleteNodeInRequestXml(Document doc, String xpathOfNode) {
+		deleteNode(doc, xpathOfNode);
+	}
+	
+	public static void addPrecedingNodeInRequestXml(Document doc, String xpathOfNode, String nodeName) {
+		addNodeBeforeReferenceNode(doc, nodeName, xpathOfNode);
+	}
+	
+	public static void addFollowingNodeInRequestXml(Document doc, String xpathOfNode, String nodeName) {
+		addNodeAfterReferenceNode(doc, nodeName, xpathOfNode);
+	}
+	
+	public static void addChildNodeInRequestXml(Document doc, String xpathOfNode, String nodeName) {
+		addChildNode(doc, nodeName, xpathOfNode);
+	}
+
 }
