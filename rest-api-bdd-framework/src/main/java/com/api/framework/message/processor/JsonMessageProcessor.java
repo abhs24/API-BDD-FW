@@ -5,10 +5,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
+import org.dom4j.Document;
 import org.testng.Assert;
 import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.jsonUtils.JsonFunctions;
+import com.api.framework.jsonUtils.JsonHandler;
 import com.api.framework.reporting.ExtentLogger;
+import com.api.framework.xmlUtils.XmlHandler;
 
 public class JsonMessageProcessor implements IMessageProcessor {
 
@@ -18,6 +21,7 @@ public class JsonMessageProcessor implements IMessageProcessor {
 	private String valueToBeUpdated;
 	private String assertionNodeXpath;
 	private String valueToBeCompared;
+	private String nameOfNode;
 
 	/**
 	 * This method applies updated value to request node based on the keyword
@@ -48,7 +52,7 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		keyWordsSwitchCasesMap.put("SysDate", "Use Sysdate");
 		keyWordsSwitchCasesMap.put("REQ-SysDate", "Use Previous Step Sysdate value");
 		keyWordsSwitchCasesMap.put("<<<UUID_STRING", "Generate UUID Value");
-		
+
 		for (String keyword : keyWordsSwitchCasesMap.keySet()) {
 			if (valueToBeUpdated.contains(keyword)) {
 				preProcessOperation = keyWordsSwitchCasesMap.get(keyword);
@@ -77,11 +81,11 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		case "Use RANDOM Value":
 			valueToBeUpdated = testResponseValueMap.get(valueToBeUpdated);
 			break;
-			
+
 		case "Use UUID Value":
 			valueToBeUpdated = testResponseValueMap.get(valueToBeUpdated);
 			break;
-			
+
 		case "Use Sysdate":
 			valueToBeUpdated = UtilityFunctions.getDateValue(valueToBeUpdated);
 			String[] splitXpathNodes1 = preProcessNodeXpath.split("\\.");
@@ -92,14 +96,14 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		case "Use Previous Step Sysdate value":
 			valueToBeUpdated = testResponseValueMap.get(valueToBeUpdated);
 			break;
-			
+
 		case "Generate UUID Value":
 			valueToBeUpdated = UtilityFunctions.generateUUIDValue();
 			String[] splitJsonXpathNodes = preProcessNodeXpath.split("\\.");
 			String jsonNodeName = splitJsonXpathNodes[splitJsonXpathNodes.length - 1];
 			testResponseValueMap.put("REQ-UUID_" + jsonNodeName, valueToBeUpdated);
 			break;
-			
+
 		case "default":
 			// CustomApiLogger.logInfo("*********INFO : Pre-Process Value is applied to Node
 			// without any change.");
@@ -158,7 +162,8 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		if (assertionNode.contains("<<<")) {
 			List<String> parameters = UtilityFunctions.findAllByRegEx("<<<(.*)?>>>", assertionNode);
 			for (String param : parameters) {
-				assertionNodeXpath = assertionNodeXpath.replaceAll(param, testResponseValueMap.get(param.replaceAll(">>>", "").replaceAll("<<<", "")));
+				assertionNodeXpath = assertionNodeXpath.replaceAll(param,
+						testResponseValueMap.get(param.replaceAll(">>>", "").replaceAll("<<<", "")));
 			}
 		}
 
@@ -216,27 +221,41 @@ public class JsonMessageProcessor implements IMessageProcessor {
 
 	@Override
 	public String applyPreProcessDeleteNodeInRequest(String strRequest, String preProcessNodePath) {
-		// TODO Auto-generated method stub
-		return null;
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		updatedRequestAfterPreProcess = JsonFunctions.deleteNodeInRequestJson(strRequest, preProcessNodeXpath);
+		return updatedRequestAfterPreProcess;
 	}
 
 	@Override
 	public String applyPreProcessAddPrecedingNodeInRequest(String strRequest, String preProcessNodePath,
 			String nodeName) {
-		// TODO Auto-generated method stub
-		return null;
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		nameOfNode = nodeName;
+		updatedRequestAfterPreProcess = JsonFunctions.addPrecedingNodeInRequestJson(strRequest, preProcessNodeXpath,
+				nameOfNode);
+		return updatedRequestAfterPreProcess;
 	}
 
 	@Override
 	public String applyPreProcessAddFollowingNodeInRequest(String strRequest, String preProcessNodePath,
 			String nodeName) {
-		// TODO Auto-generated method stub
-		return null;
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		nameOfNode = nodeName;
+		updatedRequestAfterPreProcess = JsonFunctions.addFollowingNodeInRequestJson(strRequest, preProcessNodeXpath,
+				nameOfNode);
+		return updatedRequestAfterPreProcess;
 	}
 
 	@Override
 	public String applyPreProcessAddChildNodeInRequest(String strRequest, String preProcessNodePath, String nodeName) {
-		// TODO Auto-generated method stub
-		return null;
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		nameOfNode = nodeName;
+		updatedRequestAfterPreProcess = JsonFunctions.addChildNodeInRequestJson(strRequest, preProcessNodeXpath,
+				nameOfNode);
+		return updatedRequestAfterPreProcess;
 	}
 }
