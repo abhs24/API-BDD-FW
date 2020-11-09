@@ -54,7 +54,7 @@ public class PropertyHolder {
 				String additionalPropertyPaths = "";
 				if (currentPropertyKey.equalsIgnoreCase("additional.property.files.path")) {
 
-					additionalPropertyPaths = testSuiteConfigurationsProperties.get(currentPropertyKey).toString();
+					additionalPropertyPaths = testSuiteConfigurationsProperties.getProperty(currentPropertyKey).toString();
 
 					if (!additionalPropertyPaths.equalsIgnoreCase("")) {
 						String[] additionalPropertyPathsArray = additionalPropertyPaths.split(";");
