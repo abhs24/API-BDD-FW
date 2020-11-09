@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
 
 public class PropertyHolder {
 
-	public static Properties testSuiteConfigurationsProperties = null;
+	public static CustomJavaProperties testSuiteConfigurationsProperties = null;
 	private static final Logger logger = LoggerFactory.getLogger(PropertyHolder.class);
 
 	public static void loadPropertyFile(String propertyFilePath) {
@@ -44,7 +44,7 @@ public class PropertyHolder {
 		InputStream input;
 		try {
 			input = new FileInputStream("src/test/resources/properties/framework/test-suite-config.properties");
-			testSuiteConfigurationsProperties = new Properties();
+			testSuiteConfigurationsProperties = new CustomJavaProperties();
 			testSuiteConfigurationsProperties.load(input);
 			loadPropertyFile("src/test/resources/properties/framework/run-config.properties");
 
@@ -99,7 +99,7 @@ public class PropertyHolder {
 			if (file.getName().equalsIgnoreCase(environment + "-env-config.properties")) {
 				try {
 					input = new FileInputStream(file);
-					Properties environmentConfig = new Properties();
+					CustomJavaProperties environmentConfig = new CustomJavaProperties();
 					environmentConfig.load(input);
 					testSuiteConfigurationsProperties.putAll(environmentConfig);
 				} catch (FileNotFoundException e) {
