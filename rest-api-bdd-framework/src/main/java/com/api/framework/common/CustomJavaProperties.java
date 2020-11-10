@@ -6,6 +6,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class CustomJavaProperties extends Properties {
+	/**
+	* @deprecated Do not use this method. Alternatively you can use method getProperty()
+	*/
+	@Override  @Deprecated
+	public synchronized Object get(Object key) {
+		return super.get(key);
+	}
 
 	private static final long serialVersionUID = 1L;
 	private static final Logger logger = LoggerFactory.getLogger(CustomJavaProperties.class);
