@@ -46,52 +46,6 @@ public class UtilityFunctions {
 		return randomPreProcessValue;
 	}
 
-	public static String getDateValue(String preProcessValue) {
-
-		String strDate = null;
-		if (preProcessValue.contains("SysDate")) {
-
-			Date date = new Date();
-
-			String[] splitArr = null;
-			splitArr = preProcessValue.split("&");
-
-			if (splitArr[0].contains("+")) {
-
-				String[] splitArrDate = splitArr[0].split("\\+");
-
-				String number = findByRegEx("\\d+", splitArrDate[1], null);
-				String format = findByRegEx("[a-zA-Z]+", splitArrDate[1], null);
-				format = format == null ? "d" : format;
-				date = addValueToDate(date, Integer.parseInt(number), format);
-
-			} else if (splitArr[0].contains("-")) {
-				String[] splitArrDate = splitArr[0].split("\\-");
-				String number = findByRegEx("\\d+", splitArrDate[1], null);
-				String format = findByRegEx("[a-zA-Z]+", splitArrDate[1], null);
-				format = format == null ? "d" : format;
-				date = addValueToDate(date, Integer.parseInt("-" + number), format);
-
-			} else {
-
-				date = getCurrentDate(date);
-			}
-
-			SimpleDateFormat formatter = null;
-			if (preProcessValue.contains("&")) {
-				formatter = new SimpleDateFormat(splitArr[1]);
-			} else {
-				formatter = new SimpleDateFormat(defaultDateFormt);
-			}
-
-			strDate = formatter.format(date);
-
-		}
-
-		return strDate;
-
-	}
-
 	// Newly Created
 	public static String getSystemDateValue(String preProcessValue) {
 
