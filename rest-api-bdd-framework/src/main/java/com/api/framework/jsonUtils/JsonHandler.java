@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import org.apache.commons.validator.routines.RegexValidator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -97,6 +98,22 @@ public class JsonHandler {
 							+ "]" + "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
 					logger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]"
 							+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
+				}
+			} else if (valueToBeCompared.contains("<<<REGEX_")) {
+				String actualRegex = valueToBeCompared.replaceAll("REGEX_", "").replaceAll("<<<", "").replaceAll(">>>", "");
+				RegexValidator validator = new RegexValidator(actualRegex);
+				if (null !=validator.match(actualValue)) {
+					result = true;
+					ExtentLogger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \""
+							+ actualRegex + "\" has been matched successfully.");
+					logger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \"" + actualRegex
+							+ "\" has been matched successfully.");
+				} else {
+					result = false;
+					ExtentLogger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode
+							+ "]" + "Actual Value : " + actualValue + " Expected Match : " + actualRegex);
+					logger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]"
+							+ "Actual Value : " + actualValue + " Expected Match : " + actualRegex);
 				}
 			} else {
 				if (actualValue.equalsIgnoreCase(valueToBeCompared)) {

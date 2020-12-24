@@ -7,6 +7,7 @@ import java.io.FileReader;
 import java.io.StringReader;
 import java.util.List;
 
+import org.apache.commons.validator.routines.RegexValidator;
 import org.dom4j.Branch;
 import org.dom4j.Document;
 import org.dom4j.Element;
@@ -20,11 +21,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xml.sax.InputSource;
 
-import com.api.framework.jsonUtils.JsonHandler;
 import com.api.framework.reporting.ExtentLogger;
 
 public class XmlHandler {
-	
+
 	private static final Logger logger = LoggerFactory.getLogger(XmlHandler.class);
 
 	private static Element rootElement;
@@ -160,8 +160,11 @@ public class XmlHandler {
 			node.setText(newValue);
 			ExtentLogger.info(
 					"*********INFO : Value of Node [" + xpathOfNode + "] has been updated to \"" + newValue + "\"");
+			logger.info("*********INFO : Value of Node [" + xpathOfNode + "] has been updated to \"" + newValue + "\"");
+			formatXmlDocument(doc);
 		} catch (Exception e) {
 			ExtentLogger.info("*********ERROR : Exception Occurred while updating value of [" + xpathOfNode + "] !!!");
+			logger.info("*********ERROR : Exception Occurred while updating value of [" + xpathOfNode + "] !!!");
 			ExtentLogger.error(e);
 		}
 	}
@@ -184,6 +187,7 @@ public class XmlHandler {
 			Node nodeToBeDeleted = doc.selectSingleNode(xpathOfNode);
 			nodeToBeDeleted.detach();
 			ExtentLogger.info("*********INFO : Node Deleted : [" + xpathOfNode + "] ");
+			logger.info("*********INFO : Node Deleted : [" + xpathOfNode + "] ");
 		} catch (Exception e) {
 			ExtentLogger.info("*********ERROR : Exception Occurred while deleting node [" + xpathOfNode + "] !!!");
 			ExtentLogger.error(e);
@@ -277,8 +281,7 @@ public class XmlHandler {
 			}
 			ExtentLogger.info(
 					"*********INFO : Node '" + nodeName + "' added after the node [" + xpathOfReferenceNode + "] ");
-			logger.info(
-					"*********INFO : Node '" + nodeName + "' added after the node [" + xpathOfReferenceNode + "] ");
+			logger.info("*********INFO : Node '" + nodeName + "' added after the node [" + xpathOfReferenceNode + "] ");
 		} catch (Exception e) {
 			ExtentLogger.info("*********ERROR : Exception Occurred while adding node '" + nodeName
 					+ "' to the parent node of [" + xpathOfReferenceNode + "] !!!");
@@ -295,21 +298,42 @@ public class XmlHandler {
 		try {
 			Node node = doc.selectSingleNode(xpathOfNode);
 			if (node != null) {
-				String actualVaule = node.getText();
-				if (actualVaule.equalsIgnoreCase(valueToBeCompared)) {
-					result = true;
-					ExtentLogger.info("*********INFO : Value of Node [" + xpathOfNode + "] as \"" + valueToBeCompared
-							+ "\" has been verified successfully.");
-					logger.info("*********INFO : Value of Node [" + xpathOfNode + "] as \"" + valueToBeCompared
-							+ "\" has been verified successfully.");
+				String actualValue = node.getText();
+				if (valueToBeCompared.contains("<<<REGEX_")) {
+					String actualRegex = valueToBeCompared.replaceAll("REGEX_", "").replaceAll("<<<", "")
+							.replaceAll(">>>", "");
+					RegexValidator validator = new RegexValidator(actualRegex);
+					if (null != validator.match(actualValue)) {
+						result = true;
+						ExtentLogger.info("*********INFO : Value of Node [" + xpathOfNode + "] as \"" + actualRegex
+								+ "\" has been matched successfully.");
+						logger.info("*********INFO : Value of Node [" + xpathOfNode + "] as \"" + actualRegex
+								+ "\" has been matched successfully.");
+					} else {
+						result = false;
+						ExtentLogger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfNode
+								+ "]" + "Actual Value : " + actualValue + " Expected Match : " + actualRegex);
+						logger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfNode + "]"
+								+ "Actual Value : " + actualValue + " Expected Match : " + actualRegex);
+					}
 				} else {
-					result = false;
-					ExtentLogger.info("*********INFO : CompareEquals is unsuccessful for node [" + xpathOfNode + "]"
-							+ "Actual Value : " + actualVaule + " Expected Value : " + valueToBeCompared);
-					logger.info("*********INFO : CompareEquals is unsuccessful for node [" + xpathOfNode + "]"
-							+ "Actual Value : " + actualVaule + " Expected Value : " + valueToBeCompared);
+					if (actualValue.equalsIgnoreCase(valueToBeCompared)) {
+						result = true;
+						ExtentLogger.info("*********INFO : Value of Node [" + xpathOfNode + "] as \""
+								+ valueToBeCompared + "\" has been verified successfully.");
+						logger.info("*********INFO : Value of Node [" + xpathOfNode + "] as \"" + valueToBeCompared
+								+ "\" has been verified successfully.");
+					} else {
+						result = false;
+						ExtentLogger.info("*********INFO : CompareEquals is unsuccessful for node [" + xpathOfNode + "]"
+								+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
+						logger.info("*********INFO : CompareEquals is unsuccessful for node [" + xpathOfNode + "]"
+								+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
+					}
 				}
-			} else {
+			}
+
+			else {
 				ExtentLogger.info("*********ERROR : Node [" + xpathOfNode + "] is not present ");
 				logger.info("*********ERROR : Node [" + xpathOfNode + "] is not present ");
 				result = false;
