@@ -10,9 +10,11 @@ Feature: Client Specific Feature
    	  
    # Run time Test Data Generation Steps
    	And the user generates "<<<RANDOM_NUMBER_10>>>" and save in property "randomNumber" at test case level
-   	And the user generates "<<<SYSDATE>>>" and save in property "todaysSystemDate" at test case level
+    And the user generates "<<<SYSDATE>>>" and save in property "todaysSystemDate" at test case level
    	And the user generates "<<<SYSDATE+1>>>" and save in property "tomorrowsSystemDate" at test case level
    	And the user generates "<<<SYSDATE-1>>>" and save in property "yesterdaysSystemDate" at test case level
+   	And the user generates "<<<SYSDATE_MM-dd-yy>>>" and save in property "systemDateFormat" at test case level
+   	And the user generates "<<<SYSDATE_yyyy-MM-dd>>>" and save in property "systemDateFormat2" at test case level
    	And the user generates "<<<REGEX_[a-zA-z0-9]{5}>>>" and save in property "sampleRegex" at test case level
    	
    # Pre Process - Keywords usage demonstration  steps
