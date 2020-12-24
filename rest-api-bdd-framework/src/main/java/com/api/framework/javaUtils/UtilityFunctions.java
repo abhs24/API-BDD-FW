@@ -13,8 +13,10 @@ import java.util.List;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.xmlUtils.XmlHandler;
+import com.mifmif.common.regex.Generex;
 
 public class UtilityFunctions {
 
@@ -77,6 +79,54 @@ public class UtilityFunctions {
 
 			SimpleDateFormat formatter = null;
 			if (preProcessValue.contains("&")) {
+				formatter = new SimpleDateFormat(splitArr[1]);
+			} else {
+				formatter = new SimpleDateFormat(defaultDateFormt);
+			}
+
+			strDate = formatter.format(date);
+
+		}
+
+		return strDate;
+
+	}
+
+	// Newly Created
+	public static String getSystemDateValue(String preProcessValue) {
+
+		String strDate = null;
+		preProcessValue = preProcessValue.replaceAll("<<<", "").replaceAll(">>>", "");
+		if (preProcessValue.contains("SYSDATE")) {
+
+			Date date = new Date();
+
+			String[] splitArr = null;
+			splitArr = preProcessValue.split("_");
+
+			if (splitArr[0].contains("+")) {
+
+				String[] splitArrDate = splitArr[0].split("\\+");
+
+				String number = findByRegEx("\\d+", splitArrDate[1], null);
+				String format = findByRegEx("[a-zA-Z]+", splitArrDate[1], null);
+				format = format == null ? "d" : format;
+				date = addValueToDate(date, Integer.parseInt(number), format);
+
+			} else if (splitArr[0].contains("-")) {
+				String[] splitArrDate = splitArr[0].split("\\-");
+				String number = findByRegEx("\\d+", splitArrDate[1], null);
+				String format = findByRegEx("[a-zA-Z]+", splitArrDate[1], null);
+				format = format == null ? "d" : format;
+				date = addValueToDate(date, Integer.parseInt("-" + number), format);
+
+			} else {
+
+				date = getCurrentDate(date);
+			}
+
+			SimpleDateFormat formatter = null;
+			if (preProcessValue.contains("_")) {
 				formatter = new SimpleDateFormat(splitArr[1]);
 			} else {
 				formatter = new SimpleDateFormat(defaultDateFormt);
@@ -171,8 +221,8 @@ public class UtilityFunctions {
 
 	public static String getTemplateRequestFromReqPath(String templateName, String requestFormat, String messageName) {
 
-		String requestPath = PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.request.template.path") + "/"
-				+ requestFormat + "/" + templateName;
+		String requestPath = PropertyHolder.testSuiteConfigurationsProperties
+				.getProperty("application.request.template.path") + "/" + requestFormat + "/" + templateName;
 		String templateRequest = null;
 		if (requestFormat.equalsIgnoreCase("XML")) {
 			requestPath = requestPath + ".xml";
@@ -254,40 +304,93 @@ public class UtilityFunctions {
 
 		return cal.getTime();
 	}
-	
+
+	/**
+	 * This method will fetch cucumber tags to be executed from testNG.xml file and
+	 * run-config.properties files
+	 * 
+	 * @param tagsToExecuteFromTestNG
+	 * @return
+	 */
 	public static String fetchTagsToBeExecuted(String tagsToExecuteFromTestNG) {
 
 		String tagsToBeExecuted = "";
 		try {
-		if (!PropertyHolder.testSuiteConfigurationsProperties.getProperty("additional.tags.to.execute").isEmpty()
-				|| !PropertyHolder.testSuiteConfigurationsProperties.getProperty("additional.tags.to.execute")
-						.equalsIgnoreCase("")) {
-			if (tagsToExecuteFromTestNG.trim() != "" && tagsToExecuteFromTestNG != null) {
-				tagsToBeExecuted = tagsToExecuteFromTestNG + " or "
-						+ PropertyHolder.testSuiteConfigurationsProperties.getProperty("additional.tags.to.execute");
-				System.out.println("********* Tags fetched from Property File :: "
-						+ PropertyHolder.testSuiteConfigurationsProperties.getProperty("additional.tags.to.execute"));
-				System.out.println("********* Tags fetched from TestNG.xml File :: " + tagsToExecuteFromTestNG);
+			if (!PropertyHolder.testSuiteConfigurationsProperties.getProperty("additional.tags.to.execute").isEmpty()
+					|| !PropertyHolder.testSuiteConfigurationsProperties.getProperty("additional.tags.to.execute")
+							.equalsIgnoreCase("")) {
+				if (tagsToExecuteFromTestNG.trim() != "" && tagsToExecuteFromTestNG != null) {
+					tagsToBeExecuted = tagsToExecuteFromTestNG + " or "
+							+ PropertyHolder.testSuiteConfigurationsProperties
+									.getProperty("additional.tags.to.execute");
+					System.out.println("********* Tags fetched from Property File :: "
+							+ PropertyHolder.testSuiteConfigurationsProperties
+									.getProperty("additional.tags.to.execute"));
+					System.out.println("********* Tags fetched from TestNG.xml File :: " + tagsToExecuteFromTestNG);
+				} else {
+					tagsToBeExecuted = PropertyHolder.testSuiteConfigurationsProperties
+							.getProperty("additional.tags.to.execute");
+					System.out.println("********* Tags fetched only from Property File :: "
+							+ PropertyHolder.testSuiteConfigurationsProperties
+									.getProperty("additional.tags.to.execute"));
+				}
 			} else {
-				tagsToBeExecuted = PropertyHolder.testSuiteConfigurationsProperties
-						.getProperty("additional.tags.to.execute");
-				System.out.println("********* Tags fetched only from Property File :: "
-						+ PropertyHolder.testSuiteConfigurationsProperties.getProperty("additional.tags.to.execute"));
+				if (tagsToExecuteFromTestNG.trim() != "" && tagsToExecuteFromTestNG != null) {
+					tagsToBeExecuted = tagsToExecuteFromTestNG;
+					System.out
+							.println("********* Tags fetched only from TestNG.xml File :: " + tagsToExecuteFromTestNG);
+				} else {
+					tagsToBeExecuted = " ";
+					System.out.println(
+							"********* Tags Not Provided in testNG.xml or RunConfiguration.properties file, ignoring tags and executing all scenarios in the path");
+				}
 			}
-		} else {
-			if (tagsToExecuteFromTestNG.trim() != "" && tagsToExecuteFromTestNG != null) {
-				tagsToBeExecuted = tagsToExecuteFromTestNG;
-				System.out.println("********* Tags fetched only from TestNG.xml File :: " + tagsToExecuteFromTestNG);
-			} else {
-				tagsToBeExecuted = " ";
-				System.out.println(
-						"********* Tags Not Provided in testNG.xml or RunConfiguration.properties file, ignoring tags and executing all scenarios in the path");
-			}
-		}
-		}catch(Exception e) {
+		} catch (Exception e) {
 			System.out.println("Exception*************");
 		}
 		return tagsToBeExecuted;
 	}
 
+	/**
+	 * This method will return the value of the property passed in propertyName
+	 * 
+	 * @param propertyName
+	 * @return propertyValue
+	 */
+	public static String getPropertyValue(String propertyName) {
+		String propertyValue = null;
+		String actualPropertyName = propertyName;
+		try {
+			// Check the step generated property at test case level
+			if (TestContext.getTestExecutionDataHolder().getTestCaseLevelPropertyMap().containsKey(actualPropertyName))
+				propertyValue = TestContext.getTestExecutionDataHolder().getTestCaseLevelPropertyMap()
+						.get(actualPropertyName);
+			// Check the step generated property at test suite level
+			else if (TestContext.getTestExecutionDataHolder().getTestSuiteLevelPropertyMap().containsKey(actualPropertyName))
+				propertyValue = TestContext.getTestExecutionDataHolder().getTestSuiteLevelPropertyMap().get(actualPropertyName); 
+			// Check property generated from System or from property file
+			else if (PropertyHolder.testSuiteConfigurationsProperties.containsKey(actualPropertyName))
+				propertyValue = PropertyHolder.testSuiteConfigurationsProperties.getProperty(actualPropertyName);
+				
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return propertyValue;
+	}
+
+
+	/**
+	 * This method will generate and return a random String that match the pattern
+	 * used in this Generex. For details, refer:
+	 * http://javadox.com/com.github.mifmif/generex/0.0.3/com/mifmif/common/regex/Generex.html
+	 * 
+	 * @param parameter
+	 * @return
+	 */
+	public static String generateRandomStringFromRegex(String parameter) {
+		String expression = parameter.replaceAll("REGEX_", "").replaceAll("<<<", "").replaceAll(">>>", "");
+		Generex generex = new Generex(expression);
+		// Generate random String
+		return generex.random();
+	}
 }
