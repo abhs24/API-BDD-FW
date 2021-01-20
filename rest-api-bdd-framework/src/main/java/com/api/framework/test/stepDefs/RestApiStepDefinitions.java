@@ -119,10 +119,7 @@ public class RestApiStepDefinitions {
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl(),
 						TestContext.getTestExecutionDataHolder().getHeadersMap()));
-		
-		TestContext.getTestExecutionDataHolder().setTestCaseHttpResponse(
-				TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
-
+	
 		ExtentLogger.info("*********INFO : Response received from Server : \n");
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
