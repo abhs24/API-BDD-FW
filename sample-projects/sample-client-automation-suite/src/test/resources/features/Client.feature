@@ -1,22 +1,143 @@
 Feature: Client Specific Feature
  
    @Test
-  Scenario Outline: To verify is user is able to submit POST request
-    Given Test Case id is "TC_ID_<SrNo>"
-   When the user gets "<MessageFormat>" request template having name as "TestCaseTemplate"
-    And the user sets the value of request node "//Auth/deviceID" as "<deviceID>"
-    And the user sets the value of request node "//Auth/transactionKey" as "<transactionKey>"
-    And the user sets the value of request node "//Auth/cardDataSource" as "MANUAL"
-    And the user sets the value of request node "//Auth/transactionAmount" as "<<<RANDOM_NUMBER_3>>>"
-    And the user sets the value of request node "//Auth/cardNumber" as "<cardNumber>"
-    And the user sets the request header parameter "content-type" as "<contentType>"
+   Scenario Outline: To verify is user is test xml changes
+    Given Test Case id is "TC_ID_1"
+    
+   # XML
+   	When the user gets "XML" request template having name as "TestCaseTemplate"
+   	And the user sets the request header parameter "content-type" as "<contentType>"
+   	  
+   # Run time Test Data Generation Steps
+   	And the user generates "<<<RANDOM_NUMBER_10>>>" and save in property "randomNumber" at test case level
+    And the user generates "<<<SYSDATE>>>" and save in property "todaysSystemDate" at test case level
+   	And the user generates "<<<SYSDATE+1>>>" and save in property "tomorrowsSystemDate" at test case level
+   	And the user generates "<<<SYSDATE-1>>>" and save in property "yesterdaysSystemDate" at test case level
+   	And the user generates "<<<SYSDATE_MM-dd-yy>>>" and save in property "systemDateFormat" at test case level
+   	And the user generates "<<<SYSDATE_yyyy-MM-dd>>>" and save in property "systemDateFormat2" at test case level
+   	And the user generates "<<<REGEX_[a-zA-z0-9]{5}>>>" and save in property "sampleRegex" at test case level
+   	
+   # Pre Process - Keywords usage demonstration  steps
+   	And the user creates preceding-sibling with name 'preNode' to request node having path "xpath.xml.key"
+   	And the user sets the value of request node "//Auth/preNode" as "randomNumber"
+   	And the user creates following-sibling with name "postNode" to request node having path "xpath.xml.key"
+   	And the user sets the value of request node '//Auth/postNode' as 'sampleRegex'
+   	And the user creates child with name "childNode" to request node having path "//Auth/externalReferenceID"
+   	And the user sets the value of request node "//Auth/externalReferenceID/childNode" as "<<<REGEX_[a-zA-z0-9]{5}>>>"
+   
+   # Post Process
     And the user sends the "POST" request to base URI
-    And the user stores response node "//AuthResponse/transactionID" value in property "RES_transactionID_<SrNo>"
-    Then the user verifies response value of node "//AuthResponse/status" as "PASS"
-    #************Client Specific Steps added************************************************
-    And the user adds client specific step definitions
+    Then the user verifies response value of node "//Auth/externalReferenceID/childNode" matches regex "[a-zA-z0-9]{5}"
+    And the user verifies response value of node "//Auth/preNode" as "randomNumber"
+    When the user stores response node "//Auth/developerID" value in property "myDeveloperId"
+    Then the user verifies response value of node "//Auth/developerID" as "myDeveloperId"
     
     Examples: 
       | SrNo | deviceID       | transactionKey                   | MessageFormat  | transactionAmount | cardNumber       | cardType |      contentType             |
       | 1    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | XML            | 1111              | 4111111111111111 | V        | text/xml; charset=iso-8859-1 |             
-    
+  
+  
+  @TestJson
+  Scenario Outline: To verify is user is test json changes
+    Given Test Case id is "TC_ID_2"
+
+   # JSON
+    When the user gets "JSON" request template having name as "TestCaseTemplate"
+    And the user sets the request header parameter "content-type" as "application/json"
+   
+   # Run time Test Data Generation Steps
+   	And the user generates "<<<RANDOM_NUMBER_10>>>" and save in property "randomNumber" at test case level
+   	And the user generates "<<<SYSDATE>>>" and save in property "todaysSystemDate" at test case level
+   	And the user generates "<<<SYSDATE+1>>>" and save in property "tomorrowsSystemDate" at test case level
+   	And the user generates "<<<SYSDATE-1>>>" and save in property "yesterdaysSystemDate" at test case level
+   	And the user generates "<<<REGEX_[a-zA-z0-9]{5}>>>" and save in property "sampleRegex" at test case level
+   	
+   	And the user generates "<<<RANDOM_NUMBER_10>>>" and save in property "globalUserID" at test suite level
+   	And the user generates "<<<RANDOM_NUMBER_10>>>" and save in property "globalPassword" at test suite level
+   	
+   # Pre Process - Keywords usage demonstration  steps
+   	And the user creates preceding-sibling with name 'preNode' to request node having path "xpath.key.test"
+   	And the user sets the value of request node "$.Auth.transDiscountDetails.preNode" as "ExtRef12<<<RANDOM_NUMBER_4>>>"
+   	And the user creates following-sibling with name "postNode" to request node having path "xpath.key.test"
+   	And the user sets the value of request node '$.Auth.transDiscountDetails.postNode' as 'sampleRegex'
+   	And the user creates child with name "childNode" to request node having path "$.Auth.transDiscountDetails.transDiscount"
+   	And the user sets the value of request node "$.Auth.transDiscountDetails.transDiscount.childNode" as "<<<REGEX_[a-zA-z0-9]{5}>>>"
+		
+	 # Post Process - Keywords usage demonstration  steps
+    And the user sends the "POST" request to base URI
+    Then the user verifies response value of node "$.Auth.notifyEmailID" matches regex "[a-zA-Z0-9\-]*\@[a-zA-Z0-9]*\.[a-zA-Z]{3}"
+    When the user stores response node "$.Auth.notifyEmailID" value in property "myEmailID"
+    And the user sets the value of request node '$.Auth.transDiscountDetails' as 'myEmailID'
+    And the user sets the value of request node '$.Auth.notifyEmailID' as "abc@tsys.com"
+    And the user sends the "POST" request to base URI
+    Then the user verifies response value of node "$.Auth.notifyEmailID" as "abc@tsys.com"
+
+   #************Client Specific Steps added************************************************
+   #And the user adds client specific step definitions
+  
+   Examples: 
+      | SrNo | serviceName | MessageFormat | userAgent   | contentType      | statusCode |
+      | 1    | customer    | JSON          | Mozilla/5.0 | application/json | 200        |  
+  
+  @High
+  @REST_API_POST_GET
+  Scenario Outline: To verify if the is able to send POST request and then send GET request with parameter from POST response
+    Given Test Case id is "TC_ID_1<SrNo>"
+    #And the user is verifying "<serviceName>" service
+    #------------------------------------------------------------------------------------------------------------------------
+   	When the user gets "JSON" request template having name as "TestCaseTemplate"
+    And the user sets the request header parameter "content-type" as "application/json"
+    And the user generates "<<<RANDOM_NUMBER_4>>>" and save in property "myRandomNumber" at test case level
+    And the user sets the value of request node '$.Auth.transDiscountDetails' as 'myRandomNumber'
+    And the user sends the "POST" request to base URI
+    Then the user verifies response value of node "$.Auth.notifyEmailID" matches regex "[a-zA-Z0-9\-]*\@[a-zA-Z0-9]*\.[a-zA-Z]{3}"
+    And the user verifies response value of node "xpath.key" as "myRandomNumber"
+    When the user stores response node "$.Auth.notifyEmailID" value in property "myEmailID"
+    And the user sets the value of request node '$.Auth.transDiscountDetails' as 'myEmailID'
+    And the user sets the value of request node '$.Auth.notifyEmailID' as "abc@tsys.com"
+    And the user sends the "POST" request to base URI
+    Then the user verifies response value of node "$.Auth.notifyEmailID" as "abc@tsys.com"
+    #Then the user verifies status code as "200"
+    #------------------------------------------------------------------------------------------------------------------------
+    #When the user sets the request header parameter "content-type" as "<contentType>"
+    #And the user sends the "DELETE" request to endpoint URI "/deleteCustomer/<<<myRandomNumber>>>"
+    #Then the user verifies status code as "<statusCode>"
+    #
+    #------------------------------------------------------------------------------------------------------------------------
+    #When the user sets the request header parameter "content-type" as "<contentType>"
+    #And the user sends the "GET" request to endpoint URI "/getCustomerDetails/<<<myRandomNumber>>>"
+    #Then the user verifies status code as "<statusCode>"
+    #And the user verifies response value of node "//customerCode" as "RES_customerCode"
+
+    Examples: 
+      | SrNo | serviceName | MessageFormat | userAgent   | contentType      | statusCode |
+      | 1    | customer    | JSON          | Mozilla/5.0 | application/json | 200        |  
+      
+
+  @REST_API_POST_GET
+  Scenario Outline: Testing
+    Given Test Case id is "TC_ID_2<SrNo>"
+    #And the user is verifying "<serviceName>" service
+    #------------------------------------------------------------------------------------------------------------------------
+   	When the user gets "JSON" request template having name as "TestCaseTemplate"
+    And the user sets the request header parameter "content-type" as "application/json"
+    And the user sends the "POST" request to base URI
+    And the user stores response node "$.Auth.notifyEmailID" value in property "myEmailID"
+    And the user sets the value of request node '$.Auth.transDiscountDetails' as 'myEmailID'
+    #Then the user verifies status code as "200"
+    #------------------------------------------------------------------------------------------------------------------------
+    #When the user sets the request header parameter "content-type" as "<contentType>"
+    #And the user sends the "DELETE" request to endpoint URI "/deleteCustomer/<<<myEmailID>>>"
+    #Then the user verifies status code as "<statusCode>"
+    #
+    #------------------------------------------------------------------------------------------------------------------------
+    #When the user sets the request header parameter "content-type" as "<contentType>"
+    #And the user sends the "GET" request to endpoint URI "/getCustomerDetails/<<<myEmailID>>>"
+    #Then the user verifies status code as "<statusCode>"
+    #And the user verifies response value of node "//customerCode" as "myCustomerCode"
+
+    Examples: 
+      | SrNo | serviceName | MessageFormat | userAgent   | contentType      | statusCode |
+      | 1    | customer    | JSON          | Mozilla/5.0 | application/json | 200        |  
+      
+  

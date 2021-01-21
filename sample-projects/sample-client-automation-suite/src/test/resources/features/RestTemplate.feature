@@ -46,17 +46,17 @@ Feature: REST API Template
     And the user is verifying "<serviceName>" service
     #------------------------------------------------------------------------------------------------------------------------
     When the user gets "JSON" request template having name as "CreateCustomerRequest"
-    And the user sets the value of request node "//customerCode" as "<<<RANDOM_NUMBER_6>>>"
+    And the user sets the value of request node "$.customerCode" as "<<<RANDOM_NUMBER_6>>>"
     And the user sets the request header parameter "content-type" as "<contentType>"
     And the user sends the "POST" request to endpoint URI "/createCustomer"
-    And the user stores response node "//customerCode" value in property "RES_customerCode"
+    And the user stores response node "$.customerCode" value in property "prop_customerCode"
     Then the user verifies status code as "<statusCode>"
-    And the user verifies response value of node "//customerCode" as "REQ-RANDOM_customerCode"
+    And the user verifies response value of node "$.customerCode" as "prop_customerCode"
     #------------------------------------------------------------------------------------------------------------------------
     When the user sets the request header parameter "content-type" as "<contentType>"
-    And the user sends the "GET" request to endpoint URI "/getCustomerDetails/<<<RES_customerCode>>>"
+    And the user sends the "GET" request to endpoint URI "/getCustomerDetails/<<<prop_customerCode>>>"
     Then the user verifies status code as "<statusCode>"
-    And the user verifies response value of node "//customerCode" as "RES_customerCode"
+    And the user verifies response value of node "$.customerCode" as "prop_customerCode"
 
     Examples: 
       | SrNo | serviceName | MessageFormat | userAgent   | contentType      | statusCode |
@@ -69,8 +69,19 @@ Feature: REST API Template
     And the user is verifying "<serviceName>" service
     #------------------------------------------------------------------------------------------------------------------------
     When the user gets "JSON" request template having name as "CreateCustomerRequest"
-    And the user sets the value of request node "//customerCode" as "<<<RANDOM_NUMBER_6>>>"
     And the user sets the request header parameter "content-type" as "<contentType>"
+    # New Implementation
+    And the user generates "<<<RANDOM_NUMBER_6>>>" and save in property "myRandomNumber" at test case level
+    And the user sets the value of request node "//customerID" as "myRandomNumber"
+    #And the user sets the value of request node "//customerID" as "<<<RANDOM_NUMBER_6>>>"
+    And the user sends the "POST" request to endpoint URI "/createCustomer"
+    And the user stores response node "//customerCode" value in property "myResponse"
+    Then the user verifies status code as "<statusCode>"
+    And the user verifies response value of node "//customerCode" as "myResponse"
+    And the user verifies response value of node "//customerID" as "myRandomNumber"
+    #------------------------------------------------------------------------------------------------------------------------
+    # Legacy Implementation
+    And the user sets the value of request node "//customerCode" as "<<<RANDOM_NUMBER_6>>>"
     And the user sends the "POST" request to endpoint URI "/createCustomer"
     And the user stores response node "//customerCode" value in property "RES_customerCode"
     Then the user verifies status code as "<statusCode>"

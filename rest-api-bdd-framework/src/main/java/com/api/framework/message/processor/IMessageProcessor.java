@@ -5,7 +5,7 @@ import java.util.Map;
 public interface IMessageProcessor {
 
 	// Pre-Process
-	public String applyPreProcessModifyNodeValueInRequest(String strRequest, Map<String, String> testResponseValueMap,
+	public String applyPreProcessModifyNodeValueInRequest(String strRequest,
 			String preProcessNode, String preProcessValue);
 
 	public String applyPreProcessDeleteNodeInRequest(String strRequest, String preProcessNodePath);
@@ -18,9 +18,9 @@ public interface IMessageProcessor {
 	
 	// Post-Process
 	public Map<String, String> applyPostProcessOnTestResponse(String strRequest,
-			Map<String, String> testResponseValueMap, String postProcessNode, String postProcessValue);
+			Map<String, String> testCaseLevelPropertyMap, String postProcessNode, String postProcessValue);
 	
 	// Assertion
-	public boolean applyAssertionsOnTestResponse(String strResponse, Map<String, String> testResponseValueMap,
+	public boolean applyAssertionsOnTestResponse(String strResponse, Map<String, String> testCaseLevelPropertyMap,
 			String assertionNode, String assertionValue);
 }
