@@ -45,7 +45,7 @@ pipeline {
        always { 
           cleanWs()
           script{
-          		mailRecipients =  'vzodge@tsys.com'
+          		mailRecipients =  'engg-enablement-pune@tsys.com'
 				jobName =  currentBuild.fullDisplayName
 			    status = currentBuild.currentResult
 			    params = currentBuild.buildVariables

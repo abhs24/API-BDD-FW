@@ -6,14 +6,14 @@ import com.api.framework.httpUtils.RestHttpResponseHolder;
 
 public class TestExecutionDataHolder {
 
-	private String testCaseID;
-	private String testCaseRequestFormat;
-	private String testCaseMessageName;
+	private ThreadLocal<String> testCaseID = new ThreadLocal<String>();
+	private ThreadLocal<String> testCaseRequestFormat = new ThreadLocal<String>();
+	private ThreadLocal<String> testCaseMessageName = new ThreadLocal<String>();
 	private ThreadLocal<String> testCaseTemplateRequest = new ThreadLocal<String>();
 	private String testCaseModifiedRequest;
 	private String testCaseApplicationUrl;
 	private RestHttpResponseHolder testCaseResponseHolderObj;
-	private Map<String, String> testCaseResponseValueMap = new HashMap<String, String>();
+	private Map<String, String> testCaseLevelPropertyMap = new HashMap<String, String>();
 	private ThreadLocal<RestHttpResponseHolder> testCaseResponseHolder = new ThreadLocal<RestHttpResponseHolder>();
 	private ThreadLocal<String> testCaseHttpResponse = new ThreadLocal<String>();
 	private ThreadLocal<String> testCaseAssertionNode = new ThreadLocal<String>();
@@ -26,6 +26,7 @@ public class TestExecutionDataHolder {
 	private String restService;
 	private String endPointURL;
 	private HashMap<String, String> headersMap = new HashMap<String, String>();
+	private static Map<String, String> testSuiteLevelPropertyMap = new HashMap<String, String>();
 
 	public HashMap<String, String> getHeadersMap() {
 		return headersMap;
@@ -44,15 +45,15 @@ public class TestExecutionDataHolder {
 	}
 
 	public String getTestCaseID() {
-		return testCaseID;
+		return testCaseID.get();
 	}
 
 	public String getTestCaseRequestFormat() {
-		return testCaseRequestFormat;
+		return testCaseRequestFormat.get();
 	}
 
 	public String getTestCaseMessageName() {
-		return testCaseMessageName;
+		return testCaseMessageName.get();
 	}
 
 	public String getTestCaseTemplateRequest() {
@@ -71,8 +72,8 @@ public class TestExecutionDataHolder {
 		return testCaseResponseHolderObj;
 	}
 
-	public Map<String, String> getTestCaseResponseValueMap() {
-		return testCaseResponseValueMap;
+	public Map<String, String> getTestCaseLevelPropertyMap() {
+		return testCaseLevelPropertyMap;
 	}
 
 	public RestHttpResponseHolder getTestCaseResponseHolder() {
@@ -111,16 +112,20 @@ public class TestExecutionDataHolder {
 		return testCasePreProcessNodeName.get();
 	}
 
+	public Map<String, String> getTestSuiteLevelPropertyMap() {
+		return testSuiteLevelPropertyMap;
+	}
+
 	public void setTestCaseID(String testCaseID) {
-		this.testCaseID = testCaseID;
+		this.testCaseID.set(testCaseID);
 	}
 
 	public void setTestCaseRequestFormat(String testCaseRequestFormat) {
-		this.testCaseRequestFormat = testCaseRequestFormat;
+		this.testCaseRequestFormat.set(testCaseRequestFormat);
 	}
 
 	public void setTestCaseMessageName(String testCaseMessageName) {
-		this.testCaseMessageName = testCaseMessageName;
+		this.testCaseMessageName.set(testCaseMessageName);
 	}
 
 	public void setTestCaseTemplateRequest(String testCaseTemplateRequest) {
@@ -139,8 +144,8 @@ public class TestExecutionDataHolder {
 		this.testCaseResponseHolderObj = testCaseResponseHolderObj;
 	}
 
-	public void setTestCaseResponseValueMap(Map<String, String> testCaseResponseValueMap) {
-		this.testCaseResponseValueMap = testCaseResponseValueMap;
+	public void setTestCaseLevelPropertyMap(Map<String, String> testCaseLevelPropertyMap) {
+		this.testCaseLevelPropertyMap = testCaseLevelPropertyMap;
 	}
 
 	public void setTestCaseResponseHolder(RestHttpResponseHolder httpResponseHolder) {
@@ -185,5 +190,9 @@ public class TestExecutionDataHolder {
 
 	public void setTestCasePreProcessNodeName(String testCasePreProcessNodeName) {
 		this.testCasePreProcessNodeName.set(testCasePreProcessNodeName);
+	}
+	
+	public void setTestSuiteLevelPropertyMap(Map<String, String> testSuiteLevelPropertyMap) {
+		TestExecutionDataHolder.testSuiteLevelPropertyMap = testSuiteLevelPropertyMap;
 	}
 }

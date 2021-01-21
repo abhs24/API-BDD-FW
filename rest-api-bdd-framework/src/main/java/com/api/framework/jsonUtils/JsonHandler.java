@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import org.apache.commons.validator.routines.RegexValidator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,14 +32,11 @@ public class JsonHandler {
 			Object parsedValue = JsonPath.read(valueToBeUpdated, "$");
 			jsonDocumentContext.put(jsonPath, jsonKey, parsedValue);
 			logger.info(jsonDocumentContext.jsonString().toString());
-			logger.info(
-					"*********INFO : Value of Node [" + jsonKey + "] has been updated to \"" + valueToBeUpdated + "\"");
-			ExtentLogger.info(
+			loggerPrinter(true,
 					"*********INFO : Value of Node [" + jsonKey + "] has been updated to \"" + valueToBeUpdated + "\"");
 		} catch (Exception e) {
-			ExtentLogger.error("*********ERROR : Exception Occurred while updating value of [" + jsonKey + "] !!!");
+			loggerPrinter(false, "*********ERROR : Exception Occurred while updating value of [" + jsonKey + "] !!!");
 			ExtentLogger.error(e);
-			logger.error("*********ERROR : Exception Occurred while updating value of [" + jsonKey + "] !!!" + "\n");
 			e.printStackTrace();
 		}
 
@@ -55,18 +53,14 @@ public class JsonHandler {
 			nodeValue = readJsonNodeValueFromJsonPath(jsonPath, strJsonResponse);
 
 			if (null != nodeValue) {
-				ExtentLogger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] is \"" + nodeValue + "\"");
-				logger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] is \"" + nodeValue + "\"");
+				loggerPrinter(true, "*********INFO : Value of Node [" + xpathOfJsonNode + "] is \"" + nodeValue + "\"");
 			} else {
-				ExtentLogger.info("*********INFO : Node [" + xpathOfJsonNode + "] is not present in the response !!!");
-				logger.info("*********INFO : Node [" + xpathOfJsonNode + "] is not present in the response !!!");
+				loggerPrinter(true, "*********INFO : Node [" + xpathOfJsonNode + "] is not present in the response !!!");
 			}
 		} catch (Exception e) {
-			ExtentLogger.error("*********ERROR : Exception Occurred while fetching value of [" + xpathOfJsonNode
+			loggerPrinter(false, "*********ERROR : Exception Occurred while fetching value of [" + xpathOfJsonNode
 					+ "] !!! Please check if JsonPath is correct.");
 			ExtentLogger.error(e);
-			logger.error("*********ERROR : Exception Occurred while fetching value of [" + xpathOfJsonNode
-					+ "] !!! Please check if JsonPath is correct.");
 			e.printStackTrace();
 		}
 		return nodeValue;
@@ -77,6 +71,7 @@ public class JsonHandler {
 
 		Boolean result = null;
 		String actualValue = "";
+		String message = null;
 
 		JsonPath jsonPath = null;
 		try {
@@ -87,40 +82,53 @@ public class JsonHandler {
 				if (actualValue.equalsIgnoreCase(valueToBeCompared.split("\\|\\|")[0].trim())
 						|| actualValue.equalsIgnoreCase(valueToBeCompared.split("\\|\\|")[1].trim())) {
 					result = true;
-					ExtentLogger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \""
-							+ valueToBeCompared + "\" has been verified successfully.");
-					logger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \"" + valueToBeCompared
-							+ "\" has been verified successfully.");
+					message = "*********INFO : Value of Node [" + xpathOfJsonNode + "] as \"" + valueToBeCompared
+							+ "\" has been verified successfully.";
+					loggerPrinter(result, message);
 				} else {
 					result = false;
-					ExtentLogger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode
-							+ "]" + "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
-					logger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]"
-							+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
+					message = "*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]"
+							+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared;
+					loggerPrinter(result, message);
+				}
+			} else if (valueToBeCompared.contains("<<<REGEX_")) {
+				String actualRegex = valueToBeCompared.replaceAll("REGEX_", "").replaceAll("<<<", "").replaceAll(">>>",
+						"");
+				RegexValidator validator = new RegexValidator(actualRegex);
+				if (null != validator.match(actualValue)) {
+					result = true;
+					message = "*********INFO : Value of Node [" + xpathOfJsonNode + "] as \"" + actualRegex
+							+ "\" has been matched successfully.";
+					loggerPrinter(result, message);
+
+				} else {
+					result = false;
+					message = "*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]"
+							+ "Actual Value : " + actualValue + " Expected Match : " + actualRegex;
+					loggerPrinter(result, message);
+
 				}
 			} else {
 				if (actualValue.equalsIgnoreCase(valueToBeCompared)) {
 					result = true;
-					ExtentLogger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \""
-							+ valueToBeCompared + "\" has been verified successfully.");
-					logger.info("*********INFO : Value of Node [" + xpathOfJsonNode + "] as \"" + valueToBeCompared
-							+ "\" has been verified successfully.");
+					message = "*********INFO : Value of Node [" + xpathOfJsonNode + "] as \"" + valueToBeCompared
+							+ "\" has been verified successfully.";
+					loggerPrinter(result, message);
+
 				} else {
 					result = false;
-					ExtentLogger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode
-							+ "]" + "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
-					logger.error("*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]"
-							+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
+					message = "*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]"
+							+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared;
+					loggerPrinter(result, message);
 				}
 			}
 
 		} catch (Exception e) {
 			result = false;
-			ExtentLogger.error("*********ERROR : Exception Occurred while fetching value of [" + xpathOfJsonNode
-					+ "] !!! Please check if JsonPath is correct.");
 			ExtentLogger.error(e);
-			logger.error("*********ERROR : Exception Occurred while fetching value of [" + xpathOfJsonNode
-					+ "] !!! Please check if JsonPath is correct.");
+			message = "*********ERROR : Exception Occurred while fetching value of [" + xpathOfJsonNode
+					+ "] !!! Please check if JsonPath is correct.";
+			loggerPrinter(result, message);
 			e.printStackTrace();
 		}
 
@@ -155,12 +163,10 @@ public class JsonHandler {
 		try {
 			jsonDocumentContext = JsonPath.parse(strJsonRequest);
 			jsonDocumentContext.delete(xpathOfJsonNode);
-			ExtentLogger.info("*********INFO : Node [" + xpathOfJsonNode + "] has been deleted");
-			logger.info("*********INFO : Node [" + xpathOfJsonNode + "] has been deleted");
+			loggerPrinter(true, "*********INFO : Node [" + xpathOfJsonNode + "] has been deleted");
 		} catch (Exception e) {
-			ExtentLogger.error("*********ERROR : Exception Occurred while deleting node [" + xpathOfJsonNode + "] !!!");
 			ExtentLogger.error(e);
-			logger.error("*********ERROR : Exception Occurred while deleting node [" + xpathOfJsonNode + "] !!!");
+			loggerPrinter(false, "*********ERROR : Exception Occurred while deleting node [" + xpathOfJsonNode + "] !!!");
 			e.printStackTrace();
 		}
 
@@ -181,13 +187,11 @@ public class JsonHandler {
 		try {
 			jsonDocumentContext = JsonPath.parse(strJsonRequest);
 			jsonDocumentContext.put(xpathOfJsonNode, nodeName, "");
-			ExtentLogger.info("*********INFO : Node [" + nodeName + "] has been added to " + xpathOfJsonNode);
-			logger.info("*********INFO : Node [" + nodeName + "] has been added to " + xpathOfJsonNode);
+			loggerPrinter(true, "*********INFO : Node [" + nodeName + "] has been added to " + xpathOfJsonNode);
 		} catch (Exception e) {
-			ExtentLogger
-					.error("*********ERROR : Exception Occurred while adding node to [" + xpathOfJsonNode + "] !!!");
+			loggerPrinter(false,
+					"*********ERROR : Exception Occurred while adding node to [" + xpathOfJsonNode + "] !!!");
 			ExtentLogger.error(e);
-			logger.error("*********ERROR : Exception Occurred while adding node to [" + xpathOfJsonNode + "] !!!");
 			e.printStackTrace();
 		}
 
@@ -230,13 +234,12 @@ public class JsonHandler {
 			// node
 			jsonNode = removeAndReplaceWithNewNode(jsonNode, parentJsonNode, containerPointer, parentfieldName,
 					actualObj);
-			ExtentLogger.info("*********INFO : Node [" + nodeName + "] has been added before " + xpathOfJsonNode);
-			logger.info("*********INFO : Node [" + nodeName + "] has been added before " + xpathOfJsonNode);
+
+			loggerPrinter(true, "*********INFO : Node [" + nodeName + "] has been added before " + xpathOfJsonNode);
 		} catch (Exception e) {
-			ExtentLogger.error(
+			loggerPrinter(false,
 					"*********ERROR : Exception Occurred while adding node before [" + xpathOfJsonNode + "] !!!");
 			ExtentLogger.error(e);
-			logger.error("*********ERROR : Exception Occurred while adding node before [" + xpathOfJsonNode + "] !!!");
 			e.printStackTrace();
 		}
 
@@ -285,14 +288,11 @@ public class JsonHandler {
 						+ siblingsArrayList.get(siblingsArrayList.indexOf(fieldName) + 1);
 				outputJson = addPrecedingSiblingJsonNode(strJsonRequest, xpathOfNextNode, nodeName);
 			}
-
-			ExtentLogger.info("*********INFO : Node [" + nodeName + "] has been added after " + xpathOfJsonNode);
-			logger.info("*********INFO : Node [" + nodeName + "] has been added after " + xpathOfJsonNode);
+			loggerPrinter(true, "*********INFO : Node [" + nodeName + "] has been added after " + xpathOfJsonNode);
 		} catch (Exception e) {
-			ExtentLogger
-					.error("*********ERROR : Exception Occurred while adding node after [" + xpathOfJsonNode + "] !!!");
+			loggerPrinter(false,
+					"*********ERROR : Exception Occurred while adding node after [" + xpathOfJsonNode + "] !!!");
 			ExtentLogger.error(e);
-			logger.error("*********ERROR : Exception Occurred while adding node after [" + xpathOfJsonNode + "] !!!");
 			e.printStackTrace();
 		}
 
@@ -334,6 +334,23 @@ public class JsonHandler {
 		JsonNode parentNode = rootJsonNode.at(containerPointer);
 		((ObjectNode) parentNode).replace(nodeName, newNode);
 		return rootJsonNode;
+	}
+
+	/**
+	 * This method will print the logger based on the result
+	 * 
+	 * @param result
+	 * @param message
+	 */
+	private static void loggerPrinter(Boolean result, String message) {
+
+		if (result == true) {
+			ExtentLogger.info(message);
+			logger.info(message);
+		} else {
+			ExtentLogger.error(message);
+			logger.error(message);
+		}
 	}
 
 }

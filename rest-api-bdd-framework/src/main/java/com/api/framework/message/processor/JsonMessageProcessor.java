@@ -1,17 +1,14 @@
 package com.api.framework.message.processor;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-import org.dom4j.Document;
 import org.testng.Assert;
+
 import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.jsonUtils.JsonFunctions;
-import com.api.framework.jsonUtils.JsonHandler;
 import com.api.framework.reporting.ExtentLogger;
-import com.api.framework.xmlUtils.XmlHandler;
 
 public class JsonMessageProcessor implements IMessageProcessor {
 
@@ -29,116 +26,44 @@ public class JsonMessageProcessor implements IMessageProcessor {
 	 * same value and return the pre-processed request in string format
 	 * 
 	 * @param String      strRequest
-	 * @param Map<String, String> testResponseValueMap
+	 * @param Map<String, String> testCaseLevelPropertyMap
 	 * @param String      preProcessNode
 	 * @param String      preProcessValue
 	 * @return String updatedReuestAfterPreProcess
 	 */
 	@Override
 
-	public String applyPreProcessModifyNodeValueInRequest(String strRequest, Map<String, String> testResponseValueMap,
-			String preProcessNode, String preProcessValue) {
+	public String applyPreProcessModifyNodeValueInRequest(String strRequest, String preProcessNode, String preProcessValue) {
 
-		String updatedReuestAfterPreProcess = "";
+		String updatedRequestAfterPreProcess = "";
 		preProcessNodeXpath = preProcessNode;
 		valueToBeUpdated = preProcessValue;
-		String preProcessOperation = "default";
-
-		Map<String, String> keyWordsSwitchCasesMap = new HashMap<>();
-		keyWordsSwitchCasesMap.put("RES_", "Use Previous Step Response Value");
-		keyWordsSwitchCasesMap.put("<<<RANDOM_NUMBER", "Generate RANDOM Value");
-		keyWordsSwitchCasesMap.put("REQ-RANDOM", "Use RANDOM Value");
-		keyWordsSwitchCasesMap.put("REQ-UUID", "Use UUID Value");
-		keyWordsSwitchCasesMap.put("SysDate", "Use Sysdate");
-		keyWordsSwitchCasesMap.put("REQ-SysDate", "Use Previous Step Sysdate value");
-		keyWordsSwitchCasesMap.put("<<<UUID_STRING", "Generate UUID Value");
-
-		for (String keyword : keyWordsSwitchCasesMap.keySet()) {
-			if (valueToBeUpdated.contains(keyword)) {
-				preProcessOperation = keyWordsSwitchCasesMap.get(keyword);
-				break;
-			}
-		}
-
-		switch (preProcessOperation) {
-
-		case "Use Previous Step Response Value":
-			if (valueToBeUpdated.contains("&")) {
-				String tempString[] = valueToBeUpdated.split("&");
-				valueToBeUpdated = tempString[0] + testResponseValueMap.get(tempString[1]);
-			} else {
-				valueToBeUpdated = testResponseValueMap.get(valueToBeUpdated);
-			}
-			break;
-
-		case "Generate RANDOM Value":
-			valueToBeUpdated = UtilityFunctions.generateUniqueValue(valueToBeUpdated);
-			String[] splitXpathNodes = preProcessNodeXpath.split("\\.");
-			String nodeName = splitXpathNodes[splitXpathNodes.length - 1];
-			testResponseValueMap.put("REQ-RANDOM_" + nodeName, valueToBeUpdated);
-			break;
-
-		case "Use RANDOM Value":
-			valueToBeUpdated = testResponseValueMap.get(valueToBeUpdated);
-			break;
-
-		case "Use UUID Value":
-			valueToBeUpdated = testResponseValueMap.get(valueToBeUpdated);
-			break;
-
-		case "Use Sysdate":
-			valueToBeUpdated = UtilityFunctions.getDateValue(valueToBeUpdated);
-			String[] splitXpathNodes1 = preProcessNodeXpath.split("\\.");
-			String nodeName1 = splitXpathNodes1[splitXpathNodes1.length - 1];
-			testResponseValueMap.put("REQ-SysDate_" + nodeName1, valueToBeUpdated);
-			break;
-
-		case "Use Previous Step Sysdate value":
-			valueToBeUpdated = testResponseValueMap.get(valueToBeUpdated);
-			break;
-
-		case "Generate UUID Value":
-			valueToBeUpdated = UtilityFunctions.generateUUIDValue();
-			String[] splitJsonXpathNodes = preProcessNodeXpath.split("\\.");
-			String jsonNodeName = splitJsonXpathNodes[splitJsonXpathNodes.length - 1];
-			testResponseValueMap.put("REQ-UUID_" + jsonNodeName, valueToBeUpdated);
-			break;
-
-		case "default":
-			// CustomApiLogger.logInfo("*********INFO : Pre-Process Value is applied to Node
-			// without any change.");
-			updatedReuestAfterPreProcess = JsonFunctions.preProcessJson(strRequest, preProcessNodeXpath,
-					valueToBeUpdated);
-			return updatedReuestAfterPreProcess;
-		}
-		updatedReuestAfterPreProcess = JsonFunctions.preProcessJson(strRequest, preProcessNodeXpath, valueToBeUpdated);
-		// CustomApiLogger.logInfo("*********INFO :
-		// valueToBeUpdated---->"+valueToBeUpdated);
-		return updatedReuestAfterPreProcess;
+		updatedRequestAfterPreProcess = JsonFunctions.preProcessJson(strRequest, preProcessNodeXpath, valueToBeUpdated);
+		return updatedRequestAfterPreProcess;
 	}
 
 	/**
-	 * This method stores the the value of XML Request node in the Response and
+	 * This method stores the the value of JSON Request node in the Response and
 	 * stores it in a map and then returns the updated map.
 	 * 
 	 * @param String      strResponse
-	 * @param Map<String, String> testResponseValueMap
+	 * @param Map<String, String> testCaseLevelPropertyMap
 	 * @param String      postProcessNode
 	 * @param String      postProcessValue
-	 * @return Map<String, String> testResponseValueMap
+	 * @return Map<String, String> testCaseLevelPropertyMap
 	 */
 	@Override
 	public Map<String, String> applyPostProcessOnTestResponse(String strResponse,
-			Map<String, String> testResponseValueMap, String postProcessNode, String postProcessValue) {
+			Map<String, String> testCaseLevelPropertyMap, String postProcessNode, String postProcessValue) {
 
 		try {
 			postProcessNodeXpath = postProcessNode;
 			valueToBeStored = JsonFunctions.postProcessJson(strResponse, postProcessNodeXpath);
-			testResponseValueMap.put(postProcessValue, valueToBeStored);
+			testCaseLevelPropertyMap.put(postProcessValue, valueToBeStored);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		return testResponseValueMap;
+		return testCaseLevelPropertyMap;
 	}
 
 	/**
@@ -146,13 +71,13 @@ public class JsonMessageProcessor implements IMessageProcessor {
 	 * the preProcess value, and if no keyword give, will apply value as it is.
 	 * 
 	 * @param String      strRequest
-	 * @param Map<String, String> testResponseValueMap
+	 * @param Map<String, String> testCaseLevelPropertyMap
 	 * @param String      preProcessNode
 	 * @param String      preProcessValue
 	 * @return String updatedReuestAfterPreProcess
 	 */
 	@Override
-	public boolean applyAssertionsOnTestResponse(String strResponse, Map<String, String> testResponseValueMap,
+	public boolean applyAssertionsOnTestResponse(String strResponse, Map<String, String> testCaseLevelPropertyMap,
 			String assertionNode, String assertionValue) {
 
 		boolean testResultFlag = false;
@@ -163,15 +88,15 @@ public class JsonMessageProcessor implements IMessageProcessor {
 			List<String> parameters = UtilityFunctions.findAllByRegEx("<<<(.*)?>>>", assertionNode);
 			for (String param : parameters) {
 				assertionNodeXpath = assertionNodeXpath.replaceAll(param,
-						testResponseValueMap.get(param.replaceAll(">>>", "").replaceAll("<<<", "")));
+						testCaseLevelPropertyMap.get(param.replaceAll(">>>", "").replaceAll("<<<", "")));
 			}
 		}
 
-		valueToBeCompared = getComparedValues(assertionValue, testResponseValueMap);
+		valueToBeCompared = getComparedValues(assertionValue, testCaseLevelPropertyMap);
 		testResultFlag = JsonFunctions.compareEqualsJson(strResponse, assertionNodeXpath, valueToBeCompared);
-
+		
 		if (testResultFlag) {
-			// CustomApiLogger.logInfo("*********INFO :Test Case passed sucessfully !!!");
+			// CustomApiLogger.logInfo("*********INFO :Test Case passed successfully !!!");
 		} else {
 			ExtentLogger.fail("*********ERROR : Test Case Failed due to assertion value mismatch !!!");
 			Assert.fail("*********ERROR : Test Case Failed !!!");
@@ -179,42 +104,12 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		return testResultFlag;
 	}
 
-	private String getComparedValues(String assertionValue, Map<String, String> testResponseValueMap) {
+	private String getComparedValues(String assertionValue, Map<String, String> testCaseLevelPropertyMap) {
 		valueToBeCompared = assertionValue;
 		Stream.of(assertionValue.split("\\|\\|")).forEach(p -> {
 			String value = p.trim();
-
-			String assertionOperation = "default";
-
-			Map<String, String> keyWordsSwitchCasesMap = new HashMap<>();
-			keyWordsSwitchCasesMap.put("RES_", "Verify Previous Step stored Response Value");
-			keyWordsSwitchCasesMap.put("REQ-RANDOM_", "Verify Randomly Generated Value");
-			keyWordsSwitchCasesMap.put("REQ-SysDate", "Verify Previous Step stored Date Value");
-			keyWordsSwitchCasesMap.put("REQ-UUID_", "Verify UUID Generated Value");
-
-			for (String keyword : keyWordsSwitchCasesMap.keySet()) {
-				if (value.contains(keyword)) {
-					assertionOperation = keyWordsSwitchCasesMap.get(keyword);
-					break;
-				}
-			}
-			switch (assertionOperation) {
-			case "Verify Previous Step stored Response Value":
-				valueToBeCompared = valueToBeCompared.replaceAll(value, testResponseValueMap.get(value));
-				break;
-			case "Verify Randomly Generated Value":
-				valueToBeCompared = valueToBeCompared.replaceAll(value, testResponseValueMap.get(value));
-				break;
-			case "Verify Previous Step stored Date Value":
-				valueToBeCompared = valueToBeCompared.replaceAll(value, testResponseValueMap.get(value));
-				break;
-			case "Verify UUID Generated Value":
-				valueToBeCompared = valueToBeCompared.replaceAll(value, testResponseValueMap.get(value));
-				break;
-			case "default":
-				break;
-			}
-
+			if(null!=testCaseLevelPropertyMap.get(value))
+			valueToBeCompared = valueToBeCompared.replaceAll(value, testCaseLevelPropertyMap.get(value));
 		});
 		return valueToBeCompared;
 	}
@@ -258,4 +153,5 @@ public class JsonMessageProcessor implements IMessageProcessor {
 				nameOfNode);
 		return updatedRequestAfterPreProcess;
 	}
+	
 }
