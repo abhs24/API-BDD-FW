@@ -29,7 +29,8 @@ public class JsonHandler {
 			jsonKey = xpathOfJsonNode.substring(xpathOfJsonNode.lastIndexOf(".") + 1);
 			jsonPath = xpathOfJsonNode.substring(0, xpathOfJsonNode.lastIndexOf("."));
 			jsonDocumentContext = JsonPath.parse(strJsonRequest);
-			Object parsedValue = JsonPath.read(valueToBeUpdated, "$");
+			//Object parsedValue = JsonPath.read(valueToBeUpdated, "$");
+			Object parsedValue = valueToBeUpdated;
 			jsonDocumentContext.put(jsonPath, jsonKey, parsedValue);
 			logger.info(jsonDocumentContext.jsonString().toString());
 			loggerPrinter(true,
