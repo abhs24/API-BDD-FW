@@ -46,13 +46,22 @@ public class ParameterEvaluator {
 //			return keyWordsSwitchCasesMap.entrySet().stream().filter(entry -> parameter.contains(entry.getKey()))
 //					.findFirst().toString();
 		
-		String operation = "default";		
-		for (String keyword : keyWordsSwitchCasesMap.keySet()) {
-			if (parameter.contains(keyword)) {
-				operation = keyWordsSwitchCasesMap.get(keyword);
-				break;
+		//String operation = "default";		
+		//for (String keyword : keyWordsSwitchCasesMap.keySet()) {
+			//if (parameter.contains(keyword)) {
+				//operation = keyWordsSwitchCasesMap.get(keyword);
+				//break;
+			//}
+		//}
+		
+		String operation = keyWordsSwitchCasesMap.entrySet().stream().filter(e -> {
+			if (parameter != null && !parameter.equals("")) {
+				return e.getKey().contains(parameter);
+			} else {
+				return false;
 			}
-		}
+		}).map(Map.Entry::getValue).findFirst().orElse("default");
+		
 		return operation;
 	}
 
