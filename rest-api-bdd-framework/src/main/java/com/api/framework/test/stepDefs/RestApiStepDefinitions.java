@@ -69,6 +69,8 @@ public class RestApiStepDefinitions {
 	@When("the user sets the value of request node {string} as {string}")
 	public void the_user_sets_the_value_of_request_node_as(String requestNodeXpath, String requestNodeValue) {
 		
+		requestNodeValue = requestNodeValue.equals("NULL") ? null : requestNodeValue;
+		
 		requestNodeXpath = ParameterEvaluator.evaluateParameter(requestNodeXpath);
 		requestNodeValue = ParameterEvaluator.evaluateParameter(requestNodeValue);
 		

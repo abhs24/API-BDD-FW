@@ -29,7 +29,12 @@ public class JsonHandler {
 			jsonKey = xpathOfJsonNode.substring(xpathOfJsonNode.lastIndexOf(".") + 1);
 			jsonPath = xpathOfJsonNode.substring(0, xpathOfJsonNode.lastIndexOf("."));
 			jsonDocumentContext = JsonPath.parse(strJsonRequest);
-			Object parsedValue = JsonPath.read(valueToBeUpdated, "$");
+			Object parsedValue = null;
+			if (valueToBeUpdated == null || valueToBeUpdated.equals("")) {
+				parsedValue = valueToBeUpdated;
+			}else {
+				parsedValue = JsonPath.read(valueToBeUpdated, "$");
+			}
 			jsonDocumentContext.put(jsonPath, jsonKey, parsedValue);
 			logger.info(jsonDocumentContext.jsonString().toString());
 			loggerPrinter(true,
