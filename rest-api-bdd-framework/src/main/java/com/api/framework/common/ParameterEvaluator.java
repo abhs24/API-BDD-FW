@@ -56,7 +56,7 @@ public class ParameterEvaluator {
 		
 		String operation = keyWordsSwitchCasesMap.entrySet().stream().filter(e -> {
 			if (parameter != null && !parameter.equals("")) {
-				return e.getKey().contains(parameter);
+				return parameter.contains(e.getKey());
 			} else {
 				return false;
 			}
