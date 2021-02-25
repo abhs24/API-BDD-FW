@@ -14,7 +14,11 @@ import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.api.framework.common.PropertyHolder;
+import com.api.framework.reporting.ExtentReportTestFactory;
 import com.api.framework.xmlUtils.XmlHandler;
 import com.mifmif.common.regex.Generex;
 
@@ -23,6 +27,8 @@ public class UtilityFunctions {
 	private static DateTimeFormatter dtf;
 	private static LocalDateTime now;
 	private static String defaultDateFormt = "yyyy-MM-dd";
+
+	private static final Logger logger = LoggerFactory.getLogger(UtilityFunctions.class);
 
 	public static String getCurrentDateWithTime() {
 
@@ -166,7 +172,11 @@ public class UtilityFunctions {
 
 			outputString = stringBuilder.toString();
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
+			logger.error("*********ERROR : Exception occurred while fetching request template at path '" + fileName
+					+ "'. Please check if the template is present or template name contains file extension");
+			ExtentReportTestFactory.getTest()
+					.error("*********ERROR : Exception occurred while fetching request template at path '" + fileName
+							+ "'. Please check if the template is present or template name contains file extension");
 			e.printStackTrace();
 		}
 		return outputString;
@@ -175,9 +185,16 @@ public class UtilityFunctions {
 
 	public static String getTemplateRequestFromReqPath(String templateName, String requestFormat, String messageName) {
 
+		String templateRequest = null;
+
+		if (templateName.contains(">")) {
+			templateName = templateName.replaceAll(">", "/");
+
+		}
+
 		String requestPath = PropertyHolder.testSuiteConfigurationsProperties
 				.getProperty("application.request.template.path") + "/" + requestFormat + "/" + templateName;
-		String templateRequest = null;
+
 		if (requestFormat.equalsIgnoreCase("XML")) {
 			requestPath = requestPath + ".xml";
 			templateRequest = XmlHandler.parseXmlFile(requestPath);
@@ -291,16 +308,16 @@ public class UtilityFunctions {
 			} else {
 				if (tagsToExecuteFromTestNG.trim() != "" && tagsToExecuteFromTestNG != null) {
 					tagsToBeExecuted = tagsToExecuteFromTestNG;
-					System.out
-							.println("********* Tags fetched only from TestNG.xml File :: " + tagsToExecuteFromTestNG);
+					logger.info("********* Tags fetched only from TestNG.xml File :: " + tagsToExecuteFromTestNG);
 				} else {
 					tagsToBeExecuted = " ";
-					System.out.println(
+					logger.info(
 							"********* Tags Not Provided in testNG.xml or RunConfiguration.properties file, ignoring tags and executing all scenarios in the path");
 				}
 			}
 		} catch (Exception e) {
-			System.out.println("Exception*************");
+			logger.error("Exception*************");
+			e.printStackTrace();
 		}
 		return tagsToBeExecuted;
 	}
@@ -320,18 +337,19 @@ public class UtilityFunctions {
 				propertyValue = TestContext.getTestExecutionDataHolder().getTestCaseLevelPropertyMap()
 						.get(actualPropertyName);
 			// Check the step generated property at test suite level
-			else if (TestContext.getTestExecutionDataHolder().getTestSuiteLevelPropertyMap().containsKey(actualPropertyName))
-				propertyValue = TestContext.getTestExecutionDataHolder().getTestSuiteLevelPropertyMap().get(actualPropertyName); 
+			else if (TestContext.getTestExecutionDataHolder().getTestSuiteLevelPropertyMap()
+					.containsKey(actualPropertyName))
+				propertyValue = TestContext.getTestExecutionDataHolder().getTestSuiteLevelPropertyMap()
+						.get(actualPropertyName);
 			// Check property generated from System or from property file
 			else if (PropertyHolder.testSuiteConfigurationsProperties.containsKey(actualPropertyName))
 				propertyValue = PropertyHolder.testSuiteConfigurationsProperties.getProperty(actualPropertyName);
-				
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		return propertyValue;
 	}
-
 
 	/**
 	 * This method will generate and return a random String that match the pattern

@@ -36,24 +36,6 @@ public class ParameterEvaluator {
 	}
 
 	public static String getOperationToBePerformed(String parameter) {
-
-//      TO-DO : Convert this loop into Jaba 8 using Lambda and/or Stream()	
-		
-//		if (keyWordsSwitchCasesMap.entrySet().stream().filter(entry -> parameter.contains(entry.getKey())).findFirst()
-//				.toString().equalsIgnoreCase("Optional.empty"))
-//			return "default";
-//		else
-//			return keyWordsSwitchCasesMap.entrySet().stream().filter(entry -> parameter.contains(entry.getKey()))
-//					.findFirst().toString();
-		
-		//String operation = "default";		
-		//for (String keyword : keyWordsSwitchCasesMap.keySet()) {
-			//if (parameter.contains(keyword)) {
-				//operation = keyWordsSwitchCasesMap.get(keyword);
-				//break;
-			//}
-		//}
-		
 		String operation = keyWordsSwitchCasesMap.entrySet().stream().filter(e -> {
 			if (parameter != null && !parameter.equals("")) {
 				return parameter.contains(e.getKey());

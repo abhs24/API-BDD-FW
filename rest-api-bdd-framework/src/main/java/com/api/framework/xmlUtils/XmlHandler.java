@@ -62,7 +62,9 @@ public class XmlHandler {
 			templatePath = objXmlDocument.asXML();
 		} catch (Exception e) {
 			e.printStackTrace();
-			loggerPrinter(false, "*********ERROR : Exception occurred while fetching request template !!!");
+			loggerPrinter(false,
+					"*********ERROR : Exception occurred while fetching request template at path '" + templatePath
+							+ "'. Please check if the template is present or template name contains file extension");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
