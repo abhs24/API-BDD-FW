@@ -42,7 +42,7 @@ Feature: Client Specific Feature
     Given Test Case id is "TC_ID_2"
 
    # JSON
-    When the user gets "JSON" request template having name as "J1>J2>TestCaseTemplate"
+    When the user gets "JSON" request template having name as "TestCaseTemplate"
     And the user sets the request header parameter "content-type" as "application/json"
    
    # Run time Test Data Generation Steps
