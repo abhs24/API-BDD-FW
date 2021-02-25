@@ -15,6 +15,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import com.api.framework.common.PropertyHolder;
+import com.api.framework.reporting.ExtentReportTestFactory;
 import com.api.framework.xmlUtils.XmlHandler;
 import com.mifmif.common.regex.Generex;
 
@@ -166,7 +167,10 @@ public class UtilityFunctions {
 
 			outputString = stringBuilder.toString();
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
+			System.out.println("*********ERROR : Exception occurred while fetching request template at path '" + fileName
+							+ "'. Please check if the template is present or template name contains file extension");
+			ExtentReportTestFactory.getTest().error("*********ERROR : Exception occurred while fetching request template at path '" + fileName
+							+ "'. Please check if the template is present or template name contains file extension");
 			e.printStackTrace();
 		}
 		return outputString;
@@ -175,9 +179,16 @@ public class UtilityFunctions {
 
 	public static String getTemplateRequestFromReqPath(String templateName, String requestFormat, String messageName) {
 
+		String templateRequest = null;
+
+		if (templateName.contains(">")) {
+			templateName = templateName.replaceAll(">", "/");
+
+		}
+
 		String requestPath = PropertyHolder.testSuiteConfigurationsProperties
 				.getProperty("application.request.template.path") + "/" + requestFormat + "/" + templateName;
-		String templateRequest = null;
+
 		if (requestFormat.equalsIgnoreCase("XML")) {
 			requestPath = requestPath + ".xml";
 			templateRequest = XmlHandler.parseXmlFile(requestPath);

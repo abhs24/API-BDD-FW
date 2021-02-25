@@ -5,14 +5,14 @@ Feature: Client Specific Feature
     Given Test Case id is "TC_ID_1"
     
    # XML
-   	When the user gets "XML" request template having name as "TestCaseTemplate"
+   	When the user gets "XML" request template having name as "F1>F2>TestCaseTemplate"
    	And the user sets the request header parameter "content-type" as "<contentType>"
-   	  
+   	   	  
    # Run time Test Data Generation Steps
    	And the user generates "<<<RANDOM_NUMBER_10>>>" and save in property "randomNumber" at test case level
     And the user generates "<<<SYSDATE>>>" and save in property "todaysSystemDate" at test case level
    	And the user generates "<<<SYSDATE+1>>>" and save in property "tomorrowsSystemDate" at test case level
-   	And the user generates "<<<SYSDATE-1>>>" and save in property "yesterdaysSystemDate" at test case level
+   	And the user generates "<<<SYSDATE-2>>>" and save in property "yesterdaysSystemDate" at test case level
    	And the user generates "<<<SYSDATE_MM-dd-yy>>>" and save in property "systemDateFormat" at test case level
    	And the user generates "<<<SYSDATE_yyyy-MM-dd>>>" and save in property "systemDateFormat2" at test case level
    	And the user generates "<<<REGEX_[a-zA-z0-9]{5}>>>" and save in property "sampleRegex" at test case level
@@ -42,7 +42,7 @@ Feature: Client Specific Feature
     Given Test Case id is "TC_ID_2"
 
    # JSON
-    When the user gets "JSON" request template having name as "TestCaseTemplate"
+    When the user gets "JSON" request template having name as "J1>J2>TestCaseTemplate"
     And the user sets the request header parameter "content-type" as "application/json"
    
    # Run time Test Data Generation Steps
