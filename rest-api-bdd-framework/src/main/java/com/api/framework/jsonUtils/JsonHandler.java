@@ -30,7 +30,7 @@ public class JsonHandler {
 			jsonPath = xpathOfJsonNode.substring(0, xpathOfJsonNode.lastIndexOf("."));
 			jsonDocumentContext = JsonPath.parse(strJsonRequest);
 			Object parsedValue = null;
-			if (valueToBeUpdated == null || valueToBeUpdated.equals("")) {
+			if (valueToBeUpdated == null || valueToBeUpdated.equals("") || valueToBeUpdated.equalsIgnoreCase("null")) {
 				parsedValue = valueToBeUpdated;
 			}else {
 				parsedValue = JsonPath.read(valueToBeUpdated, "$");
