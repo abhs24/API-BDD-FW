@@ -1,16 +1,20 @@
 package com.api.framework.runner;
 
+import org.testng.ITestContext;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Parameters;
-import com.api.framework.reporting.ExtentReportTestFactory;
-import io.cucumber.testng.TestNGCucumberRunner;
+
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.listeners.ApiTestListener;
+import com.api.framework.reporting.ExtentReportTestFactory;
+import com.api.framework.reporting.ReportUtils;
+
+import io.cucumber.testng.TestNGCucumberRunner;
 
 @Listeners(ApiTestListener.class)
 public class BaseRunner {
@@ -57,7 +61,8 @@ public class BaseRunner {
 	}
 
 	@AfterSuite
-	public void afterSuite() {
+	public void afterSuite(ITestContext testContext) {
+		ReportUtils.generateExecutionStatistics(testContext);
 		// ExtentReportTestFactory.addTestExecutionDataHolderToMap(testExecutionDataHolder.getTestCaseID(),
 		// testExecutionDataHolder);
 		ExtentReportTestFactory.flushReport();
