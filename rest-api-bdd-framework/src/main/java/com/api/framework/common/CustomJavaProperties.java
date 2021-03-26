@@ -28,7 +28,7 @@ public class CustomJavaProperties extends Properties {
 			logger.debug("Property '"+key+ "' has been fetched at runtime from application properties");
 			return super.getProperty(key);
 		}else
-			logger.error("There is some problem in fetching property '"+key+ "' !!!! Please ensure property '"+key+"' is defined ");
+			logger.warn("There is some problem in fetching property '"+key+ "' !!!! Please ensure property '"+key+"' is defined ");
 			return null;
 	}
 

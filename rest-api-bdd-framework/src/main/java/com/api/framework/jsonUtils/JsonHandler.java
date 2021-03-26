@@ -113,6 +113,20 @@ public class JsonHandler {
 					loggerPrinter(result, message);
 
 				}
+			} else if (valueToBeCompared.contains("<<<CONTAINS_")) {
+				// Implementation for checking substring in the response
+				String actualValueToBeCompared = valueToBeCompared.replaceAll("CONTAINS_", "").replaceAll("<<<", "").replaceAll(">>>", "");
+				if (actualValue.contains(actualValueToBeCompared)) {
+					result = true;
+					message = "*********INFO : Value of Node [" + xpathOfJsonNode + "] contains \"" + actualValueToBeCompared
+							+ "\" has been verified successfully.";
+					loggerPrinter(result, message);
+				} else {
+					result = false;
+					message = "*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfJsonNode + "]"
+							+ "Actual Value '" + actualValue + "' does not contain expected value " + actualValueToBeCompared;
+					loggerPrinter(result, message);
+				}
 			} else {
 				if (actualValue.equalsIgnoreCase(valueToBeCompared)) {
 					result = true;

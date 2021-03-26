@@ -6,5 +6,5 @@
  <cardNumber>4111111111111111</cardNumber>
  <expirationDate>1220</expirationDate>
  <externalReferenceID> </externalReferenceID>
- <developerID>00</developerID>
+ <developerID>12345678</developerID>
 </Auth>

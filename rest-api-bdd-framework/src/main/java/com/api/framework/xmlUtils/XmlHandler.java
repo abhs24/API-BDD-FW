@@ -294,8 +294,21 @@ public class XmlHandler {
 						result = false;
 						loggerPrinter(result, "*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfNode
 								+ "]" + "Actual Value : " + actualValue + " Expected Match : " + actualRegex);
-					}
-				} else {
+						}
+					} else if (valueToBeCompared.contains("<<<CONTAINS_")) {
+						// Implementation for checking substring in the response
+						String actualValueToBeCompared = valueToBeCompared.replaceAll("CONTAINS_", "").replaceAll("<<<", "").replaceAll(">>>", "");
+						if (actualValue.contains(actualValueToBeCompared)) {
+							result = true;
+							loggerPrinter(result, "*********INFO : Value of Node [" + xpathOfNode + "] contains \""
+									+ actualValueToBeCompared + "\" has been verified successfully.");
+						} else {
+							result = false;
+							loggerPrinter(result, "*********INFO : CompareEquals is unsuccessful for node [" + xpathOfNode
+									+ "]" + "Actual Value '" + actualValue + "' doesnot contain " + actualValueToBeCompared+"'");
+						}
+				
+					} else {
 					if (actualValue.equalsIgnoreCase(valueToBeCompared)) {
 						result = true;
 						loggerPrinter(result, "*********INFO : Value of Node [" + xpathOfNode + "] as \""
