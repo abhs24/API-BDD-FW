@@ -94,8 +94,8 @@ public class XmlMessageProcessor implements IMessageProcessor {
 
 		if (testResultFlag) {
 		} else {
-			ExtentLogger.fail("*********ERROR : Test Case Failed due to assertion value mismatch !!!");
-			Assert.fail("*********ERROR : Test Case Failed !!!");
+			ExtentLogger.fail("!!! Test Case Failed due to assertion value mismatch");
+			Assert.fail("!!! Test Case Failed !!!");
 		}
 		return testResultFlag;
 	}

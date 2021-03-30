@@ -63,7 +63,7 @@ public class XmlHandler {
 		} catch (Exception e) {
 			e.printStackTrace();
 			loggerPrinter(false,
-					"*********ERROR : Exception occurred while fetching request template at path '" + templatePath
+					"!!! Exception occurred while fetching request template at path '" + templatePath
 							+ "'. Please check if the template is present or template name contains file extension");
 			ExtentLogger.error(e);
 			e.printStackTrace();
@@ -78,7 +78,7 @@ public class XmlHandler {
 			objXmlReqDocument = reader.read(new InputSource(new StringReader(xmlReqMessage)));
 
 		} catch (Exception e) {
-			loggerPrinter(false, "*********ERROR : Exception occurred while reading the XML request !!!");
+			loggerPrinter(false, "!!! Exception occurred while reading the XML request");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
@@ -107,7 +107,7 @@ public class XmlHandler {
 			SAXReader reader = new SAXReader();
 			objXmlResDocument = reader.read(new InputSource(new StringReader(xmlResMessage)));
 		} catch (Exception e) {
-			loggerPrinter(false, "*********ERROR : Exception occurred while receiving response from server !!!");
+			loggerPrinter(false, "!!! Exception occurred while receiving response from server");
 			ExtentLogger.error(e);
 		}
 
@@ -133,13 +133,13 @@ public class XmlHandler {
 			Node node = doc.selectSingleNode(xpathOfNode);
 			if (node != null) {
 				nodeValue = node.getText();
-				loggerPrinter(true, "*********INFO : Value of Node [" + xpathOfNode + "] is \"" + nodeValue + "\"");
+				loggerPrinter(true, "Value of Node [" + xpathOfNode + "] is \"" + nodeValue + "\"");
 			} else {
-				loggerPrinter(true, "*********INFO : Node [" + xpathOfNode + "] is not present in the response !!!");
+				loggerPrinter(true, "Node [" + xpathOfNode + "] is not present in the response !!!");
 			}
 
 		} catch (Exception e) {
-			loggerPrinter(false, "*********ERROR : Exception Occurred while fetching value of [" + xpathOfNode + "] !!!");
+			loggerPrinter(false, "!!! Exception Occurred while fetching value of [" + xpathOfNode + "]");
 			ExtentLogger.error(e);
 		}
 		return nodeValue;
@@ -155,10 +155,10 @@ public class XmlHandler {
 		try {
 			Node node = doc.selectSingleNode(xpathOfNode);
 			node.setText(newValue);
-			loggerPrinter(true, "*********INFO : Value of Node [" + xpathOfNode + "] has been updated to \"" + newValue + "\"");
+			loggerPrinter(true, "Value of Node [" + xpathOfNode + "] has been updated to \"" + newValue + "\"");
 			formatXmlDocument(doc);
 		} catch (Exception e) {
-			loggerPrinter(false, "*********ERROR : Exception Occurred while updating value of [" + xpathOfNode + "] !!!");
+			loggerPrinter(false, "!!! Exception Occurred while updating value of [" + xpathOfNode + "]");
 			ExtentLogger.error(e);
 		}
 	}
@@ -180,9 +180,9 @@ public class XmlHandler {
 		try {
 			Node nodeToBeDeleted = doc.selectSingleNode(xpathOfNode);
 			nodeToBeDeleted.detach();
-			loggerPrinter(true, "*********INFO : Node Deleted : [" + xpathOfNode + "] ");
+			loggerPrinter(true, "Node Deleted : [" + xpathOfNode + "] ");
 		} catch (Exception e) {
-			loggerPrinter(false, "*********ERROR : Exception Occurred while deleting node [" + xpathOfNode + "] !!!");
+			loggerPrinter(false, "!!! Exception Occurred while deleting node [" + xpathOfNode + "]");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
@@ -201,10 +201,10 @@ public class XmlHandler {
 		try {
 			Node node = doc.selectSingleNode(xpathOfReferenceNode);
 			((Branch) node).addElement(nodeName).addText("");
-			loggerPrinter(true, "*********INFO : Child Node '" + nodeName + "' Added to [" + xpathOfReferenceNode + "] ");
+			loggerPrinter(true, "Child Node '" + nodeName + "' Added to [" + xpathOfReferenceNode + "] ");
 		} catch (Exception e) {
-			loggerPrinter(false, "*********ERROR : Exception Occurred while addding Child Node '" + nodeName + "' to ["
-					+ xpathOfReferenceNode + "] !!!");
+			loggerPrinter(false, "!!! Exception Occurred while addding Child Node '" + nodeName + "' to ["
+					+ xpathOfReferenceNode + "]");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
@@ -234,10 +234,10 @@ public class XmlHandler {
 				}
 			}
 			loggerPrinter(true,
-					"*********INFO : Node '" + nodeName + "' added before the node [" + xpathOfReferenceNode + "] ");
+					"Node '" + nodeName + "' added before the node [" + xpathOfReferenceNode + "] ");
 		} catch (Exception e) {
-			loggerPrinter(false, "*********ERROR : Exception Occurred while adding node '" + nodeName
-					+ "' to the parent node of [" + xpathOfReferenceNode + "] !!!");
+			loggerPrinter(false, "!!! Exception Occurred while adding node '" + nodeName
+					+ "' to the parent node of [" + xpathOfReferenceNode + "]");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
@@ -266,10 +266,10 @@ public class XmlHandler {
 				}
 			}
 			loggerPrinter(true,
-					"*********INFO : Node '" + nodeName + "' added after the node [" + xpathOfReferenceNode + "] ");
+					"Node '" + nodeName + "' added after the node [" + xpathOfReferenceNode + "] ");
 		} catch (Exception e) {
-			loggerPrinter(false, "*********ERROR : Exception Occurred while adding node '" + nodeName
-					+ "' to the parent node of [" + xpathOfReferenceNode + "] !!!");
+			loggerPrinter(false, "!!! Exception Occurred while adding node '" + nodeName
+					+ "' to the parent node of [" + xpathOfReferenceNode + "]");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
@@ -288,28 +288,41 @@ public class XmlHandler {
 					RegexValidator validator = new RegexValidator(actualRegex);
 					if (null != validator.match(actualValue)) {
 						result = true;
-						loggerPrinter(result, "*********INFO : Value of Node [" + xpathOfNode + "] as \"" + actualRegex
+						loggerPrinter(result, "Value of Node [" + xpathOfNode + "] as \"" + actualRegex
 								+ "\" has been matched successfully.");
 					} else {
 						result = false;
-						loggerPrinter(result, "*********ERROR : CompareEquals is unsuccessful for node [" + xpathOfNode
+						loggerPrinter(result, "!!! Comparison is unsuccessful for node [" + xpathOfNode
 								+ "]" + "Actual Value : " + actualValue + " Expected Match : " + actualRegex);
-					}
-				} else {
+						}
+					} else if (valueToBeCompared.contains("<<<CONTAINS_")) {
+						// Implementation for checking substring in the response
+						String actualValueToBeCompared = valueToBeCompared.replaceAll("CONTAINS_", "").replaceAll("<<<", "").replaceAll(">>>", "");
+						if (actualValue.contains(actualValueToBeCompared)) {
+							result = true;
+							loggerPrinter(result, "Value of Node [" + xpathOfNode + "] contains \""
+									+ actualValueToBeCompared + "\" has been verified successfully.");
+						} else {
+							result = false;
+							loggerPrinter(result, "!!! Comparison is unsuccessful for node [" + xpathOfNode
+									+ "]" + "Actual Value '" + actualValue + "' doesnot contain " + actualValueToBeCompared+"'");
+						}
+				
+					} else {
 					if (actualValue.equalsIgnoreCase(valueToBeCompared)) {
 						result = true;
-						loggerPrinter(result, "*********INFO : Value of Node [" + xpathOfNode + "] as \""
+						loggerPrinter(result, "Value of Node [" + xpathOfNode + "] as \""
 								+ valueToBeCompared + "\" has been verified successfully.");
 					} else {
 						result = false;
-						loggerPrinter(result, "*********INFO : CompareEquals is unsuccessful for node [" + xpathOfNode
+						loggerPrinter(result, "!!! Comparison is unsuccessful for node [" + xpathOfNode
 								+ "]" + "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
 					}
 				}
 			}
 
 			else {
-				loggerPrinter(true, "*********ERROR : Node [" + xpathOfNode + "] is not present ");
+				loggerPrinter(true, "!!! Node [" + xpathOfNode + "] is not present ");
 				result = false;
 			}
 		} catch (Exception e) {
@@ -328,7 +341,7 @@ public class XmlHandler {
 			if (node != null) {
 				result = true;
 			} else {
-				loggerPrinter(true, "*********ERROR : Node [" + xpathOfNode + "] is not present ");
+				loggerPrinter(true, "!!! Node [" + xpathOfNode + "] is not present ");
 				result = false;
 			}
 		} catch (Exception e) {
