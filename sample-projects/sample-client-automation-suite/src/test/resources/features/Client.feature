@@ -31,6 +31,7 @@ Feature: Client Specific Feature
     And the user verifies response value of node "//Auth/preNode" as "randomNumber"
     When the user stores response node "//Auth/developerID" value in property "myDeveloperId"
     Then the user verifies response value of node "//Auth/developerID" as "myDeveloperId"
+    And the user verifies response value of node "//Auth/developerID" as "<<<CONTAINS_1234>>>"
     
     Examples: 
       | SrNo | deviceID       | transactionKey                   | MessageFormat  | transactionAmount | cardNumber       | cardType |      contentType             |
@@ -71,6 +72,7 @@ Feature: Client Specific Feature
     And the user sets the value of request node '$.Auth.notifyEmailID' as "abc@tsys.com"
     And the user sends the "POST" request to base URI
     Then the user verifies response value of node "$.Auth.notifyEmailID" as "abc@tsys.com"
+    And the user verifies response value of node "$.Auth.notifyEmailID" as "<<<CONTAINS_@tsys.com>>>"
 
    #************Client Specific Steps added************************************************
    #And the user adds client specific step definitions

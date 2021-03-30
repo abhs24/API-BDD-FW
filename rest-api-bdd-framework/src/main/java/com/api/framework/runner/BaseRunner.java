@@ -32,12 +32,12 @@ public class BaseRunner {
 		String tagsToBeIncludedCommandOption = " --tags \"" + UtilityFunctions.fetchTagsToBeExecuted(tagsToExecute)
 				+ "\"";
 
-		System.out.println("********* tagExclue command :" + tagsToBeIncludedCommandOption);
+		System.out.println("********* tagsInclude command ::" + tagsToBeIncludedCommandOption);
 
 		String glueCodePackagesToBeIncluded = null != glueCodePackageName && glueCodePackageName.trim() != ""
 				? glueCodePackageName.replaceAll(",", " --glue ")
 				: "";
-		System.out.println("*********** glue packages in command :--glue " + glueCodePackagesToBeIncluded);
+		System.out.println("********* glue packages in command ::--glue " + glueCodePackagesToBeIncluded);
 
 		System.setProperty("cucumber.options",
 				featureFilePath + " --glue " + glueCodePackagesToBeIncluded + " " + tagsToBeIncludedCommandOption);
