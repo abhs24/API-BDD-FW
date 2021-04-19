@@ -17,7 +17,7 @@
 		<dependency>
 			<groupId>com.openframework.tsys</groupId>
 			<artifactId>rest-api-bdd-framework</artifactId>
-			<version>3.2.0</version>
+			<version>3.2.1</version>
 		</dependency>
 	</dependencies>
 	<build>
