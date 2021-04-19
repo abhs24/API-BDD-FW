@@ -19,9 +19,10 @@ public class ApiTestListener implements IInvokedMethodListener {
 	 */
 	@Override
 	public void beforeInvocation(IInvokedMethod method, ITestResult testResult) {
-
-		MessageProcessorFactory.createInstance();
-		RestHttpHandlerObjectFactory.createInstance();
+		if (method.isTestMethod()) {
+			MessageProcessorFactory.createInstance();
+			RestHttpHandlerObjectFactory.createInstance();
+		}
 	}
 
 	/*

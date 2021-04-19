@@ -368,5 +368,15 @@ public class XmlHandler {
 			logger.error(message);
 		}
 	}
+	
+	/**
+	 * This method will return the list of nodes matching with the given x-path
+	 * @param doc
+	 * @param xpathOfNode
+	 * @return
+	 */
+	public static List<Node> getListOfMatchingXmlNodes(Document doc, String xpathOfNode) {
+		return doc.selectNodes(xpathOfNode);
+	}
 
 }
