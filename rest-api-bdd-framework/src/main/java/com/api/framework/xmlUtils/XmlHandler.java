@@ -225,10 +225,11 @@ public class XmlHandler {
 			Node refNode = doc.selectSingleNode(xpathOfReferenceNode);
 			Element parentElement = refNode.getParent();
 			int index = parentElement.indexOf(refNode);
-			DefaultElement newElement = new DefaultElement(nodeName);
+			DefaultElement newElement = new DefaultElement(nodeName, parentElement.getNamespace());
 			newElement.add(new DefaultText(""));
 			if (index > 0) {
-				List parentContent = doc.getRootElement().content();
+//				List parentContent = doc.getRootElement().content();
+				List parentContent = parentElement.content();
 				if (parentContent != null) {
 					parentContent.add(index - 1, newElement);
 				}
@@ -257,10 +258,10 @@ public class XmlHandler {
 			Node refNode = doc.selectSingleNode(xpathOfReferenceNode);
 			Element parentElement = refNode.getParent();
 			int index = parentElement.indexOf(refNode);
-			DefaultElement newElement = new DefaultElement(nodeName);
+			DefaultElement newElement = new DefaultElement(nodeName, parentElement.getNamespace());
 			newElement.add(new DefaultText(""));
 			if (index > 0) {
-				List parentContent = doc.getRootElement().content();
+				List parentContent = parentElement.content();
 				if (parentContent != null) {
 					parentContent.add(index + 1, newElement);
 				}
@@ -367,6 +368,16 @@ public class XmlHandler {
 			ExtentLogger.error(message);
 			logger.error(message);
 		}
+	}
+	
+	/**
+	 * This method will return the list of nodes matching with the given x-path
+	 * @param doc
+	 * @param xpathOfNode
+	 * @return
+	 */
+	public static List<Node> getListOfMatchingXmlNodes(Document doc, String xpathOfNode) {
+		return doc.selectNodes(xpathOfNode);
 	}
 
 }
