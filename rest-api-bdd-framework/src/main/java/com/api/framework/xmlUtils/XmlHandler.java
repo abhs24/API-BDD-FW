@@ -379,5 +379,76 @@ public class XmlHandler {
 	public static List<Node> getListOfMatchingXmlNodes(Document doc, String xpathOfNode) {
 		return doc.selectNodes(xpathOfNode);
 	}
+	
+	/**
+	 * This method will add child node to given reference node. This should be used
+	 * only if there is no child node
+	 * 
+	 * @param doc
+	 * @param nodeName
+	 * @param nodeValue
+	 * @param xpathOfReferenceNode
+	 */
+	public static void addChildxml(Document doc, String xmlToBeAdded, String xpathOfReferenceNode) {
+		try {
+			
+			Document xmlDocument = parseXmlInStringFormat(xmlToBeAdded);
+			Element elementTobeAdded = xmlDocument.getDocument().getRootElement();
+			
+			Node node = doc.selectSingleNode(xpathOfReferenceNode);
+			((Branch) node).add(elementTobeAdded);
+			loggerPrinter(true, "Child Node xml added to [" + xpathOfReferenceNode + "] ");
+			formatXmlDocument(doc);
+		} catch (Exception e) {
+			loggerPrinter(false, "!!! Exception Occurred while addding child xml to ["
+					+ xpathOfReferenceNode + "]");
+			ExtentLogger.error(e);
+			e.printStackTrace();
+		}
+	}
+	
+	/**
+	 * This method will parse local xml string and return the xml doc for further processing
+	 * @param xmlMessage
+	 * @return
+	 */
+	public static synchronized Document parseXmlInStringFormat(String xmlMessage) {
+		Document xmlDocument = null;
+		try {
+			SAXReader reader = new SAXReader();
+			xmlDocument = reader.read(new InputSource(new StringReader(xmlMessage)));
 
+		} catch (Exception e) {
+			loggerPrinter(false, "!!! Exception occurred while reading the XML string");
+			ExtentLogger.error(e);
+			e.printStackTrace();
+		}
+		return xmlDocument;
+	}
+	
+	/**
+	 * This method will return true if the xpath is present in the xml else false
+	 * @param xmlString
+	 * @param xpathOfNode
+	 * @return
+	 */
+	public static boolean checkPresenceOfXmlNode(Document doc, String xpathOfNode) {
+		Boolean flag = false;
+		try {
+			if (doc.toString() == null) {
+				flag = false;
+				loggerPrinter(false, "!!! XML String can not ne null. Please ensure to enter valid xmlString");
+			}
+			if (null != doc.selectSingleNode(xpathOfNode)) {
+				flag = true;
+				loggerPrinter(true, "XML path '" + xpathOfNode + "' found in the given xml string");
+			} else {
+				flag = false;
+				loggerPrinter(false, "!!! XML path '" + xpathOfNode + "' doesn't exist in the given XML string");
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return flag;
+	}
 }

@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
+import com.jayway.jsonpath.ReadContext;
 
 public class JsonHandler {
 
@@ -32,13 +33,12 @@ public class JsonHandler {
 			Object parsedValue = null;
 			if (valueToBeUpdated == null || valueToBeUpdated.equals("") || valueToBeUpdated.equalsIgnoreCase("null")) {
 				parsedValue = valueToBeUpdated;
-			}else {
+			} else {
 				parsedValue = JsonPath.read(valueToBeUpdated, "$");
 			}
 			jsonDocumentContext.put(jsonPath, jsonKey, parsedValue);
 			logger.info(jsonDocumentContext.jsonString().toString());
-			loggerPrinter(true,
-					"Value of Node [" + jsonKey + "] has been updated to \"" + valueToBeUpdated + "\"");
+			loggerPrinter(true, "Value of Node [" + jsonKey + "] has been updated to \"" + valueToBeUpdated + "\"");
 		} catch (Exception e) {
 			loggerPrinter(false, "!!! Exception Occurred while updating value of [" + jsonKey + "]");
 			ExtentLogger.error(e);
@@ -92,8 +92,8 @@ public class JsonHandler {
 					loggerPrinter(result, message);
 				} else {
 					result = false;
-					message = "!!! Comparison is unsuccessful for node [" + xpathOfJsonNode + "]"
-							+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared;
+					message = "!!! Comparison is unsuccessful for node [" + xpathOfJsonNode + "]" + "Actual Value : "
+							+ actualValue + " Expected Value : " + valueToBeCompared;
 					loggerPrinter(result, message);
 				}
 			} else if (valueToBeCompared.contains("<<<REGEX_")) {
@@ -108,14 +108,15 @@ public class JsonHandler {
 
 				} else {
 					result = false;
-					message = "!!! Comparison is unsuccessful for node [" + xpathOfJsonNode + "]"
-							+ "Actual Value : " + actualValue + " Expected Match : " + actualRegex;
+					message = "!!! Comparison is unsuccessful for node [" + xpathOfJsonNode + "]" + "Actual Value : "
+							+ actualValue + " Expected Match : " + actualRegex;
 					loggerPrinter(result, message);
 
 				}
 			} else if (valueToBeCompared.contains("<<<CONTAINS_")) {
 				// Implementation for checking substring in the response
-				String actualValueToBeCompared = valueToBeCompared.replaceAll("CONTAINS_", "").replaceAll("<<<", "").replaceAll(">>>", "");
+				String actualValueToBeCompared = valueToBeCompared.replaceAll("CONTAINS_", "").replaceAll("<<<", "")
+						.replaceAll(">>>", "");
 				if (actualValue.contains(actualValueToBeCompared)) {
 					result = true;
 					message = "Value of Node [" + xpathOfJsonNode + "] contains \"" + actualValueToBeCompared
@@ -123,8 +124,8 @@ public class JsonHandler {
 					loggerPrinter(result, message);
 				} else {
 					result = false;
-					message = "!!! Comparison is unsuccessful for node [" + xpathOfJsonNode + "]"
-							+ "Actual Value '" + actualValue + "' does not contain expected value " + actualValueToBeCompared;
+					message = "!!! Comparison is unsuccessful for node [" + xpathOfJsonNode + "]" + "Actual Value '"
+							+ actualValue + "' does not contain expected value " + actualValueToBeCompared;
 					loggerPrinter(result, message);
 				}
 			} else {
@@ -136,8 +137,8 @@ public class JsonHandler {
 
 				} else {
 					result = false;
-					message = "!!! Comparison is unsuccessful for node [" + xpathOfJsonNode + "]"
-							+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared;
+					message = "!!! Comparison is unsuccessful for node [" + xpathOfJsonNode + "]" + "Actual Value : "
+							+ actualValue + " Expected Value : " + valueToBeCompared;
 					loggerPrinter(result, message);
 				}
 			}
@@ -207,9 +208,9 @@ public class JsonHandler {
 			jsonDocumentContext = JsonPath.parse(strJsonRequest);
 			jsonDocumentContext.put(xpathOfJsonNode, nodeName, "");
 			loggerPrinter(true, "Node [" + nodeName + "] has been added to " + xpathOfJsonNode);
+			//logger.info(jsonDocumentContext.jsonString().toString());
 		} catch (Exception e) {
-			loggerPrinter(false,
-					"!!! Exception Occurred while adding node to [" + xpathOfJsonNode + "]");
+			loggerPrinter(false, "!!! Exception Occurred while adding node to [" + xpathOfJsonNode + "]");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
@@ -256,8 +257,7 @@ public class JsonHandler {
 
 			loggerPrinter(true, "Node [" + nodeName + "] has been added before " + xpathOfJsonNode);
 		} catch (Exception e) {
-			loggerPrinter(false,
-					"!!! Exception Occurred while adding node before [" + xpathOfJsonNode + "]");
+			loggerPrinter(false, "!!! Exception Occurred while adding node before [" + xpathOfJsonNode + "]");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
@@ -309,8 +309,7 @@ public class JsonHandler {
 			}
 			loggerPrinter(true, "Node [" + nodeName + "] has been added after " + xpathOfJsonNode);
 		} catch (Exception e) {
-			loggerPrinter(false,
-					"!!! Exception Occurred while adding node after [" + xpathOfJsonNode + "]");
+			loggerPrinter(false, "!!! Exception Occurred while adding node after [" + xpathOfJsonNode + "]");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
@@ -372,4 +371,35 @@ public class JsonHandler {
 		}
 	}
 
+	/**
+	 * This method will return true if the xpath is present in the jsonString else false
+	 * @param jsonString
+	 * @param jsonPath
+	 * @return
+	 */
+	public static boolean checkPresenceOfJsonNode(String jsonString, String jsonPath) {
+		Boolean flag = false;
+		try {
+			if (jsonString == null) {
+				flag = false;
+				loggerPrinter(false, "!!! Json String can not ne null. Please ensure to enter valid jsonString");
+			}
+			if (!jsonPath.startsWith("$")) {
+				jsonPath = "$." + jsonPath;
+			}
+			ReadContext jsonDocContext = JsonPath.parse(jsonString);
+			Object value = jsonDocContext.read(jsonPath);
+
+			if (value == null) {
+				flag = false;
+				loggerPrinter(false, "!!! Json path '" + jsonPath + "' doesn't exist in the given json string");
+			} else {
+				flag = true;
+				loggerPrinter(true, "Json path '" + jsonPath + "' found in the given json string");
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return flag;
+	}
 }

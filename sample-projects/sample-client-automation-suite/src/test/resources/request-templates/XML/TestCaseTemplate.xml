@@ -5,6 +5,6 @@
  <transactionAmount>80</transactionAmount>
  <cardNumber>4111111111111111</cardNumber>
  <expirationDate>1220</expirationDate>
- <externalReferenceID>EXTREF163681</externalReferenceID>
+ <externalReferenceID> </externalReferenceID>
  <developerID>00</developerID>
 </Auth>

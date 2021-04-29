@@ -47,5 +47,16 @@ public class XmlFunctions extends XmlHandler {
 	public static void addChildNodeInRequestXml(Document doc, String xpathOfNode, String nodeName) {
 		addChildNode(doc, nodeName, xpathOfNode);
 	}
-
+	
+	public static void addMultipleChildNodeInRequestXml(Document doc, String xpathOfNode, String nodeName) {
+		addChildxml(doc, nodeName, xpathOfNode);
+	}
+	
+	public static boolean verifyPresenceOfNodeInXMLRequest(Document doc, String xpathOfNode) {
+		return checkPresenceOfXmlNode(doc, xpathOfNode);
+	}
+	
+	public static boolean verifyPresenceOfNodeInXMLResponse(Document doc, String xpathOfNode) {
+		return checkPresenceOfXmlNode(doc, xpathOfNode);
+	}
 }

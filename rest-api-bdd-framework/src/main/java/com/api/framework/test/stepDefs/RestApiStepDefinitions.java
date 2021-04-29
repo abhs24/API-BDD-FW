@@ -121,7 +121,7 @@ public class RestApiStepDefinitions {
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl(),
 						TestContext.getTestExecutionDataHolder().getHeadersMap()));
-		
+				
 		ExtentLogger.info("Response received from Server : \n");
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
@@ -303,6 +303,44 @@ public class RestApiStepDefinitions {
 				TestContext.getTestExecutionDataHolder().getTestCaseLevelPropertyMap(),
 				TestContext.getTestExecutionDataHolder().getTestCaseAssertionNode(),
 				TestContext.getTestExecutionDataHolder().getTestCaseAssertionNodeValue());
+	}
+	
+	@When("the user add mutiple child nodes {string} to request node having path {string}")
+	public void the_user_add_multiple_child_nodes_to_request_node_as(String nodesString, String requestNodeXpath) {
+		
+		requestNodeXpath = ParameterEvaluator.evaluateParameter(requestNodeXpath);
+		nodesString = ParameterEvaluator.evaluateParameter(nodesString);
+ 
+		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
+		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNodeName(nodesString);
+		TestContext.getTestExecutionDataHolder().setTestCaseTemplateRequest(
+				MessageProcessorFactory.getIMessageProcessorTypeInstance().applyPreProcessAddMultipleChildNodesInRequest(
+						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
+						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode(),
+						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNodeName()));
+	}
+	
+	@When("the user verifies the presence of request node having path {string}")
+	public void the_user_checks_presence_of_request_node_as(String requestNodeXpath) {
+		
+		requestNodeXpath = ParameterEvaluator.evaluateParameter(requestNodeXpath);
+ 
+		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
+	
+		MessageProcessorFactory.getIMessageProcessorTypeInstance().verifyPresenceOfNodeInTestRequest(
+				TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
+				TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode());
+	}
+	
+	@Then("the user verifies the presence of response node having path {string}")
+	public void the_user_checks_presence_of_response_node_as(String responseNodeXpath) {
+		responseNodeXpath = ParameterEvaluator.evaluateParameter(responseNodeXpath);
+		
+		TestContext.getTestExecutionDataHolder().setTestCaseAssertionNode(responseNodeXpath);
+		
+		MessageProcessorFactory.getIMessageProcessorTypeInstance().verifyPresenceOfNodeInTestResponse(
+				TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
+				TestContext.getTestExecutionDataHolder().getTestCaseAssertionNode());
 	}
 
 }
