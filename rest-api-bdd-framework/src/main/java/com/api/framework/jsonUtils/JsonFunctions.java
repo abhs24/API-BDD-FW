@@ -37,4 +37,11 @@ public class JsonFunctions extends JsonHandler {
 		return addChildJsonNode(strJsonRequest, xpathOfJsonNode, nodeName);
 	}
 
+	public static boolean verifyPresenceOfNodeInJsonRequest(String strJsonRequest, String xpathOfJsonNode) {
+		return checkPresenceOfJsonNode(strJsonRequest, xpathOfJsonNode);
+	}
+	
+	public static boolean verifyPresenceOfNodeInJsonResponse(String strJsonResponse, String xpathOfJsonNode) {
+		return checkPresenceOfJsonNode(strJsonResponse, xpathOfJsonNode);
+	}
 }

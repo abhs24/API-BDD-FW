@@ -8,6 +8,7 @@ import org.testng.Assert;
 
 import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.jsonUtils.JsonFunctions;
+import com.api.framework.jsonUtils.JsonHandler;
 import com.api.framework.reporting.ExtentLogger;
 
 public class JsonMessageProcessor implements IMessageProcessor {
@@ -152,6 +153,40 @@ public class JsonMessageProcessor implements IMessageProcessor {
 		updatedRequestAfterPreProcess = JsonFunctions.addChildNodeInRequestJson(strRequest, preProcessNodeXpath,
 				nameOfNode);
 		return updatedRequestAfterPreProcess;
+	}
+	
+	@Override
+	public String applyPreProcessAddMultipleChildNodesInRequest(String strRequest, String preProcessNodePath, String nodeName) {
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		nameOfNode = nodeName;
+		updatedRequestAfterPreProcess = JsonFunctions.addChildNodeInRequestJson(strRequest, preProcessNodeXpath,
+				nameOfNode);
+		return updatedRequestAfterPreProcess;
+	}
+	
+	@Override
+	public boolean verifyPresenceOfNodeInTestRequest(String strRequest, String preProcessNodePath) {
+		boolean testResultFlag = false;
+		preProcessNodeXpath = preProcessNodePath;
+
+		testResultFlag = JsonFunctions.verifyPresenceOfNodeInJsonRequest(strRequest, preProcessNodeXpath);
+		return testResultFlag;
+	}
+	
+	@Override
+	public boolean verifyPresenceOfNodeInTestResponse(String strResponse, String assertionNode) {
+		boolean testResultFlag = false;
+		assertionNodeXpath = assertionNode;
+		testResultFlag = JsonFunctions.verifyPresenceOfNodeInJsonResponse(strResponse, assertionNodeXpath);
+		
+		if (testResultFlag) {
+			// CustomApiLogger.logInfo("*********INFO :Test Case passed successfully !!!");
+		} else {
+			ExtentLogger.fail("Test Case Failed due to assertion value mismatch !!!");
+			Assert.fail("!!! Test Case Failed");
+		}
+		return testResultFlag;
 	}
 	
 }

@@ -1,10 +1,15 @@
 <Auth>
- <deviceID>11050666655501</deviceID>
- <transactionKey>Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8</transactionKey>
- <cardDataSource>MANUAL</cardDataSource>
- <transactionAmount>80</transactionAmount>
- <cardNumber>4111111111111111</cardNumber>
- <expirationDate>1220</expirationDate>
- <externalReferenceID> </externalReferenceID>
- <developerID>12345678</developerID>
+	<parent>
+		<cat>
+			<deviceID>11050666655501</deviceID>
+			<transactionKey>Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8</transactionKey>
+			<cardDataSource>MANUAL</cardDataSource>
+			<transactionAmount>80</transactionAmount>
+			<cardNumber>4111111111111111</cardNumber>
+			<expirationDate>1220</expirationDate>
+			<externalReferenceID>
+			</externalReferenceID>
+			<developerID>12345678</developerID>
+		</cat>
+	</parent>
 </Auth>
