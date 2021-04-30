@@ -144,5 +144,42 @@ public class XmlMessageProcessor implements IMessageProcessor {
 		updatedRequestAfterPreProcess = reqDocObject.asXML();
 		return updatedRequestAfterPreProcess;
 	}
+	
+	@Override
+	public String applyPreProcessAddMultipleChildNodesInRequest(String strRequest, String preProcessNodePath, String childXml) {
+		Document reqDocObject = XmlHandler.parseXmlRequestInStringFormat(strRequest);
+		String updatedRequestAfterPreProcess = "";
+		preProcessNodeXpath = preProcessNodePath;
+		nameOfNode = childXml;
+		XmlFunctions.addMultipleChildNodeInRequestXml(reqDocObject, preProcessNodeXpath, nameOfNode);
+		updatedRequestAfterPreProcess = reqDocObject.asXML();
+		return updatedRequestAfterPreProcess;
+	}
+	
+	@Override
+	public boolean verifyPresenceOfNodeInTestRequest(String strRequest, String preProcessNodePath) {
+		Document reqDocObject = XmlHandler.parseXmlRequestInStringFormat(strRequest);
+		boolean testResultFlag = false;
+		preProcessNodeXpath = preProcessNodePath;
+
+		testResultFlag = XmlFunctions.verifyPresenceOfNodeInXMLRequest(reqDocObject, preProcessNodeXpath);
+		return testResultFlag;
+	}
+	
+	@Override
+	public boolean verifyPresenceOfNodeInTestResponse(String strResponse, String assertionNode) {
+		Document resDocObject = XmlHandler.parseXmlResponseInStringFormat(strResponse);
+		boolean testResultFlag = false;
+		assertionNodeXpath = assertionNode;
+		testResultFlag = XmlFunctions.verifyPresenceOfNodeInXMLResponse(resDocObject, assertionNodeXpath);
+		
+		if (testResultFlag) {
+			// CustomApiLogger.logInfo("*********INFO :Test Case passed successfully !!!");
+		} else {
+			ExtentLogger.fail("Test Case Failed due to assertion value mismatch !!!");
+			Assert.fail("!!! Test Case Failed");
+		}
+		return testResultFlag;
+	}
 
 }
