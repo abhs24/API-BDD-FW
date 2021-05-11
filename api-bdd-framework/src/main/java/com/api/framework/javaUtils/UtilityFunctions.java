@@ -3,6 +3,7 @@ package com.api.framework.javaUtils;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -364,5 +365,12 @@ public class UtilityFunctions {
 		Generex generex = new Generex(expression);
 		// Generate random String
 		return generex.random();
+	}
+	
+	public static String epochToTime(Long epoch) {
+		Date date = new Date(epoch);
+		DateFormat format = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'+05:30'");
+		return format.format(date);
+
 	}
 }
