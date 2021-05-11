@@ -2,7 +2,10 @@ Feature: Client Specific Feature
  
    @Test
    Scenario Outline: To verify is user is test xml changes
-    Given Test Case id is "TC_ID_1"
+    #Given Test Case id is "TC_ID_1"
+    # This step can be used if we want to use Qtest Integration
+    Given user execute testcase Id "TC-16" and module 'TestCases->Subject->CMF->2019 Test Cases->19.6.1 test cases->Defects'
+
     
    # XML
    	When the user gets "XML" request template having name as "TestCaseTemplate"
@@ -46,7 +49,9 @@ Feature: Client Specific Feature
   
   @TestJson
   Scenario Outline: To verify is user is test json changes
-    Given Test Case id is "TC_ID_2"
+    #Given Test Case id is "TC_ID_2"
+    # This step can be used if we want to use Qtest Integration
+    Given user execute testcase Id "TC-15" and module 'TestCases->Subject->CMF->2019 Test Cases->19.6.1 test cases->Defects'
 
    # JSON
     When the user gets "JSON" request template having name as "TestCaseTemplate"

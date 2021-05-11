@@ -38,4 +38,12 @@ public class ExtentLogger {
 		ExtentReportTestFactory.getTest().assignCategory(category);
 	}
 
+	public static void warning(String message) {
+		ExtentReportTestFactory.getTest().warning(message);
+	}
+	
+	public static void warning(Throwable thorowable) {
+		ExtentReportTestFactory.getTest().warning(thorowable);
+	}
+
 }
