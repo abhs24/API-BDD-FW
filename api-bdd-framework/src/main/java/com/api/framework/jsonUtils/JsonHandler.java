@@ -155,7 +155,7 @@ public class JsonHandler {
 		return result;
 	}
 
-	private static String readJsonNodeValueFromJsonPath(JsonPath jsonPath, String strJsonResponse) {
+	public static String readJsonNodeValueFromJsonPath(JsonPath jsonPath, String strJsonResponse) {
 
 		List<Object> jsonObjectlist = null;
 		Object jsonNodeValue = "";
@@ -401,5 +401,21 @@ public class JsonHandler {
 			e.printStackTrace();
 		}
 		return flag;
+	}
+	
+	public static int getJsonNodeCountFromJsonPath(String xpathOfJsonNode, String strJson) {
+
+		JsonPath jsonPath = null;
+		try {
+			jsonPath = JsonPath.compile(xpathOfJsonNode);
+			List<Object> jsonObjectlist = null;
+			jsonObjectlist = jsonPath.read(strJson);
+			return jsonObjectlist.size();
+		} catch (Exception e) {
+			logger.error("Failed to get test step count!!!");
+			e.printStackTrace();
+		}
+		return 0;
+
 	}
 }

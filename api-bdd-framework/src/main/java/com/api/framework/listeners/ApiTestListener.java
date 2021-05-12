@@ -1,14 +1,25 @@
 package com.api.framework.listeners;
 
+import java.util.HashMap;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testng.IInvokedMethod;
 import org.testng.IInvokedMethodListener;
 import org.testng.ITestResult;
 
+import com.api.framework.common.PropertyHolder;
+import com.api.framework.common.RuntimeTestDataHolder;
 import com.api.framework.httpUtils.RestHttpHandlerObjectFactory;
+import com.api.framework.javaUtils.TestContext;
+import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.message.processor.MessageProcessorFactory;
+import com.api.framework.qTest.QTestIntegration;
 import com.api.framework.reporting.ExtentLogger;
 
 public class ApiTestListener implements IInvokedMethodListener {
+	
+	private static final Logger logger = LoggerFactory.getLogger(ApiTestListener.class);
 
 	/*
 	 * (non-Javadoc)
@@ -22,6 +33,8 @@ public class ApiTestListener implements IInvokedMethodListener {
 		if (method.isTestMethod()) {
 			MessageProcessorFactory.createInstance();
 			RestHttpHandlerObjectFactory.createInstance();
+			RuntimeTestDataHolder.setRunTimeTestData(new HashMap<String, String>());
+			TestContext.setQTestDataHolder();
 		}
 	}
 
@@ -44,8 +57,38 @@ public class ApiTestListener implements IInvokedMethodListener {
 			else {
 				ExtentLogger.fail(testResult.getThrowable());
 				assignExceptionCategory(testResult.getThrowable());
+				String fileName = new Long(System.currentTimeMillis()).toString().replace(".", "").replace(":", "");
+				TestContext.getQTestDataHolder().setScreenshotPath("target/" + fileName + ".png");
+				TestContext.getQTestDataHolder().setActualTestResult(testResult.getThrowable().getMessage());
+				logger.debug("******** Screenshot attached to extent report");
+				ExtentLogger.fail("<font size='3' color='Red'> <b> Test Case Failed </b></font></color>");
 			}
+		
+		if (TestContext.getQTestDataHolder().getQTestIntegrationStatus()) {
+			if (TestContext.getQTestDataHolder().getTestId() != null) {
+				TestContext.getQTestDataHolder().setTestExecCycleId(
+						PropertyHolder.testSuiteConfigurationsProperties.getProperty("TestExecCycleId"));
+				TestContext.getQTestDataHolder()
+						.setTestExecutionStartTime(UtilityFunctions.epochToTime(testResult.getStartMillis()));
+				TestContext.getQTestDataHolder()
+						.setTestExecutionEndtime(UtilityFunctions.epochToTime(testResult.getEndMillis()));
+				if (testResult.isSuccess())
+					TestContext.getQTestDataHolder().setTestStatus("PASSED");
+				else
+					TestContext.getQTestDataHolder().setTestStatus("FAILED");
+
+				QTestIntegration.updateTestResults();
+			} else
+				logger.info("QTest Integration is enabled but Test case Id is not specified");
+		} else
+			logger.info("QTest Integration is not enabled!!!");
+
+        float lExecutionTime = (float) ((testResult.getEndMillis() - testResult.getStartMillis()) / 1000);
+        logger.info("Test Execution Time : " +String.format("%.2f", lExecutionTime)+ " sec.");
+        ExtentLogger.info("Test Execution Time : " + String.format("%.2f", lExecutionTime)+ " sec.");
+        
 		}
+        
 	}
 
 	private void assignExceptionCategory(Throwable t) {
