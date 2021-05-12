@@ -33,8 +33,7 @@ public class RestApiStepDefinitions {
 	public void test_Case_id_is(String testCaseID) {
 		testCaseID = ParameterEvaluator.evaluateParameter(testCaseID);
 		TestContext.getTestExecutionDataHolder().setTestCaseID(testCaseID);
-		ExtentLogger
-				.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
+		ExtentLogger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
 		logger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
 
 		String environment_name = PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
@@ -42,12 +41,41 @@ public class RestApiStepDefinitions {
 				PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.base.url"));
 
 		ExtentLogger.info("Environment is set as : " + environment_name);
-		ExtentLogger.info("Application URL is : "
-				+ TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+		ExtentLogger
+				.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
 		logger.info("Environment is set as : " + environment_name);
-		logger.info("Application URL is : "
-				+ TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+		logger.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
 
+	}
+
+	/**
+	 * Step Definition for using qTest Integration Capability of framework
+	 * 
+	 * @param testId
+	 * @param ModuleName
+	 */
+	@Given("user execute testcase Id {string} and module {string}")
+	public void user_execute_testcase_Id_and_module(String testId, String moduleName) {
+		testId = ParameterEvaluator.evaluateParameter(testId);
+		moduleName = ParameterEvaluator.evaluateParameter(moduleName);
+		TestContext.getQTestDataHolder().setTestIdAndModuleName(testId, moduleName);
+		// Attachment which will be attached to test case in QTest
+		TestContext.getQTestDataHolder().setAttachmentPath("test-output/index.html");
+		
+		TestContext.getTestExecutionDataHolder().setTestCaseID(testId);
+		ExtentLogger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
+		logger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
+
+		String environment_name = PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
+		TestContext.getTestExecutionDataHolder().setTestCaseApplicationUrl(
+				PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.base.url"));
+
+		ExtentLogger.info("Environment is set as : " + environment_name);
+		ExtentLogger
+				.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+		logger.info("Environment is set as : " + environment_name);
+		logger.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+		
 	}
 
 	@When("the user gets {string} request template having name as {string}")
@@ -68,12 +96,12 @@ public class RestApiStepDefinitions {
 
 	@When("the user sets the value of request node {string} as {string}")
 	public void the_user_sets_the_value_of_request_node_as(String requestNodeXpath, String requestNodeValue) {
-		
+
 		requestNodeValue = requestNodeValue.equals("NULL") ? null : requestNodeValue;
-		
+
 		requestNodeXpath = ParameterEvaluator.evaluateParameter(requestNodeXpath);
 		requestNodeValue = ParameterEvaluator.evaluateParameter(requestNodeValue);
-		
+
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessValue(requestNodeValue);
 		TestContext.getTestExecutionDataHolder().setTestCaseTemplateRequest(
@@ -85,20 +113,19 @@ public class RestApiStepDefinitions {
 
 	@When("the user sets the request header parameter {string} as {string}")
 	public void the_user_sets_the_request_header_parameter_as(String headerKey, String headerValue) {
-		
+
 		headerKey = ParameterEvaluator.evaluateParameter(headerKey);
 		headerValue = ParameterEvaluator.evaluateParameter(headerValue);
-		
+
 		TestContext.getTestExecutionDataHolder().setTestCaseHeaderParameter(headerKey);
 		TestContext.getTestExecutionDataHolder().setTestCaseHeaderValue(headerValue);
 		TestContext.getTestExecutionDataHolder().setHeadersMap(
 				TestContext.getTestExecutionDataHolder().getTestCaseHeaderParameter(),
 				TestContext.getTestExecutionDataHolder().getTestCaseHeaderValue());
-		ExtentLogger.info("Key " + TestContext.getTestExecutionDataHolder().getTestCaseHeaderParameter()
-				+ " Value " + TestContext.getTestExecutionDataHolder().getTestCaseHeaderValue() + " added to header");
+		ExtentLogger.info("Key " + TestContext.getTestExecutionDataHolder().getTestCaseHeaderParameter() + " Value "
+				+ TestContext.getTestExecutionDataHolder().getTestCaseHeaderValue() + " added to header");
 
-		logger.info("Key "
-				+ TestContext.getTestExecutionDataHolder().getTestCaseHeaderParameter() + " Value "
+		logger.info("Key " + TestContext.getTestExecutionDataHolder().getTestCaseHeaderParameter() + " Value "
 				+ TestContext.getTestExecutionDataHolder().getTestCaseHeaderValue() + " added to header");
 	}
 
@@ -121,7 +148,7 @@ public class RestApiStepDefinitions {
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl(),
 						TestContext.getTestExecutionDataHolder().getHeadersMap()));
-				
+
 		ExtentLogger.info("Response received from Server : \n");
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
@@ -130,7 +157,7 @@ public class RestApiStepDefinitions {
 
 	@When("the user sends the {string} request to endpoint URI {string}")
 	public void the_user_sends_the_request_to_endpoint_URI(String restHttpMethod, String endPoint) {
-		
+
 		ExtentLogger.info("REST Method being executed :<b>" + restHttpMethod + "</b>");
 		logger.info("REST Method being executed :" + restHttpMethod);
 
@@ -193,7 +220,7 @@ public class RestApiStepDefinitions {
 		// Check if the value is present propertyValueMap
 		assertionNodeXpath = ParameterEvaluator.evaluateParameter(assertionNodeXpath);
 		assertionValue = ParameterEvaluator.evaluateParameter(assertionValue);
-		
+
 		TestContext.getTestExecutionDataHolder().setTestCaseAssertionNode(assertionNodeXpath);
 		TestContext.getTestExecutionDataHolder().setTestCaseAssertionNodeValue(assertionValue);
 
@@ -209,23 +236,20 @@ public class RestApiStepDefinitions {
 		// Write code here that turns the phrase above into concrete actions
 		int actualStatusCode = RestHttpResponseHolder.getStatusCode();
 		if (actualStatusCode == Integer.parseInt(expectedStatusCode)) {
-			ExtentLogger.info(
-					"Status code is matching with expected status code - " + actualStatusCode + ".");
-			logger.info(
-					"Status code is matching with expected status code - " + actualStatusCode + ".");
+			ExtentLogger.info("Status code is matching with expected status code - " + actualStatusCode + ".");
+			logger.info("Status code is matching with expected status code - " + actualStatusCode + ".");
 		} else {
-			ExtentLogger.error(
-					"!!! Status code is NOT matching with expected status code - actualStatusCode : "
-							+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode);
+			ExtentLogger.error("!!! Status code is NOT matching with expected status code - actualStatusCode : "
+					+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode);
 			logger.error("!!! Status code is NOT matching with expected status code - actualStatusCode : "
 					+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode);
 			Assert.fail("Status Code Mismatch !!!");
 		}
 	}
-	
+
 	@When("the user deletes request node having path as {string}")
 	public void the_user_deletes_request_node_having_path_as(String requestNodeXpath) {
-		
+
 		requestNodeXpath = ParameterEvaluator.evaluateParameter(requestNodeXpath);
 
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
@@ -234,13 +258,14 @@ public class RestApiStepDefinitions {
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode()));
 	}
-	
+
 	@When("the user creates preceding-sibling with name {string} to request node having path {string}")
-	public void the_user_creates_proceding_sibling_with_name_to_request_node_as(String nodeName, String requestNodeXpath) {
-		
+	public void the_user_creates_proceding_sibling_with_name_to_request_node_as(String nodeName,
+			String requestNodeXpath) {
+
 		requestNodeXpath = ParameterEvaluator.evaluateParameter(requestNodeXpath);
 		nodeName = ParameterEvaluator.evaluateParameter(nodeName);
- 
+
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNodeName(nodeName);
 		TestContext.getTestExecutionDataHolder().setTestCaseTemplateRequest(
@@ -249,13 +274,14 @@ public class RestApiStepDefinitions {
 						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode(),
 						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNodeName()));
 	}
-	
+
 	@When("the user creates following-sibling with name {string} to request node having path {string}")
-	public void the_user_creates_following_sibling_with_name_to_request_node_as(String nodeName, String requestNodeXpath) {
-		
+	public void the_user_creates_following_sibling_with_name_to_request_node_as(String nodeName,
+			String requestNodeXpath) {
+
 		requestNodeXpath = ParameterEvaluator.evaluateParameter(requestNodeXpath);
 		nodeName = ParameterEvaluator.evaluateParameter(nodeName);
- 
+
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNodeName(nodeName);
 		TestContext.getTestExecutionDataHolder().setTestCaseTemplateRequest(
@@ -264,13 +290,13 @@ public class RestApiStepDefinitions {
 						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode(),
 						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNodeName()));
 	}
-	
+
 	@When("the user creates child with name {string} to request node having path {string}")
 	public void the_user_creates_child_with_name_to_request_node_as(String nodeName, String requestNodeXpath) {
-		
+
 		requestNodeXpath = ParameterEvaluator.evaluateParameter(requestNodeXpath);
 		nodeName = ParameterEvaluator.evaluateParameter(nodeName);
- 
+
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNodeName(nodeName);
 		TestContext.getTestExecutionDataHolder().setTestCaseTemplateRequest(
@@ -279,22 +305,22 @@ public class RestApiStepDefinitions {
 						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode(),
 						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNodeName()));
 	}
-	
+
 	@When("the user generates {string} and save in property {string} at test case level")
 	public void the_user_generates_and_save_in_test_case_property(String keywordString, String propertyName) {
 		ParameterEvaluator.setTestCaseLevelProperty(keywordString, propertyName);
 	}
-	
+
 	@When("the user generates {string} and save in property {string} at test suite level")
 	public void the_user_generates_and_save_in_test_suite_property(String keywordString, String propertyName) {
 		ParameterEvaluator.setTestSuiteLevelProperty(keywordString, propertyName);
 	}
-	
+
 	@Then("the user verifies response value of node {string} matches regex {string}")
 	public void the_user_verifies_response_value_of_node_matches_regex(String assertionNodeXpath, String regex) {
-		String formattedRegex = "<<<REGEX_"+regex+">>>";
+		String formattedRegex = "<<<REGEX_" + regex + ">>>";
 		assertionNodeXpath = ParameterEvaluator.evaluateParameter(assertionNodeXpath);
-		
+
 		TestContext.getTestExecutionDataHolder().setTestCaseAssertionNode(assertionNodeXpath);
 		TestContext.getTestExecutionDataHolder().setTestCaseAssertionNodeValue(formattedRegex);
 
@@ -304,40 +330,41 @@ public class RestApiStepDefinitions {
 				TestContext.getTestExecutionDataHolder().getTestCaseAssertionNode(),
 				TestContext.getTestExecutionDataHolder().getTestCaseAssertionNodeValue());
 	}
-	
+
 	@When("the user add mutiple child nodes {string} to request node having path {string}")
 	public void the_user_add_multiple_child_nodes_to_request_node_as(String nodesString, String requestNodeXpath) {
-		
+
 		requestNodeXpath = ParameterEvaluator.evaluateParameter(requestNodeXpath);
 		nodesString = ParameterEvaluator.evaluateParameter(nodesString);
- 
+
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNodeName(nodesString);
-		TestContext.getTestExecutionDataHolder().setTestCaseTemplateRequest(
-				MessageProcessorFactory.getIMessageProcessorTypeInstance().applyPreProcessAddMultipleChildNodesInRequest(
-						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
-						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode(),
-						TestContext.getTestExecutionDataHolder().getTestCasePreProcessNodeName()));
+		TestContext.getTestExecutionDataHolder()
+				.setTestCaseTemplateRequest(MessageProcessorFactory.getIMessageProcessorTypeInstance()
+						.applyPreProcessAddMultipleChildNodesInRequest(
+								TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
+								TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode(),
+								TestContext.getTestExecutionDataHolder().getTestCasePreProcessNodeName()));
 	}
-	
+
 	@When("the user verifies the presence of request node having path {string}")
 	public void the_user_checks_presence_of_request_node_as(String requestNodeXpath) {
-		
+
 		requestNodeXpath = ParameterEvaluator.evaluateParameter(requestNodeXpath);
- 
+
 		TestContext.getTestExecutionDataHolder().setTestCasePreProcessNode(requestNodeXpath);
-	
+
 		MessageProcessorFactory.getIMessageProcessorTypeInstance().verifyPresenceOfNodeInTestRequest(
 				TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 				TestContext.getTestExecutionDataHolder().getTestCasePreProcessNode());
 	}
-	
+
 	@Then("the user verifies the presence of response node having path {string}")
 	public void the_user_checks_presence_of_response_node_as(String responseNodeXpath) {
 		responseNodeXpath = ParameterEvaluator.evaluateParameter(responseNodeXpath);
-		
+
 		TestContext.getTestExecutionDataHolder().setTestCaseAssertionNode(responseNodeXpath);
-		
+
 		MessageProcessorFactory.getIMessageProcessorTypeInstance().verifyPresenceOfNodeInTestResponse(
 				TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
 				TestContext.getTestExecutionDataHolder().getTestCaseAssertionNode());
