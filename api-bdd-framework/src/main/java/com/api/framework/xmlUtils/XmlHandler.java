@@ -384,6 +384,9 @@ public class XmlHandler {
 	 * This method will add child node to given reference node. This should be used
 	 * only if there is no child node
 	 * 
+	 * Usage : Upon adding child xml, if you're getting blank name space e.g. xmlns="" try to 
+	 * add parents or roots name space to you child xml. This will eliminate inserting blank name spaces
+	 * 
 	 * @param doc
 	 * @param nodeName
 	 * @param nodeValue
