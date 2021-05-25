@@ -83,17 +83,15 @@
 
 	<distributionManagement>
 		<repository>
-			<uniqueVersion>false</uniqueVersion>
-			<id>nexus</id>
-			<name>Company central maven respository</name>
-			<url>https://artifactrepoqa.vitalps.com:8443/repository/maven-releases/</url>
+			<id>central</id>
+			<name>g1nlgarta001.gpn.globalpay.com-releases</name>
+			<url>https://artifactory.gpn.globalpay.com/artifactory/libs-snapshot-local</url>
 		</repository>
 		<snapshotRepository>
-			<id>nexus</id>
-			<name>company-snapshots</name>
-			<url>https://artifactrepoqa.vitalps.com:8443/repository/maven-snapshots/</url>
+			<id>snapshots</id>
+			<name>g1nlgarta001.gpn.globalpay.com-snapshots</name>
+			<url>https://artifactory.gpn.globalpay.com/artifactory/libs-snapshot-local</url>
 		</snapshotRepository>
-		<downloadUrl>https://artifactrepoqa.vitalps.com:8443/repository/maven-public/</downloadUrl>
 	</distributionManagement>
 
 	<build>
