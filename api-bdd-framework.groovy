@@ -22,7 +22,7 @@ pipeline
 						ls -l
 						cd api-bdd-framework/
 						touch result.txt
-						mvn clean install >> result.txt
+						mvn clean install > result.txt
 						ls -l
 						"""
 						}	
