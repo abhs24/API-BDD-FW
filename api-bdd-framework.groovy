@@ -24,6 +24,7 @@ pipeline
 						touch result.txt
 						mvn clean install > result.txt
 						ls -l
+						cat result.txt
 						"""
 						}	
 					}
