@@ -30,14 +30,21 @@ pipeline
 				}	
 			}
 		}
-		post {
-			always {
-				script{		
-						emailext attachmentsPattern: "api-bdd-framework/result.txt", 
-                        to: "engg-enablement-pune@tsys.com",
-                        subject: "Please find the logs attached - '${env.JOB_NAME}'",
-                        body: "Please find more details ${env.JOB_URL} "
-					}
+	post { 
+       always { 
+          cleanWs()
+          script{
+          		mailRecipients =  'shubhamthakral@tsys.com;ydesai@tsys.com;grevanwar@tsys.com;pbhanvase@tsys.com'
+				jobName =  currentBuild.fullDisplayName
+			    status = currentBuild.currentResult
+			    params = currentBuild.buildVariables
+			    sh "echo ${status}"
+			    sh "echo ${params}"
+			    
 			}
-	}
+			 emailext attachmentsPattern: "api-bdd-framework/result.txt",         
+			subject: "[Jenkins] POST Build status : ${status} :: ${jobName} ",
+			to: "${mailRecipients}",
+        }
+    }
 }
