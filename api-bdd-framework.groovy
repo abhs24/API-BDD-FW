@@ -24,6 +24,7 @@ pipeline
 						touch result.txt
 						mvn clean install > result.txt
 						ls -l
+						cat result.txt
 						"""
 						}	
 					}
@@ -32,19 +33,20 @@ pipeline
 		}
 	post { 
        always { 
-          cleanWs()
           script{
-          		mailRecipients =  'shubhamthakral@tsys.com;ydesai@tsys.com;grevanwar@tsys.com;pbhanvase@tsys.com'
+          		mailRecipients =  'engg-enablement-pune@tsys.com'
 				jobName =  currentBuild.fullDisplayName
 			    status = currentBuild.currentResult
 			    params = currentBuild.buildVariables
 			    sh "echo ${status}"
 			    sh "echo ${params}"
-			    
-			}
-			 emailext attachmentsPattern: "api-bdd-framework/result.txt",         
-			subject: "[Jenkins] POST Build status : ${status} :: ${jobName} ",
+			  
+			emailext attachmentsPattern: "api-bdd-framework/result.txt",   
 			to: "${mailRecipients}",
+			subject: "[Jenkins] POST Build status : ${status} :: ${jobName} ",
+		  	body: "Please find more details ${env.JOB_URL} "
+	  }
+	  cleanWs()
         }
     }
 }
