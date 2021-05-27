@@ -34,7 +34,7 @@ pipeline
 	post { 
        always { 
           script{
-          		mailRecipients =  'shubhamthakral@tsys.com;ydesai@tsys.com;grevanwar@tsys.com'
+          		mailRecipients =  'engg-enablement-pune@tsys.com'
 				jobName =  currentBuild.fullDisplayName
 			    status = currentBuild.currentResult
 			    params = currentBuild.buildVariables
