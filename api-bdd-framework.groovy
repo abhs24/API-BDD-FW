@@ -40,11 +40,11 @@ pipeline
 			    params = currentBuild.buildVariables
 			    sh "echo ${status}"
 			    sh "echo ${params}"
-			    
-			}
+			  
 			 emailext attachmentsPattern: "api-bdd-framework/result.txt",         
 			subject: "[Jenkins] POST Build status : ${status} :: ${jobName} ",
-			to: "${mailRecipients}",
+			to: "${mailRecipients}"
+	  }
         }
     }
 }
