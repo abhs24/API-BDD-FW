@@ -42,7 +42,7 @@ pipeline
 			    sh "echo ${params}"
 			  
 			emailext attachmentsPattern: "api-bdd-framework/result.txt",   
-			to: "${mailRecipients}"
+			to: "${mailRecipients}",
 			subject: "[Jenkins] POST Build status : ${status} :: ${jobName} ",
 		  	body: "Please find more details ${env.JOB_URL} "
 	  }
