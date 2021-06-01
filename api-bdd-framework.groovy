@@ -34,17 +34,18 @@ pipeline
 	post { 
        always { 
           script{
-          		mailRecipients =  'engg-enablement-pune@tsys.com'
+          		/* mailRecipients =  'engg-enablement-pune@tsys.com'
 				jobName =  currentBuild.fullDisplayName
 			    status = currentBuild.currentResult
 			    params = currentBuild.buildVariables
-			    sh "echo ${status}"
-			    sh "echo ${params}"
+			    
 			  
 			emailext attachmentsPattern: "api-bdd-framework/result.txt",   
 			to: "${mailRecipients}",
 			subject: "[Jenkins] POST Build status : ${status} :: ${jobName} ",
-		  	body: "Please find more details ${env.JOB_URL} "
+		  	body: "Please find more details ${env.JOB_URL} " */
+		  sh "echo ${status}"
+			    sh "echo ${params}"
 	  }
 	  cleanWs()
         }
