@@ -166,8 +166,10 @@ public class JsonHandler {
 			jsonObjectlist = jsonPath.read(strJsonResponse);
 			jsonNodeValue = jsonObjectlist.get(0);
 		}
-
-		return jsonNodeValue.toString();
+		if (jsonNodeValue == null) {
+			return "null";
+		} else
+			return jsonNodeValue.toString();
 
 	}
 
@@ -194,8 +196,8 @@ public class JsonHandler {
 	}
 
 	/**
-	 * This method will add child node to given reference node. This should be used
-	 * only if there is at-least one child node present
+	 * This method will add child node to given reference node. This should be used only if there is at-least one child
+	 * node present
 	 * 
 	 * @param strJsonRequest
 	 * @param xpathOfJsonNode
@@ -208,7 +210,7 @@ public class JsonHandler {
 			jsonDocumentContext = JsonPath.parse(strJsonRequest);
 			jsonDocumentContext.put(xpathOfJsonNode, nodeName, "");
 			loggerPrinter(true, "Node [" + nodeName + "] has been added to " + xpathOfJsonNode);
-			//logger.info(jsonDocumentContext.jsonString().toString());
+			// logger.info(jsonDocumentContext.jsonString().toString());
 		} catch (Exception e) {
 			loggerPrinter(false, "!!! Exception Occurred while adding node to [" + xpathOfJsonNode + "]");
 			ExtentLogger.error(e);
@@ -373,6 +375,7 @@ public class JsonHandler {
 
 	/**
 	 * This method will return true if the xpath is present in the jsonString else false
+	 * 
 	 * @param jsonString
 	 * @param jsonPath
 	 * @return
@@ -402,7 +405,7 @@ public class JsonHandler {
 		}
 		return flag;
 	}
-	
+
 	public static int getJsonNodeCountFromJsonPath(String xpathOfJsonNode, String strJson) {
 
 		JsonPath jsonPath = null;

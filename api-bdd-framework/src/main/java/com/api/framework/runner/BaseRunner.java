@@ -82,7 +82,7 @@ public class BaseRunner {
 
 	@AfterSuite
 	public void afterSuite(ITestContext testContext) {
-		ReportUtils.generateExecutionStatistics(testContext);
+		// ReportUtils.generateExecutionStatistics(testContext);
 		// ExtentReportTestFactory.addTestExecutionDataHolderToMap(testExecutionDataHolder.getTestCaseID(),
 		// testExecutionDataHolder);
 		ExtentReportTestFactory.flushReport();

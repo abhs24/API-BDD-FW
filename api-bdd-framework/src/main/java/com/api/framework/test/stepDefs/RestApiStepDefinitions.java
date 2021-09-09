@@ -45,6 +45,8 @@ public class RestApiStepDefinitions {
 				.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
 		logger.info("Environment is set as : " + environment_name);
 		logger.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+		// Clearing the headers map to wipe out previous values
+		TestContext.getTestExecutionDataHolder().getHeadersMap().clear();
 
 	}
 
@@ -69,6 +71,9 @@ public class RestApiStepDefinitions {
 		String environment_name = PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
 		TestContext.getTestExecutionDataHolder().setTestCaseApplicationUrl(
 				PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.base.url"));
+		
+		// Clearing the headers map to wipe out previous values
+		TestContext.getTestExecutionDataHolder().getHeadersMap().clear();
 
 		ExtentLogger.info("Environment is set as : " + environment_name);
 		ExtentLogger
@@ -116,7 +121,7 @@ public class RestApiStepDefinitions {
 
 		headerKey = ParameterEvaluator.evaluateParameter(headerKey);
 		headerValue = ParameterEvaluator.evaluateParameter(headerValue);
-
+		
 		TestContext.getTestExecutionDataHolder().setTestCaseHeaderParameter(headerKey);
 		TestContext.getTestExecutionDataHolder().setTestCaseHeaderValue(headerValue);
 		TestContext.getTestExecutionDataHolder().setHeadersMap(
@@ -148,7 +153,7 @@ public class RestApiStepDefinitions {
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl(),
 						TestContext.getTestExecutionDataHolder().getHeadersMap()));
-
+		
 		ExtentLogger.info("Response received from Server : \n");
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
