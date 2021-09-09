@@ -2,15 +2,15 @@ Feature: Client Specific Feature
  
    @Test
    Scenario Outline: To verify is user is test xml changes
-    #Given Test Case id is "TC_ID_1"
-    # This step can be used if we want to use Qtest Integration
+    # Given Test Case id is "TC_ID_1"
+    # ************* This step can be used if we want to use Qtest Integration ************************
     Given user execute testcase Id "TC-16" and module 'TestCases->Subject->CMF->2019 Test Cases->19.6.1 test cases->Defects'
-
-    
+   
    # XML
    	When the user gets "XML" request template having name as "TestCaseTemplate"
    	And the user sets the request header parameter "content-type" as "<contentType>"
-   	   	  
+   	And the user sets the request header parameter "testing" as "testing" 	  
+   	
    # Run time Test Data Generation Steps
    	And the user generates "<<<RANDOM_NUMBER_10>>>" and save in property "randomNumber" at test case level
     And the user generates "<<<SYSDATE>>>" and save in property "todaysSystemDate" at test case level
@@ -27,7 +27,6 @@ Feature: Client Specific Feature
    	And the user sets the value of request node '//Auth/postNode' as 'sampleRegex'
    	And the user creates child with name "childNode" to request node having path "//Auth/externalReferenceID"
    	And the user sets the value of request node "//Auth/externalReferenceID/childNode" as "<<<REGEX_[a-zA-z0-9]{5}>>>"
-   	# Newly Added Features
     And the user add mutiple child nodes "sample.xml.child" to request node having path "//Auth/externalReferenceID"
     And the user verifies the presence of request node having path "//Auth/preNode"
     
@@ -39,7 +38,6 @@ Feature: Client Specific Feature
     When the user stores response node "//Auth/developerID" value in property "myDeveloperId"
     Then the user verifies response value of node "//Auth/developerID" as "myDeveloperId"
     And the user verifies response value of node "//Auth/developerID" as "<<<CONTAINS_00>>>"
-    # Newly Added Features
     And the user verifies the presence of response node having path "//Auth/externalReferenceID/childNode"
     
     Examples: 
@@ -72,9 +70,8 @@ Feature: Client Specific Feature
    	And the user sets the value of request node "$.Auth.transDiscountDetails.preNode" as "ExtRef12<<<RANDOM_NUMBER_4>>>"
    	And the user creates following-sibling with name "postNode" to request node having path "xpath.key.test"
    	And the user sets the value of request node '$.Auth.transDiscountDetails.postNode' as 'sampleRegex'
-		And the user creates child with name "child" to request node having path "$.Auth.transDiscountDetails.transDiscount"
+	And the user creates child with name "child" to request node having path "$.Auth.transDiscountDetails.transDiscount"
    	And the user sets the value of request node "$.Auth.transDiscountDetails.child" as "<<<REGEX_[a-zA-z0-9]{5}>>>"
-   # Newly Added Features
     And the user add mutiple child nodes "sample" to request node having path "$.Auth.transDiscountDetails.transDiscount"
     And the user sets the value of request node "$.Auth.transDiscountDetails.transDiscount.sample" as "sample.json.child"
     And the user verifies the presence of request node having path "$.Auth.transDiscountDetails.postNode"
@@ -88,7 +85,6 @@ Feature: Client Specific Feature
     And the user sends the "POST" request to base URI
     Then the user verifies response value of node "$.Auth.notifyEmailID" as "abc@tsys.com"
     And the user verifies response value of node "$.Auth.notifyEmailID" as "<<<CONTAINS_@tsys.com>>>"
-    # Newly Added Features
     And the user verifies the presence of response node having path "$.Auth.transDiscountDetails"
 
    #************Client Specific Steps added************************************************
@@ -179,5 +175,16 @@ Feature: Client Specific Feature
     Examples: 
       | SrNo | deviceID       | transactionKey                   | MessageFormat  | transactionAmount | cardNumber       | cardType |      contentType             |
       | 1    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | XML            | 1111              | 4111111111111111 | V        | text/xml; charset=iso-8859-1 |             
- 	 
+ 	
+   @TestEmptyPayload
+   Scenario Outline: To verify if the payload is empty
+    Given Test Case id is "TC_ID_<SrNo>"
+    When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
+    And the user sets the request header parameter "content-type" as "<contentType>"
+    And the user sends the "POST" request to base URI
+
+   Examples: 
+      | SrNo | MessageFormat |  contentType                  | payloadFile    |
+      | 11   | JSON          |  application/json             | EmptyPayload   |  
+  		| 12   | XML           |  text/xml; charset=iso-8859-1 | EmptyXMLPayload|        
   
