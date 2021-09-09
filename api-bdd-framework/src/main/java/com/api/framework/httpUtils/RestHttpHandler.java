@@ -130,8 +130,10 @@ public class RestHttpHandler {
 		StringEntity entity;
 
 		try {
-			entity = new StringEntity(request,StandardCharsets.UTF_8);
-			httpPostRequest.setEntity(entity);
+			if (request != null) {
+				entity = new StringEntity(request,StandardCharsets.UTF_8);
+				httpPostRequest.setEntity(entity);
+			}
 			closeableHttpResponse = httpClient.execute(httpPostRequest);		
 			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);

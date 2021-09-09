@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.openframework.tsys</groupId>
 	<artifactId>api-bdd-framework</artifactId>
-	<version>4.0.0</version>
+	<version>4.0.1</version>
 	<packaging>jar</packaging>
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -80,20 +80,6 @@
 			<version>2.4</version>
 		</dependency>
 	</dependencies>
-
-	<distributionManagement>
-		<repository>
-			<id>central</id>
-			<name>g1nlgarta001.gpn.globalpay.com-releases</name>
-			<url>https://artifactory.gpn.globalpay.com/artifactory/libs-snapshot-local</url>
-		</repository>
-		<snapshotRepository>
-			<id>snapshots</id>
-			<name>g1nlgarta001.gpn.globalpay.com-snapshots</name>
-			<url>https://artifactory.gpn.globalpay.com/artifactory/libs-snapshot-local</url>
-		</snapshotRepository>
-	</distributionManagement>
-
 	<build>
 		<pluginManagement>
 			<plugins>
