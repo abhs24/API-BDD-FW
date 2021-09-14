@@ -1,74 +1,141 @@
 package com.api.framework.common;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-import java.util.ArrayList;
-import java.util.List;
+import org.apache.commons.dbcp.BasicDataSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class DBUtils {
 
 	private static final Logger logger = LoggerFactory.getLogger(DBUtils.class);
-	private static String dbUrl;
-	private static String userName;
-	private static String password;
+	private static String driver;
+	private static String db_url;
+	private static String db_username;
+	private static String db_password;
+	private static int db_pool_maxActive;
+	private static int db_pool_maxIdle;
+	private static BasicDataSource basicDataSourcePool = null;
+	
+	static {
 
-	private static List<DBConnection> dbPool = new ArrayList<DBConnection>();
+		driver = PropertyHolder.testSuiteConfigurationsProperties.getProperty("driver.class.name");
+		db_username = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbusername");
+		db_password = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbpasssword");
+		db_url = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbUrl");
+		db_pool_maxActive = Integer
+				.parseInt(PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbPool.maxActive"));
+		db_pool_maxIdle = Integer
+				.parseInt(PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbPool.maxIdle"));
 
-	private static Connection conn;
+		basicDataSourcePool = new BasicDataSource();
+		basicDataSourcePool.setDriverClassName(driver);
+		basicDataSourcePool.setUrl(db_url);
+		basicDataSourcePool.setUsername(db_username);
+		basicDataSourcePool.setPassword(db_password);
 
-	public static void createConnection() {
-		if (null == conn) {
-			try {
+		/*
+		 * The cap on the total number of object instances managed by the pool. Negative
+		 * values mean that there is no limit to the number of objects allocated by the
+		 * pool.
+		 */
+		basicDataSourcePool.setMaxActive(db_pool_maxActive);
 
-				String driverClassName = PropertyHolder.testSuiteConfigurationsProperties.getProperty("driver.class.name");
-				userName = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbusername");
-				password = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbpasssword");
-				String connectionPoolSize = PropertyHolder.testSuiteConfigurationsProperties.getProperty("connection.active");
-				dbUrl = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbUrl");
-				logger.info("********** in getConnection : connection is not yet created, creating first time.");
-				Class.forName(driverClassName);
-				logger.info("********** in getConnection: Connection driver ...");
-				int intConnectionPoolSize = Integer.parseInt(connectionPoolSize);
-				if (intConnectionPoolSize > 20) {
-					logger.warn("connnection Size is greated then 20 which is MAX hence setting the value to 20");
-					intConnectionPoolSize = 20;
-				}
-				if (connectionPoolSize != null) {
-					for (int i = 0; i < intConnectionPoolSize; i++) {
-						dbPool.add(new DBConnection(DriverManager.getConnection(dbUrl, userName, password), false));
+		/*
+		 * Sets the cap on the number of "idle" instances in the pool.If maxIdle is set
+		 * too low on heavily loaded systems it is possible you will see objects being
+		 * destroyed and almost immediately new objects being created.
+		 */
+		basicDataSourcePool.setMaxIdle(db_pool_maxIdle);
 
-					}
-				} else {
-					dbPool.add(new DBConnection(DriverManager.getConnection(dbUrl, userName, password), false));
-					dbPool.add(new DBConnection(DriverManager.getConnection(dbUrl, userName, password), false));
-				}
+		logger.info("DB Connection pool has been initialized...");
+		printDbPoolStatus();
 
-			} catch (Exception e) {
-				logger.error("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Unable to create connection \n\n\n");
-				e.printStackTrace();
-			}
-		}
-		logger.info("********** in getConnection : connection is already exists, rending it back.");
 	}
 
-	public static DBConnection getDBConnection() {
+	/**
+	 * This method is used to get connection from pool which can be used by parallel
+	 * running threads and is thread safe
+	 * 
+	 */
+	public static void printDbPoolStatus() {
+		logger.info(("Max.: " + basicDataSourcePool.getMaxActive() + "; Active: " + basicDataSourcePool.getNumActive()
+				+ "; Idle: " + basicDataSourcePool.getNumIdle()));
+	}
 
-		if (dbPool.size() < 1)
-			DBUtils.createConnection();
+	/**
+	 * This method is used to get connection from pool which can be used by parallel
+	 * running threads and is thread safe
+	 * 
+	 */
+	public static Connection getPoolConnection() throws SQLException {
 
-		for (DBConnection dbConnection : dbPool) {
-			if (!dbConnection.isActive()) {
-				dbConnection.setActive(true);
-				return dbConnection;
+		Connection con = null;
+		logger.info("********INFO DB Connection retrived from database pool...");
+		con = basicDataSourcePool.getConnection();
+		return con;
+	}
+
+	/**
+	 * This method is used to clear any idle connections in the pool and close the
+	 * pool and can be called at the end of suite execution
+	 */
+	public static void closePool() throws Exception {
+
+		basicDataSourcePool.close();
+		printDbPoolStatus();
+		logger.info("********INFO DB pool has been cleared and closed successfully.");
+	}
+
+	/**
+	 * This method is used to execute sql queries which include both SELECT and
+	 * UPDATE queries
+	 * 
+	 * @param Connection con - Connection retrived from pool using getPoolConnection
+	 * @param String     query - Sql query in String format
+	 */
+	public static String executeQuery(Connection con, String query) {
+
+		String output = "";
+		ResultSet rs = null;
+		PreparedStatement prepStmt = null;
+		try {
+			prepStmt = con.prepareStatement(query);
+			boolean query_exec_status = prepStmt.execute(query);
+			if (query_exec_status) { // this will be true when query is Select
+				rs = prepStmt.getResultSet();
+				while (rs.next()) {
+					output = rs.getString(1);
+					logger.info("********** in executeQuery - output of query : " + output);
+				}
+			} else {
+				int count = prepStmt.getUpdateCount();
+				if (count > 0) {
+					logger.info("********** in executeQuery - DB Record has been updated...");
+				}
 			}
-
+		} catch (Exception sqlException) {
+			sqlException.printStackTrace();
+		} finally {
+			try {
+				if (rs != null) {
+					rs.close();
+				}
+				if (prepStmt != null) {
+					prepStmt.close();
+				}
+				if (con != null) {
+					con.close();
+				}
+			} catch (Exception sqlException) {
+				sqlException.printStackTrace();
+			}
 		}
-		return null;
+		logger.info("********** in executeQuery - DB Operation Completed...");
+		printDbPoolStatus();
+		return output;
 	}
 
 }

@@ -186,5 +186,26 @@ Feature: Client Specific Feature
    Examples: 
       | SrNo | MessageFormat |  contentType                  | payloadFile    |
       | 11   | JSON          |  application/json             | EmptyPayload   |  
-  		| 12   | XML           |  text/xml; charset=iso-8859-1 | EmptyXMLPayload|        
+  		| 12   | XML           |  text/xml; charset=iso-8859-1 | EmptyXMLPayload|   
+  		
+  	 @DbValidation
+  Scenario Outline: Auth Message Response Transaction Amount validation in Database - <SrNo>
+    Given Test Case id is "TC_ID_1"
+    When the user gets "<MessageFormat>" request template having name as "AuthMandatory"
+    And the user sets the value of request node "//Auth/deviceID" as "<deviceID>"
+    And the user sets the value of request node "//Auth/transactionKey" as "<transactionKey>"
+    And the user sets the value of request node "//Auth/cardDataSource" as "MANUAL"
+    And the user sets the value of request node "//Auth/transactionAmount" as "<transactionAmount>"
+    And the user sets the value of request node "//Auth/cardNumber" as "<cardNumber>"
+    And the user sets the request header parameter "content-type" as "<contentType>"
+    And the user sends the "POST" request to base URI
+    And the user stores response node "//AuthResponse/transactionID" value in property "RES_transactionID_<SrNo>"
+    Then the user verifies response value of node "//AuthResponse/status" as "PASS"
+    #DB-Validation step
+    And I verify that transactionAmount in Database as "<transactionAmount>" for "RES_transactionID_<SrNo>"
+
+    Examples: 
+      | SrNo | deviceID       | transactionKey                   | MessageFormat | transactionAmount | cardNumber       | cardType | contentType                  | ExpectedAuthBuffer                                                                                                                                                                            |
+      |    1 | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | XML           |               100 | 4111111111111111 | V        | text/xml; charset=iso-8859-1 | D4.99999588800000023559991515JR84084094089 007085999Y$$$$54MT4111111111111111#1220####1111###Automation Merchant - RetColumbus CA###0200006590030##%001!010%022%026A#%034%027B00101654140%061 |
+        
   

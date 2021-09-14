@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.client.test</groupId>
 	<artifactId>client-automation-suite</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0</version>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -17,7 +17,7 @@
 		<dependency>
 			<groupId>com.openframework.tsys</groupId>
 			<artifactId>api-bdd-framework</artifactId>
-			<version>4.0.1</version>
+			<version>4.1.1</version>
 		</dependency>
 	</dependencies>
 	<build>
