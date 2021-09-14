@@ -9,14 +9,13 @@ import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Parameters;
-
+import com.api.framework.common.DBUtils;
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.javaUtils.TestContext;
 import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.listeners.ApiTestListener;
 import com.api.framework.qTest.QTestIntegration;
 import com.api.framework.reporting.ExtentReportTestFactory;
-import com.api.framework.reporting.ReportUtils;
 
 import io.cucumber.testng.TestNGCucumberRunner;
 
@@ -33,20 +32,23 @@ public class BaseRunner {
 		PropertyHolder.loadTestSuiteConfigProperties();
 		String environment = PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
 		PropertyHolder.loadEnvironmentConfigProperties(environment.trim());
-		
+
 		try {
-			if (PropertyHolder.testSuiteConfigurationsProperties.getProperty("qTest.integration.required") != null && PropertyHolder.testSuiteConfigurationsProperties.getProperty("qTest.integration.required")
-					.equalsIgnoreCase("yes")) {
+			if (PropertyHolder.testSuiteConfigurationsProperties.getProperty("qTest.integration.required") != null
+					&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("qTest.integration.required")
+							.equalsIgnoreCase("yes")) {
 				TestContext.setQTestDataHolder();
 				TestContext.getQTestDataHolder()
 						.setTestCasesModuleId(PropertyHolder.testSuiteConfigurationsProperties.getProperty("ModuleId"));
 				QTestIntegration.getAllTestCasesUsingModuleId(TestContext.getQTestDataHolder().getTestCasesModuleId());
 
-			}else
-				logger.info("QTest Integration set to false or 'qTest.integration.required' property is missing in 'test-suite-config.properties' file");
+			} else
+				logger.info(
+						"QTest Integration set to false or 'qTest.integration.required' property is missing in 'test-suite-config.properties' file");
 
 		} catch (Exception e) {
-			logger.error("Please check 'QTestServerURL' Properties are configured correctly in 'qtest-configuration.properties' file");
+			logger.error(
+					"Please check 'QTestServerURL' Properties are configured correctly in 'qtest-configuration.properties' file");
 		}
 
 		String tagsToBeIncludedCommandOption = " --tags \"" + UtilityFunctions.fetchTagsToBeExecuted(tagsToExecute)
@@ -86,6 +88,13 @@ public class BaseRunner {
 		// ExtentReportTestFactory.addTestExecutionDataHolderToMap(testExecutionDataHolder.getTestCaseID(),
 		// testExecutionDataHolder);
 		ExtentReportTestFactory.flushReport();
+		DBUtils.printDbPoolStatus();
+		try {
+			DBUtils.closePool();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 
 }
