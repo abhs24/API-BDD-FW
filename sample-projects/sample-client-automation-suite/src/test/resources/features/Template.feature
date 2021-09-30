@@ -99,11 +99,11 @@ Feature: Test Template
     Examples: 
       | SrNo | deviceID       | transactionKey                   | MessageFormat  | transactionAmount | cardNumber       | cardType |      contentType             |
       | 1    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | XML            | 1111              | 4111111111111111 | V        | text/xml; charset=iso-8859-1 |             
-      | 2    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | JSON           | 2222              | 5499740000000057 | M        | text/xml; charset=iso-8859-1 |             
-      | 3    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | XML            | 3333              | 371449635392376  | X        | text/xml; charset=iso-8859-1 |             
-      | 4    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | JSON           | 4444              | 6011000991001201 | R        | text/xml; charset=iso-8859-1 |             
-      | 5    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | XML            | 5555              | 38555565010005	 | R        | text/xml; charset=iso-8859-1 |             
-      | 6    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | JSON           | 6666              | 3530142019955809 | J        | text/xml; charset=iso-8859-1 |             
+      | 2    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | JSON           | 2222              | 5111111111111111 | M        | text/xml; charset=iso-8859-1 |             
+      | 3    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | XML            | 3333              | 456666666666666  | X        | text/xml; charset=iso-8859-1 |             
+      | 4    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | JSON           | 4444              | 6089777777777777 | R        | text/xml; charset=iso-8859-1 |             
+      | 5    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | XML            | 5555              | 546533333333333	 | R        | text/xml; charset=iso-8859-1 |             
+      | 6    | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | JSON           | 6666              | 3564333333333333 | J        | text/xml; charset=iso-8859-1 |             
   
   
   
