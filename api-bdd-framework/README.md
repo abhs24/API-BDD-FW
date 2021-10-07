@@ -1,25 +1,25 @@
-# Generic REST & SOAP API BDD Framework
-REST and SOAP API BDD Framework is a generic Framework for automation of Web Application API testing. We have used generic technology like Java, TestNG, Cucumber etc. As all technologies are generic so we don’t have to spend time and money on the training while using it too for any product. Anyone can just plug and use it directly.
+# Generic API Framework
+Generic API Framework is one stop solution for automation of REST & SOAP API's. We have used generic technology like Java, TestNG, Cucumber, Selenium etc. As all technologies are generic so we don’t have to spend time and money on the training while using it for any automation need. Anyone can just plug and use it directly.
 
 # Features 
 1)	Configure, add dependencies and ready for execution
 2)	BDD based Framework
     1. Tag based scenarios 
     2. Tag based Execution
-5)	Sequential and Parallel execution
-6)	Selenium Grid Support
-7)	Logger and Reports
+3)	Sequential and Parallel execution
+4)	Selenium Grid Support
+5)	Logger and Reports
     1.	Test Method Level- Using Extent Report
     2.	Framework Level -Using Log4j
-8)	Database Support – Configure Database and use it (MySQL, Oracle, etc.)
-9)	XML, JSON & SOAP Message Support
-10)	All REST Methods supported (Microservice Testing)
-11)	Parameterized test data, REST API Endpoint (URI)
-12)	Lightening Fast API Automation [1000 TCs in ~ 4-5 mins]
-13)	Test Data management facility at Run time, Global, Static, Test script Level
-14) Support for REGEX and KEYWORDS
-15)	Predefined Steps and Step Definitions
-16)	QTest Integration
+6)	Database Support – Configure Database and use it (MySQL, Oracle, etc.)
+7)	XML, JSON & SOAP Message Support
+8)	All REST Methods supported (Microservice Testing)
+9)	Parameterized test data, REST API Endpoint (URI)
+10)	Lightening Fast API Automation [1000 TCs in ~ 4-5 mins]
+11)	Test Data management facility at Run time, Global, Static, Test script Level
+12) Support for REGEX and KEYWORDS
+13)	Predefined Steps and Step Definitions
+14)	QTest Integration
 
 # How to Use
 1)	Create Simple maven project in Eclipse
