@@ -1,5 +1,5 @@
 
-![](TELogo.png)
+![](images/test-enablement-logo.png)
 
 # **Generic API Framework (GAF)**
 > _Generic API Framework is one stop solution for automation of REST & SOAP API's. As we have used generic technologies like Java, TestNG, Cucumber and Selenium, we don’t have to spend time and money on training the team members to use this solution for API automation_ 
