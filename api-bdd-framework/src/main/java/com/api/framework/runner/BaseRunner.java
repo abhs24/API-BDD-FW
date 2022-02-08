@@ -88,9 +88,16 @@ public class BaseRunner {
 		// ExtentReportTestFactory.addTestExecutionDataHolderToMap(testExecutionDataHolder.getTestCaseID(),
 		// testExecutionDataHolder);
 		ExtentReportTestFactory.flushReport();
-		DBUtils.printDbPoolStatus();
 		try {
-			DBUtils.closePool();
+			if(PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes")) 
+			{
+				DBUtils.printDbPoolStatus();
+				DBUtils.closePool();
+			}
+			else 
+			{
+				logger.info("'database.testing.required' property is not enabled!!! if you want do database testing please enable 'database.testing.required' property ");
+			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
