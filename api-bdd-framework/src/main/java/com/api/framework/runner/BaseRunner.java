@@ -97,7 +97,7 @@ public class BaseRunner {
 			}
 			else 
 			{
-				logger.info("'database.testing.required' is set to 'no' or missing/invalid in 'test-suite-config.properties' file. If you want do database testing Please set 'database.testing.required' property as 'yes'. ");
+				logger.info("'database.testing.required' flag is set to 'no' or missing or is invalid in 'test-suite-config.properties' file. If you want to perform database testing, please set 'database.testing.required' property as 'yes'.");
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block

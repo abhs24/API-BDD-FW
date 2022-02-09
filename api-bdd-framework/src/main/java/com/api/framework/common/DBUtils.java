@@ -59,7 +59,7 @@ public class DBUtils {
 		}
 		else 
 		{
-			logger.info("'database.testing.required' is set to 'no' or missing/invalid in 'test-suite-config.properties' file. If you want do database testing Please set 'database.testing.required' property as 'yes'.");
+			logger.info("'database.testing.required' flag is set to 'no' or missing or is invalid in 'test-suite-config.properties' file. If you want to perform database testing, please set 'database.testing.required' property as 'yes'.");
 		}
 	}
 
@@ -77,7 +77,7 @@ public class DBUtils {
 		}
 		else 
 		{
-			logger.info("'database.testing.required' is set to 'no' or missing/invalid in 'test-suite-config.properties' file. If you want do database testing Please set 'database.testing.required' property as 'yes'.");
+			logger.info("'database.testing.required' flag is set to 'no' or missing or is invalid in 'test-suite-config.properties' file. If you want to perform database testing, please set 'database.testing.required' property as 'yes'.");
 		}
 	}
 
@@ -89,7 +89,7 @@ public class DBUtils {
 	public static Connection getPoolConnection() throws SQLException {
 
 		Connection con = null;
-		if(basicDataSourcePool != null) {
+		if(basicDataSourcePool != null && PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes")) {
 		logger.info("********INFO DB Connection retrived from database pool...");
 		con = basicDataSourcePool.getConnection();
 		}
