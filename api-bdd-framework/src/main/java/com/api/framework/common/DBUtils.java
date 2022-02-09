@@ -20,7 +20,8 @@ public class DBUtils {
 	private static BasicDataSource basicDataSourcePool = null;
 	
 	static {
-		if(PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes"))	
+		if(PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required") != null
+				&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes")) 
 		{
 		driver = PropertyHolder.testSuiteConfigurationsProperties.getProperty("driver.class.name");
 		db_username = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbusername");
@@ -58,7 +59,7 @@ public class DBUtils {
 		}
 		else 
 		{
-			logger.info("'database.testing.required' property is not enabled!!! if you want do database testing please enable 'database.testing.required' property ");
+			logger.info("'database.testing.required' is set to 'no' or missing/invalid in 'test-suite-config.properties' file. If you want do database testing Please set 'database.testing.required' property as 'yes'.");
 		}
 	}
 
@@ -68,14 +69,15 @@ public class DBUtils {
 	 * 
 	 */
 	public static void printDbPoolStatus() {
-		if(PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes"))
+		if(PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required") != null
+				&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes")) 
 		{
 			logger.info(("Max.: " + basicDataSourcePool.getMaxActive() + "; Active: " + basicDataSourcePool.getNumActive()
 				+ "; Idle: " + basicDataSourcePool.getNumIdle()));
 		}
 		else 
 		{
-			logger.info("'database.testing.required' property is not enabled!!! if you want do database testing please enable 'database.testing.required' property ");
+			logger.info("'database.testing.required' is set to 'no' or missing/invalid in 'test-suite-config.properties' file. If you want do database testing Please set 'database.testing.required' property as 'yes'.");
 		}
 	}
 

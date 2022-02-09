@@ -89,14 +89,15 @@ public class BaseRunner {
 		// testExecutionDataHolder);
 		ExtentReportTestFactory.flushReport();
 		try {
-			if(PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes")) 
+			if(PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required") != null
+					&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes")) 
 			{
 				DBUtils.printDbPoolStatus();
 				DBUtils.closePool();
 			}
 			else 
 			{
-				logger.info("'database.testing.required' property is not enabled!!! if you want do database testing please enable 'database.testing.required' property ");
+				logger.info("'database.testing.required' is set to 'no' or missing/invalid in 'test-suite-config.properties' file. If you want do database testing Please set 'database.testing.required' property as 'yes'. ");
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
