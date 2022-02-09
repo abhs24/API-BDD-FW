@@ -88,9 +88,17 @@ public class BaseRunner {
 		// ExtentReportTestFactory.addTestExecutionDataHolderToMap(testExecutionDataHolder.getTestCaseID(),
 		// testExecutionDataHolder);
 		ExtentReportTestFactory.flushReport();
-		DBUtils.printDbPoolStatus();
 		try {
-			DBUtils.closePool();
+			if(PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required") != null
+					&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes")) 
+			{
+				DBUtils.printDbPoolStatus();
+				DBUtils.closePool();
+			}
+			else 
+			{
+				logger.info("'database.testing.required' flag is set to 'no' or missing or is invalid in 'test-suite-config.properties' file. If you want to perform database testing, please set 'database.testing.required' property as 'yes'.");
+			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

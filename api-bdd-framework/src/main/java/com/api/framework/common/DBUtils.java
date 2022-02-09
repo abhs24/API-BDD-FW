@@ -20,13 +20,16 @@ public class DBUtils {
 	private static BasicDataSource basicDataSourcePool = null;
 	
 	static {
-
+		if(PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required") != null
+				&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes")) 
+		{
 		driver = PropertyHolder.testSuiteConfigurationsProperties.getProperty("driver.class.name");
 		db_username = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbusername");
 		db_password = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbpasssword");
 		db_url = PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbUrl");
 		db_pool_maxActive = Integer
 				.parseInt(PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbPool.maxActive"));
+
 		db_pool_maxIdle = Integer
 				.parseInt(PropertyHolder.testSuiteConfigurationsProperties.getProperty("dbPool.maxIdle"));
 
@@ -51,8 +54,13 @@ public class DBUtils {
 		basicDataSourcePool.setMaxIdle(db_pool_maxIdle);
 
 		logger.info("DB Connection pool has been initialized...");
+		
 		printDbPoolStatus();
-
+		}
+		else 
+		{
+			logger.info("'database.testing.required' flag is set to 'no' or missing or is invalid in 'test-suite-config.properties' file. If you want to perform database testing, please set 'database.testing.required' property as 'yes'.");
+		}
 	}
 
 	/**
@@ -61,8 +69,16 @@ public class DBUtils {
 	 * 
 	 */
 	public static void printDbPoolStatus() {
-		logger.info(("Max.: " + basicDataSourcePool.getMaxActive() + "; Active: " + basicDataSourcePool.getNumActive()
+		if(PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required") != null
+				&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes")) 
+		{
+			logger.info(("Max.: " + basicDataSourcePool.getMaxActive() + "; Active: " + basicDataSourcePool.getNumActive()
 				+ "; Idle: " + basicDataSourcePool.getNumIdle()));
+		}
+		else 
+		{
+			logger.info("'database.testing.required' flag is set to 'no' or missing or is invalid in 'test-suite-config.properties' file. If you want to perform database testing, please set 'database.testing.required' property as 'yes'.");
+		}
 	}
 
 	/**
@@ -73,8 +89,10 @@ public class DBUtils {
 	public static Connection getPoolConnection() throws SQLException {
 
 		Connection con = null;
+		if(basicDataSourcePool != null && PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes")) {
 		logger.info("********INFO DB Connection retrived from database pool...");
 		con = basicDataSourcePool.getConnection();
+		}
 		return con;
 	}
 
