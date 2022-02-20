@@ -3,17 +3,15 @@ package com.client.test.stepDefs;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
-import com.api.framework.common.DBUtils;
-import com.api.framework.javaUtils.TestContext;
 
-import io.cucumber.java.en.And;
+import com.api.framework.common.DBUtils;
+
 import io.cucumber.java.en.Then;
 
 public class ClientStepDefinitions {
