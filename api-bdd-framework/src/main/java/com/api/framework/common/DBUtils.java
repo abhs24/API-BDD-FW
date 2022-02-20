@@ -16,14 +16,7 @@ import org.slf4j.LoggerFactory;
 
 import com.google.gson.Gson;
 
-/**
- * @author AShelar
- *
- */
-/**
- * @author AShelar
- *
- */
+
 public class DBUtils {
 
 	private static final Logger logger = LoggerFactory.getLogger(DBUtils.class);
