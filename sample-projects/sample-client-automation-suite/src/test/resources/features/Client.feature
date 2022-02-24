@@ -208,4 +208,10 @@ Feature: Client Specific Feature
       | SrNo | deviceID       | transactionKey                   | MessageFormat | transactionAmount | cardNumber       | cardType | contentType                  | ExpectedAuthBuffer                                                                                                                                                                            |
       |    1 | 11050666655501 | Z9PPBLPX5YBF2K9LH6B0KZ50X904C0D8 | XML           |               100 | 4111111111111111 | V        | text/xml; charset=iso-8859-1 | D4.99999588800000023559991515JR84084094089 007085999Y$$$$54MT4111111111111111#1220####1111###Automation Merchant - RetColumbus CA###0200006590030##%001!010%022%026A#%034%027B00101654140%061 |
         
-  
+  @DbResultsInMap
+  Scenario: Store query result in Map data structure
+    Given Test Case id is "TC_ID_1"
+    #DB-Validation step
+    Then I store the output of query in ListOfMaps
+    Then I store the output of query in Json
+    
