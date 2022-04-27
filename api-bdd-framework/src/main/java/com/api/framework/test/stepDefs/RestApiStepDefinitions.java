@@ -1,11 +1,15 @@
 package com.api.framework.test.stepDefs;
 
+import java.io.IOException;
+
+import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 
 import com.api.framework.common.ParameterEvaluator;
 import com.api.framework.common.PropertyHolder;
+import com.api.framework.common.QRCodeReader;
 import com.api.framework.httpUtils.RestHttpHandlerObjectFactory;
 import com.api.framework.httpUtils.RestHttpResponseHolder;
 import com.api.framework.javaUtils.TestContext;
@@ -14,6 +18,7 @@ import com.api.framework.message.processor.IMessageProcessor;
 import com.api.framework.message.processor.MessageProcessorFactory;
 import com.api.framework.reporting.ExtentLogger;
 import com.aventstack.extentreports.markuputils.MarkupHelper;
+import com.google.zxing.NotFoundException;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -153,7 +158,7 @@ public class RestApiStepDefinitions {
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl(),
 						TestContext.getTestExecutionDataHolder().getHeadersMap()));
-		
+				
 		ExtentLogger.info("Response received from Server : \n");
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
@@ -374,5 +379,17 @@ public class RestApiStepDefinitions {
 				TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
 				TestContext.getTestExecutionDataHolder().getTestCaseAssertionNode());
 	}
-
+	
+	@Then("Read QR code from  path {string} and return data in JSON Format")
+	public JSONObject read_QR_code_from_path_and_return_data_in_JSON_Format(String path) {
+		JSONObject jsonData = null;
+		try {
+			 jsonData = QRCodeReader.readQRCode(path);
+		} catch (NotFoundException | IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		logger.info("The JSON Data is :" + jsonData);
+		return jsonData;
+	}
 }
