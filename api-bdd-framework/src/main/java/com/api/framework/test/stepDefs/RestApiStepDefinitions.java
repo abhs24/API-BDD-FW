@@ -380,8 +380,9 @@ public class RestApiStepDefinitions {
 				TestContext.getTestExecutionDataHolder().getTestCaseAssertionNode());
 	}
 	
-	@Then("Read QR code from  path {string} and return data in JSON Format")
-	public JSONObject read_QR_code_from_path_and_return_data_in_JSON_Format(String path) {
+
+	@Then("Decode QR code from path {string} and verifies value of node {string} as {string}")
+	public void decode_QR_code_from_path_and_verifies_value_of_node_as(String path, String node, String value) {
 		JSONObject jsonData = null;
 		try {
 			 jsonData = QRCodeReader.readQRCode(path);
@@ -390,6 +391,7 @@ public class RestApiStepDefinitions {
 			e.printStackTrace();
 		}
 		logger.info("The JSON Data is :" + jsonData);
-		return jsonData;
+		Assert.assertEquals(jsonData.get(node), value);
 	}
+	
 }
