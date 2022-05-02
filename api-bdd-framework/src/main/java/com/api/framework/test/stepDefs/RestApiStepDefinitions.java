@@ -1,11 +1,15 @@
 package com.api.framework.test.stepDefs;
 
+import java.io.IOException;
+
+import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 
 import com.api.framework.common.ParameterEvaluator;
 import com.api.framework.common.PropertyHolder;
+import com.api.framework.common.QRCodeReader;
 import com.api.framework.httpUtils.RestHttpHandlerObjectFactory;
 import com.api.framework.httpUtils.RestHttpResponseHolder;
 import com.api.framework.javaUtils.TestContext;
@@ -13,7 +17,9 @@ import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.message.processor.IMessageProcessor;
 import com.api.framework.message.processor.MessageProcessorFactory;
 import com.api.framework.reporting.ExtentLogger;
+import com.api.framework.reporting.ExtentReportTestFactory;
 import com.aventstack.extentreports.markuputils.MarkupHelper;
+import com.google.zxing.NotFoundException;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -153,7 +159,7 @@ public class RestApiStepDefinitions {
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl(),
 						TestContext.getTestExecutionDataHolder().getHeadersMap()));
-		
+				
 		ExtentLogger.info("Response received from Server : \n");
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
@@ -374,5 +380,22 @@ public class RestApiStepDefinitions {
 				TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
 				TestContext.getTestExecutionDataHolder().getTestCaseAssertionNode());
 	}
+	
 
+	@Then("Decode QR code from path {string} and verifies value of node {string} as {string}")
+	public void decode_QR_code_from_path_and_verifies_value_of_node_as(String path, String node, String value) {
+		JSONObject jsonData = null;
+		try {
+			 jsonData = QRCodeReader.readQRCode(path);
+		} catch (NotFoundException | IOException e) {
+			logger.error(
+					"****** ERROR !!! There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
+			ExtentReportTestFactory.getTest()
+			.error("There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
+			e.printStackTrace();
+		}
+		logger.info("The JSON Data is :" + jsonData);
+		Assert.assertEquals(jsonData.get(node), value);
+	}
+	
 }
