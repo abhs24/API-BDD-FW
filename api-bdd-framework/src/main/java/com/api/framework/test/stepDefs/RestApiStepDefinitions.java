@@ -17,6 +17,7 @@ import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.message.processor.IMessageProcessor;
 import com.api.framework.message.processor.MessageProcessorFactory;
 import com.api.framework.reporting.ExtentLogger;
+import com.api.framework.reporting.ExtentReportTestFactory;
 import com.aventstack.extentreports.markuputils.MarkupHelper;
 import com.google.zxing.NotFoundException;
 
@@ -387,7 +388,10 @@ public class RestApiStepDefinitions {
 		try {
 			 jsonData = QRCodeReader.readQRCode(path);
 		} catch (NotFoundException | IOException e) {
-			// TODO Auto-generated catch block
+			logger.error(
+					"****** ERROR !!! There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
+			ExtentReportTestFactory.getTest()
+			.error("There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
 			e.printStackTrace();
 		}
 		logger.info("The JSON Data is :" + jsonData);
