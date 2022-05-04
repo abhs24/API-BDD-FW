@@ -18,7 +18,11 @@ import org.apache.http.client.methods.HttpPut;
 import org.apache.http.client.methods.HttpTrace;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.impl.client.HttpClients;
+import org.apache.http.protocol.HttpContext;
+
+import com.api.framework.javaUtils.TestContext;
 
 public class RestHttpHandler {
 
@@ -31,55 +35,55 @@ public class RestHttpHandler {
 	 * @param String uri - This is the Service endpoint URI
 	 */
 	public String getHttpResponseUsingHttpRestMethod(String httpRestMethod, String request, String uri,
-			Map<String, String> headerMap) {
+			Map<String, String> headerMap, HttpContext localContext) {
 
 		if (httpRestMethod.isEmpty())
 			return null;
 		String httpResponseFromServer = "";
 		switch (httpRestMethod) {
 		case "GET":
-			httpResponseFromServer = sendGetRestApiToServer(uri,headerMap);
+			httpResponseFromServer = sendGetRestApiToServer(uri, headerMap, localContext);
 			break;
 
 		case "POST":
-			httpResponseFromServer = sendPostRestApiToServer(request, uri, headerMap);
+			httpResponseFromServer = sendPostRestApiToServer(request, uri, headerMap, localContext);
 			break;
 
 		case "PUT":
-			httpResponseFromServer = sendPutRestApiToServer(request, uri, headerMap);
+			httpResponseFromServer = sendPutRestApiToServer(request, uri, headerMap, localContext);
 			break;
 
 		case "DELETE":
-			httpResponseFromServer = sendDeleteRestApiToServer(uri,headerMap);
+			httpResponseFromServer = sendDeleteRestApiToServer(uri, headerMap, localContext);
 			break;
 			
 		case "PATCH":
-			httpResponseFromServer = sendPatchRestApiToServer(request, uri, headerMap);
+			httpResponseFromServer = sendPatchRestApiToServer(request, uri, headerMap, localContext);
 			break;
 			
 		case "OPTIONS":
-			httpResponseFromServer = sendOptionsRestApiToServer(uri);
+			httpResponseFromServer = sendOptionsRestApiToServer(uri, localContext);
 			break;
 			
 		case "HEAD":
-			httpResponseFromServer = sendHeadRestApiToServer(uri);
+			httpResponseFromServer = sendHeadRestApiToServer(uri, localContext);
 			break;
 			
 		case "TRACE":
-			httpResponseFromServer = sendTraceRestApiToServer(uri);
+			httpResponseFromServer = sendTraceRestApiToServer(uri, localContext);
 			break;
 		}
 
 		return httpResponseFromServer;
 
 	}
-
+	
 	/**
 	 * This method will execute GET Rest Http Method
 	 * 
 	 * @param String uri - This is the Service endpoint URI
 	 */
-	public String sendGetRestApiToServer(String uri,Map<String, String> headerMap) {
+	public String sendGetRestApiToServer(String uri,Map<String, String> headerMap, HttpContext localContext) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpGet httpGetRequest = new HttpGet(uri);
@@ -93,7 +97,12 @@ public class RestHttpHandler {
 				httpGetRequest.setHeader(hederKey, headerMap.get(hederKey));
 		}
 		try {
-			closeableHttpResponse = httpClient.execute(httpGetRequest);
+			if(null != localContext) {
+				httpClient = HttpClientBuilder.create().setDefaultCredentialsProvider(TestContext.getCredsProvider()).build();
+				closeableHttpResponse = httpClient.execute(httpGetRequest,localContext);
+			}else {
+				closeableHttpResponse = httpClient.execute(httpGetRequest);
+			}
 			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
 			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
@@ -104,17 +113,16 @@ public class RestHttpHandler {
 		}
 		return httpGetResponse;
 	}
-
+	
 	/**
 	 * This method will execute POST REST Http Method
 	 * 
-	 * @param String request - This is the Request template which will be sent to
-	 *               server
+	 * @param String request - This is the Request template which will be sent to server
 	 * @param String uri - This is the Service endpoint URI
-	 * @param String headerMap - This is the map which will contain header parameter
-	 *               and values in key value pairs
+	 * @param String headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
 	 */
-	public String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap) {
+	public String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPost httpPostRequest = new HttpPost(uri);
@@ -128,13 +136,18 @@ public class RestHttpHandler {
 		}
 		String httpPostResponse = "";
 		StringEntity entity;
-
 		try {
 			if (request != null) {
 				entity = new StringEntity(request,StandardCharsets.UTF_8);
 				httpPostRequest.setEntity(entity);
 			}
-			closeableHttpResponse = httpClient.execute(httpPostRequest);		
+			if(null != localContext) {
+				httpClient = HttpClientBuilder.create().setDefaultCredentialsProvider(TestContext.getCredsProvider()).build();
+				closeableHttpResponse = httpClient.execute(httpPostRequest,localContext);
+			}else {
+				closeableHttpResponse = httpClient.execute(httpPostRequest);
+			}
+					
 			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
 			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
@@ -153,10 +166,10 @@ public class RestHttpHandler {
 	 * 
 	 * @param String request - Request template to be sent to server
 	 * @param String uri - This is the Service endpoint URI
-	 * @param String headerMap - This is the map which will contain header parameter
-	 *               and values in key value pairs
+	 * @param String headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api     
 	 */
-	public String sendPutRestApiToServer(String request, String uri, Map<String, String> headerMap) {
+	public String sendPutRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPut httpPutRequest = new HttpPut(uri);
 		CloseableHttpResponse closeableHttpResponse;
@@ -174,7 +187,12 @@ public class RestHttpHandler {
 		try {
 			entity = new StringEntity(request,StandardCharsets.UTF_8);
 			httpPutRequest.setEntity(entity);
-			closeableHttpResponse = httpClient.execute(httpPutRequest);
+			if(null != localContext) {
+				httpClient = HttpClientBuilder.create().setDefaultCredentialsProvider(TestContext.getCredsProvider()).build();
+				closeableHttpResponse = httpClient.execute(httpPutRequest,localContext);
+			}else {
+				closeableHttpResponse = httpClient.execute(httpPutRequest);
+			}
 			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
 			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
@@ -191,8 +209,9 @@ public class RestHttpHandler {
 	 * This method will execute DELETE REST Http Method
 	 * 
 	 * @param String uri - This is the Service endpoint URI
+	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
 	 */
-	public String sendDeleteRestApiToServer(String uri,Map<String, String> headerMap) {
+	public String sendDeleteRestApiToServer(String uri,Map<String, String> headerMap, HttpContext localContext) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpDelete httpDeleteRequest = new HttpDelete(uri);
@@ -207,7 +226,12 @@ public class RestHttpHandler {
 		int statusCode=0;
 		
 		try {
-			closeableHttpResponse = httpClient.execute(httpDeleteRequest);
+			if(null != localContext) {
+				httpClient = HttpClientBuilder.create().setDefaultCredentialsProvider(TestContext.getCredsProvider()).build();
+				closeableHttpResponse = httpClient.execute(httpDeleteRequest,localContext);
+			}else {
+				closeableHttpResponse = httpClient.execute(httpDeleteRequest);
+			}
 			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
 			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
@@ -223,8 +247,9 @@ public class RestHttpHandler {
 	 * This method will execute OPTIONS REST Http Method
 	 * 
 	 * @param String uri - This is the Service endpoint URI
+	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
 	 */
-	public String sendOptionsRestApiToServer(String uri) {
+	public String sendOptionsRestApiToServer(String uri, HttpContext localContext) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpOptions httpOptionsRequest = new HttpOptions(uri);
@@ -233,7 +258,12 @@ public class RestHttpHandler {
 		int statusCode=0;
 		
 		try {
-			closeableHttpResponse = httpClient.execute(httpOptionsRequest);
+			if(null != localContext) {
+				httpClient = HttpClientBuilder.create().setDefaultCredentialsProvider(TestContext.getCredsProvider()).build();
+				closeableHttpResponse = httpClient.execute(httpOptionsRequest,localContext);
+			}else {
+				closeableHttpResponse = httpClient.execute(httpOptionsRequest);
+			}
 			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
 			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
@@ -250,8 +280,9 @@ public class RestHttpHandler {
 	 * This method will execute HEAD REST Http Method
 	 * 
 	 * @param String uri - This is the Service endpoint URI
+	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
 	 */
-	public String sendHeadRestApiToServer(String uri) {
+	public String sendHeadRestApiToServer(String uri, HttpContext localContext) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpHead httpHeadRequest = new HttpHead(uri);
@@ -260,7 +291,12 @@ public class RestHttpHandler {
 		int statusCode=0;
 		
 		try {
-			closeableHttpResponse = httpClient.execute(httpHeadRequest);
+			if(null != localContext) {
+				httpClient = HttpClientBuilder.create().setDefaultCredentialsProvider(TestContext.getCredsProvider()).build();
+				closeableHttpResponse = httpClient.execute(httpHeadRequest,localContext);
+			}else {
+				closeableHttpResponse = httpClient.execute(httpHeadRequest);
+			}
 			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
 			httpHeadResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
@@ -276,10 +312,10 @@ public class RestHttpHandler {
 	 * 
 	 * @param String request - Request template to be sent to server
 	 * @param String uri - This is the Service endpoint URI
-	 * @param String headerMap - This is the map which will contain header parameter
-	 *               and values in key value pairs
+	 * @param String headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
 	 */
-	public String sendPatchRestApiToServer(String request, String uri, Map<String, String> headerMap) {
+	public String sendPatchRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPatch httpPatchRequest = new HttpPatch(uri);
@@ -298,7 +334,12 @@ public class RestHttpHandler {
 		try {
 			entity = new StringEntity(request,StandardCharsets.UTF_8);
 			httpPatchRequest.setEntity(entity);
-			closeableHttpResponse = httpClient.execute(httpPatchRequest);
+			if(null != localContext) {
+				httpClient = HttpClientBuilder.create().setDefaultCredentialsProvider(TestContext.getCredsProvider()).build();
+				closeableHttpResponse = httpClient.execute(httpPatchRequest,localContext);
+			}else {
+				closeableHttpResponse = httpClient.execute(httpPatchRequest);
+			}
 			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
 			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
@@ -315,8 +356,9 @@ public class RestHttpHandler {
 	 * This method will execute TRACE REST Http Method
 	 * 
 	 * @param String uri - This is the Service endpoint URI
+	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
 	 */
-	public String sendTraceRestApiToServer(String uri) {
+	public String sendTraceRestApiToServer(String uri, HttpContext localContext) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpTrace httpTraceRequest = new HttpTrace(uri);
@@ -325,7 +367,12 @@ public class RestHttpHandler {
 		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
 		try {
-			closeableHttpResponse = httpClient.execute(httpTraceRequest);
+			if(null != localContext) {
+				httpClient = HttpClientBuilder.create().setDefaultCredentialsProvider(TestContext.getCredsProvider()).build();
+				closeableHttpResponse = httpClient.execute(httpTraceRequest,localContext);
+			}else {
+				closeableHttpResponse = httpClient.execute(httpTraceRequest);
+			}
 			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
 			RestHttpResponseHolder.setStatusCode(statusCode);
 			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
