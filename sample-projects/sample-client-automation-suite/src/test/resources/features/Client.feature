@@ -204,16 +204,16 @@ Feature: Client Specific Feature
     And the user is verifying "authentication" service
     And the user sends the "GET" request to endpoint URI "/#showExample10"
     And the user sets the request header parameter "content-type" as "text/xml; charset=utf-8"
-    And the user verifies status code as "200"
+    Then the user verifies status code as "200"
       
   @NtlmAuthPOST
   Scenario: To verify the Ntlm Authentication for POST API
     Given Test Case id is "TC_ID_Ntlm_Authentication_POST"   
     When the user gets "SOAP" request template having name as "NTLMAuth"
-    When the user sets the request windows ntlm authentication
+    And the user sets the request windows ntlm authentication
     And the user sets the request header parameter "content-type" as "text/xml; charset=utf-8"
     And the user sets the request header parameter "SOAPAction" as "Valid_Soap_Action"
     And the user sends the "POST" request to base URI
-    And the user verifies status code as "200"
+    Then the user verifies status code as "200"
     
     

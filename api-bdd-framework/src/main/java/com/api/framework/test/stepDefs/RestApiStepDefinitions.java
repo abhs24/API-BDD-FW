@@ -5,11 +5,9 @@ import java.util.Arrays;
 
 import org.apache.http.auth.AuthScope;
 import org.apache.http.auth.NTCredentials;
-import org.apache.http.client.CredentialsProvider;
 import org.apache.http.client.config.AuthSchemes;
 import org.apache.http.client.config.RequestConfig;
 import org.apache.http.client.protocol.HttpClientContext;
-import org.apache.http.impl.client.BasicCredentialsProvider;
 import org.apache.http.protocol.HttpContext;
 import org.json.JSONObject;
 import org.slf4j.Logger;
@@ -37,7 +35,6 @@ import io.cucumber.java.en.When;
 public class RestApiStepDefinitions {
 
 	private static final Logger logger = LoggerFactory.getLogger(RestApiStepDefinitions.class);
-	private static CredentialsProvider credsProvider = new BasicCredentialsProvider();
 	private static HttpContext localContext = null;
 
 	@Given("the user is verifying {string} service")
@@ -158,10 +155,10 @@ public class RestApiStepDefinitions {
 		String password = PropertyHolder.testSuiteConfigurationsProperties.getProperty("NTLM_Password");
 		String host = PropertyHolder.testSuiteConfigurationsProperties.getProperty("NTLM_Host");
 		String domain = PropertyHolder.testSuiteConfigurationsProperties.getProperty("NTLM_Domain");
-		credsProvider.setCredentials(AuthScope.ANY, new NTCredentials(username, password, host, domain));
+		TestContext.getCredsProvider().setCredentials(AuthScope.ANY, new NTCredentials(username, password, host, domain));
 		RequestConfig.custom().setTargetPreferredAuthSchemes(Arrays.asList(AuthSchemes.NTLM)).build();
-		((HttpClientContext) localContext).setCredentialsProvider(credsProvider);
-		TestContext.setCredsProvider(credsProvider);
+		((HttpClientContext) localContext).setCredentialsProvider(TestContext.getCredsProvider());
+		TestContext.setCredsProvider(TestContext.getCredsProvider());
 	}
 
 	@When("the user sends the {string} request to base URI")
