@@ -215,5 +215,16 @@ Feature: Client Specific Feature
     And the user sets the request header parameter "SOAPAction" as "Valid_Soap_Action"
     And the user sends the "POST" request to base URI
     Then the user verifies status code as "200"
-    
+   
+  @TestPayloadWithEmptyBody
+  Scenario Outline: To verify if the payload is empty
+    Given Test Case id is "TC_ID_<SrNo>"
+    When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
+    And the user sets the request header parameter "content-type" as "<contentType>"
+    And the user sends the "POST" request to base URI
+
+    Examples: 
+      | SrNo | MessageFormat | contentType                  | payloadFile     |
+      |   11 | JSON          | application/json             |   						  |
+      |   12 | XML           | text/xml; charset=iso-8859-1 | 							  | 
     

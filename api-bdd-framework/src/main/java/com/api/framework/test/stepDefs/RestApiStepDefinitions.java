@@ -107,10 +107,14 @@ public class RestApiStepDefinitions {
 		IMessageProcessor iMessageProcessor = MessageProcessorFactory.getMessageProcessor()
 				.getMessageProcessorInstance(messageFormat);
 		MessageProcessorFactory.setIMessageProcessorTypeInstance(iMessageProcessor);
-		TestContext.getTestExecutionDataHolder()
+		
+		if(!requestTemplateName.contains("")) 
+			TestContext.getTestExecutionDataHolder()
 				.setTestCaseTemplateRequest(UtilityFunctions.getTemplateRequestFromReqPath(requestTemplateName,
 						TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat(),
 						TestContext.getTestExecutionDataHolder().getTestCaseMessageName()));
+		else
+			logger.info("Warning! You are passing Request Template as Empty.");
 	}
 
 	@When("the user sets the value of request node {string} as {string}")
@@ -168,10 +172,15 @@ public class RestApiStepDefinitions {
 		logger.info("REST Method being executed :" + restHttpMethod);
 
 		ExtentLogger.info("Request sent to Server : \n");
-		ExtentLogger.info(
-				MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
-		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
-
+		
+		if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+			ExtentLogger.info(
+					MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
+			logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+		}
+		else
+			logger.info("Warning! You are passing Request Template as Empty.");
+		
 		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
 		TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
 
@@ -205,9 +214,14 @@ public class RestApiStepDefinitions {
 
 		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")) {
 			ExtentLogger.info("Request sent to Server : \n");
-			ExtentLogger.info(MarkupHelper
-					.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
-			logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+			
+			if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+				ExtentLogger.info(MarkupHelper
+						.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
+				logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+			}
+			else
+				logger.info("Warning! You are passing Request Template as Empty.");
 		}
 
 		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
