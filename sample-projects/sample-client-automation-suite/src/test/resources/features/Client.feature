@@ -216,6 +216,7 @@ Feature: Client Specific Feature
     And the user sends the "POST" request to base URI
     Then the user verifies status code as "200"
    
+   
   @TestPayloadWithEmptyBody
   Scenario Outline: To verify if the payload is empty
     Given Test Case id is "TC_ID_<SrNo>"
