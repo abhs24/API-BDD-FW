@@ -225,6 +225,12 @@ Feature: Client Specific Feature
 
     Examples: 
       | SrNo | MessageFormat | contentType                  | payloadFile     |
-      |   11 | JSON          | application/json             |   						  |
-      |   12 | XML           | text/xml; charset=iso-8859-1 | 							  | 
+      |   11 | JSON          | application/json             |   	null				|
+      
+  @UploadAttachmentToQTest
+  Scenario: To verify if user is able to upload attachment to QTest from given path
+    # ************* This step can be used if we want to use Qtest Integration and upload attachment ************************
+    Given user execute testcase Id "TC-16" and module 'TestCases->Subject->CMF->2019 Test Cases->19.6.1 test cases->Defects' and sets attachment path as 'D://Login.html'
+   
+      
     
