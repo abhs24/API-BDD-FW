@@ -1,7 +1,14 @@
 package com.api.framework.test.stepDefs;
 
 import java.io.IOException;
+import java.util.Arrays;
 
+import org.apache.http.auth.AuthScope;
+import org.apache.http.auth.NTCredentials;
+import org.apache.http.client.config.AuthSchemes;
+import org.apache.http.client.config.RequestConfig;
+import org.apache.http.client.protocol.HttpClientContext;
+import org.apache.http.protocol.HttpContext;
 import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,6 +35,7 @@ import io.cucumber.java.en.When;
 public class RestApiStepDefinitions {
 
 	private static final Logger logger = LoggerFactory.getLogger(RestApiStepDefinitions.class);
+	private static HttpContext localContext = null;
 
 	@Given("the user is verifying {string} service")
 	public void the_user_wants_to_verify(String restService) {
@@ -69,7 +77,7 @@ public class RestApiStepDefinitions {
 		TestContext.getQTestDataHolder().setTestIdAndModuleName(testId, moduleName);
 		// Attachment which will be attached to test case in QTest
 		TestContext.getQTestDataHolder().setAttachmentPath("test-output/index.html");
-		
+
 		TestContext.getTestExecutionDataHolder().setTestCaseID(testId);
 		ExtentLogger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
 		logger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
@@ -77,7 +85,7 @@ public class RestApiStepDefinitions {
 		String environment_name = PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
 		TestContext.getTestExecutionDataHolder().setTestCaseApplicationUrl(
 				PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.base.url"));
-		
+
 		// Clearing the headers map to wipe out previous values
 		TestContext.getTestExecutionDataHolder().getHeadersMap().clear();
 
@@ -86,9 +94,35 @@ public class RestApiStepDefinitions {
 				.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
 		logger.info("Environment is set as : " + environment_name);
 		logger.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
-		
+
 	}
 
+	@Given("user execute testcase Id {string} and module {string} and sets attachment path as {string}")
+	public void user_execute_testcase_Id_and_module_and_sets_attachment_path(String testId, String moduleName, String attachmentPath) {
+		testId = ParameterEvaluator.evaluateParameter(testId);
+		moduleName = ParameterEvaluator.evaluateParameter(moduleName);
+		TestContext.getQTestDataHolder().setTestIdAndModuleName(testId, moduleName);
+		// Attachment which will be attached to test case in QTest
+		TestContext.getQTestDataHolder().setAttachmentPath(attachmentPath);
+
+		TestContext.getTestExecutionDataHolder().setTestCaseID(testId);
+		ExtentLogger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
+		logger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
+
+		String environment_name = PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
+		TestContext.getTestExecutionDataHolder().setTestCaseApplicationUrl(
+				PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.base.url"));
+
+		// Clearing the headers map to wipe out previous values
+		TestContext.getTestExecutionDataHolder().getHeadersMap().clear();
+
+		ExtentLogger.info("Environment is set as : " + environment_name);
+		ExtentLogger
+				.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+		logger.info("Environment is set as : " + environment_name);
+		logger.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+
+	}
 	@When("the user gets {string} request template having name as {string}")
 	public void the_user_gets_request_template_having_name_as(String messageFormat, String requestTemplateName) {
 
@@ -99,10 +133,14 @@ public class RestApiStepDefinitions {
 		IMessageProcessor iMessageProcessor = MessageProcessorFactory.getMessageProcessor()
 				.getMessageProcessorInstance(messageFormat);
 		MessageProcessorFactory.setIMessageProcessorTypeInstance(iMessageProcessor);
-		TestContext.getTestExecutionDataHolder()
+		
+		if(!requestTemplateName.trim().equalsIgnoreCase("null")) 
+			TestContext.getTestExecutionDataHolder()
 				.setTestCaseTemplateRequest(UtilityFunctions.getTemplateRequestFromReqPath(requestTemplateName,
 						TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat(),
 						TestContext.getTestExecutionDataHolder().getTestCaseMessageName()));
+		else
+			logger.info("Warning! You are passing Request Template as Empty.");
 	}
 
 	@When("the user sets the value of request node {string} as {string}")
@@ -127,7 +165,7 @@ public class RestApiStepDefinitions {
 
 		headerKey = ParameterEvaluator.evaluateParameter(headerKey);
 		headerValue = ParameterEvaluator.evaluateParameter(headerValue);
-		
+
 		TestContext.getTestExecutionDataHolder().setTestCaseHeaderParameter(headerKey);
 		TestContext.getTestExecutionDataHolder().setTestCaseHeaderValue(headerValue);
 		TestContext.getTestExecutionDataHolder().setHeadersMap(
@@ -140,6 +178,19 @@ public class RestApiStepDefinitions {
 				+ TestContext.getTestExecutionDataHolder().getTestCaseHeaderValue() + " added to header");
 	}
 
+	@When("the user sets the request windows ntlm authentication")
+	public void windows_ntlm_auth() {
+		localContext = new HttpClientContext();
+		String username = PropertyHolder.testSuiteConfigurationsProperties.getProperty("NTLM_UserName");
+		String password = PropertyHolder.testSuiteConfigurationsProperties.getProperty("NTLM_Password");
+		String host = PropertyHolder.testSuiteConfigurationsProperties.getProperty("NTLM_Host");
+		String domain = PropertyHolder.testSuiteConfigurationsProperties.getProperty("NTLM_Domain");
+		TestContext.getCredsProvider().setCredentials(AuthScope.ANY, new NTCredentials(username, password, host, domain));
+		RequestConfig.custom().setTargetPreferredAuthSchemes(Arrays.asList(AuthSchemes.NTLM)).build();
+		((HttpClientContext) localContext).setCredentialsProvider(TestContext.getCredsProvider());
+		TestContext.setCredsProvider(TestContext.getCredsProvider());
+	}
+
 	@When("the user sends the {string} request to base URI")
 	public void the_user_sends_the_request_to_base_URI(String restHttpMethod) {
 
@@ -147,10 +198,15 @@ public class RestApiStepDefinitions {
 		logger.info("REST Method being executed :" + restHttpMethod);
 
 		ExtentLogger.info("Request sent to Server : \n");
-		ExtentLogger.info(
-				MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
-		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
-
+		
+		if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+			ExtentLogger.info(
+					MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
+			logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+		}
+		else
+			logger.info("Warning! You are passing Request Template as Empty.");
+		
 		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
 		TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
 
@@ -158,8 +214,7 @@ public class RestApiStepDefinitions {
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl(),
-						TestContext.getTestExecutionDataHolder().getHeadersMap()));
-				
+						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext));
 		ExtentLogger.info("Response received from Server : \n");
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
@@ -185,9 +240,14 @@ public class RestApiStepDefinitions {
 
 		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")) {
 			ExtentLogger.info("Request sent to Server : \n");
-			ExtentLogger.info(MarkupHelper
-					.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
-			logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+			
+			if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+				ExtentLogger.info(MarkupHelper
+						.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
+				logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+			}
+			else
+				logger.info("Warning! You are passing Request Template as Empty.");
 		}
 
 		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
@@ -197,7 +257,7 @@ public class RestApiStepDefinitions {
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getEndPointURL(),
-						TestContext.getTestExecutionDataHolder().getHeadersMap()));
+						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext));
 
 		if (MessageProcessorFactory.getIMessageProcessorTypeInstance() == null) {
 			String messageFormat = RestHttpHandlerObjectFactory.getHttpHandlerInstance()
@@ -380,22 +440,21 @@ public class RestApiStepDefinitions {
 				TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
 				TestContext.getTestExecutionDataHolder().getTestCaseAssertionNode());
 	}
-	
 
 	@Then("Decode QR code from path {string} and verifies value of node {string} as {string}")
 	public void decode_QR_code_from_path_and_verifies_value_of_node_as(String path, String node, String value) {
 		JSONObject jsonData = null;
 		try {
-			 jsonData = QRCodeReader.readQRCode(path);
+			jsonData = QRCodeReader.readQRCode(path);
 		} catch (NotFoundException | IOException e) {
 			logger.error(
 					"****** ERROR !!! There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
-			ExtentReportTestFactory.getTest()
-			.error("There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
+			ExtentReportTestFactory.getTest().error(
+					"There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
 			e.printStackTrace();
 		}
 		logger.info("The JSON Data is :" + jsonData);
 		Assert.assertEquals(jsonData.get(node), value);
 	}
-	
+
 }

@@ -3,6 +3,9 @@ package com.api.framework.javaUtils;
 
 import java.util.HashMap;
 
+import org.apache.http.client.CredentialsProvider;
+import org.apache.http.impl.client.BasicCredentialsProvider;
+
 import com.api.framework.common.TestExecutionDataHolder;
 import com.api.framework.httpUtils.RestHttpResponseHolder;
 import com.api.framework.qTest.QTestDataHolder;
@@ -15,6 +18,7 @@ public class TestContext {
 	private static ThreadLocal<RestHttpResponseHolder> restHttpResponseHolder = new ThreadLocal<RestHttpResponseHolder>();
 	private static ThreadLocal<QTestDataHolder> qTestDataHolder = new ThreadLocal<QTestDataHolder>();
 	public static HashMap<String, String> automationContentMap = new HashMap<String, String>();
+	private static CredentialsProvider credsProvider = new BasicCredentialsProvider();
 
 	public static RestApiStepDefinitions getRestApiStepDefinitionsInstance() {
 		return restApiStepDefinitions.get();
@@ -48,6 +52,14 @@ public class TestContext {
 
 	public synchronized static QTestDataHolder getQTestDataHolder() {
 		return qTestDataHolder.get();
+	}
+
+	public static CredentialsProvider getCredsProvider() {
+		return credsProvider;
+	}
+
+	public static void setCredsProvider(CredentialsProvider credsProvider) {
+		TestContext.credsProvider = credsProvider;
 	}
 
 }
