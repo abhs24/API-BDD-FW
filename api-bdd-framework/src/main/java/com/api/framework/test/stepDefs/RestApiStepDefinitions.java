@@ -97,6 +97,32 @@ public class RestApiStepDefinitions {
 
 	}
 
+	@Given("user execute testcase Id {string} and module {string} and sets attachment path as {string}")
+	public void user_execute_testcase_Id_and_module_and_sets_attachment_path(String testId, String moduleName, String attachmentPath) {
+		testId = ParameterEvaluator.evaluateParameter(testId);
+		moduleName = ParameterEvaluator.evaluateParameter(moduleName);
+		TestContext.getQTestDataHolder().setTestIdAndModuleName(testId, moduleName);
+		// Attachment which will be attached to test case in QTest
+		TestContext.getQTestDataHolder().setAttachmentPath(attachmentPath);
+
+		TestContext.getTestExecutionDataHolder().setTestCaseID(testId);
+		ExtentLogger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
+		logger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
+
+		String environment_name = PropertyHolder.testSuiteConfigurationsProperties.getProperty("environment.name");
+		TestContext.getTestExecutionDataHolder().setTestCaseApplicationUrl(
+				PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.base.url"));
+
+		// Clearing the headers map to wipe out previous values
+		TestContext.getTestExecutionDataHolder().getHeadersMap().clear();
+
+		ExtentLogger.info("Environment is set as : " + environment_name);
+		ExtentLogger
+				.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+		logger.info("Environment is set as : " + environment_name);
+		logger.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+
+	}
 	@When("the user gets {string} request template having name as {string}")
 	public void the_user_gets_request_template_having_name_as(String messageFormat, String requestTemplateName) {
 
@@ -108,7 +134,7 @@ public class RestApiStepDefinitions {
 				.getMessageProcessorInstance(messageFormat);
 		MessageProcessorFactory.setIMessageProcessorTypeInstance(iMessageProcessor);
 		
-		if(!requestTemplateName.contains("")) 
+		if(!requestTemplateName.trim().equalsIgnoreCase("null")) 
 			TestContext.getTestExecutionDataHolder()
 				.setTestCaseTemplateRequest(UtilityFunctions.getTemplateRequestFromReqPath(requestTemplateName,
 						TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat(),
