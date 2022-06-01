@@ -2,6 +2,7 @@ package com.api.framework.runner;
 
 import org.testng.annotations.Test;
 import com.api.framework.runner.BaseRunner;
+import com.api.framework.javaUtils.TestContext;
 import com.api.framework.reporting.ExtentReportTestFactory;
 import io.cucumber.testng.FeatureWrapper;
 import io.cucumber.testng.PickleWrapper;
@@ -13,6 +14,7 @@ public class SequentialTestRunner extends BaseRunner {
 		ExtentReportTestFactory.createNewTest(featureWrapper.toString(), pickleWrapper.toString());
 		ExtentReportTestFactory.assignTestCategories(pickleWrapper.getPickle().getTags());
 		cucumberRunner.runScenario(pickleWrapper.getPickle());
+		TestContext.getSoftAssert().assertAll();
 	}
 
 }

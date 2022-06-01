@@ -126,7 +126,7 @@ public class RestApiStepDefinitions {
 	@When("the user gets {string} request template having name as {string}")
 	public void the_user_gets_request_template_having_name_as(String messageFormat, String requestTemplateName) {
 
-		requestTemplateName = ParameterEvaluator.evaluateParameter(requestTemplateName);
+		requestTemplateName = ParameterEvaluator.evaluateEndpointUri(requestTemplateName);
 		TestContext.setRestApiStepDefinitionsInstance(this);
 
 		TestContext.getTestExecutionDataHolder().setTestCaseRequestFormat(messageFormat);
@@ -314,7 +314,9 @@ public class RestApiStepDefinitions {
 					+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode);
 			logger.error("!!! Status code is NOT matching with expected status code - actualStatusCode : "
 					+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode);
-			Assert.fail("Status Code Mismatch !!!");
+			//Assert.fail("Status Code Mismatch !!!");
+			TestContext.getSoftAssert().assertEquals(actualStatusCode, expectedStatusCode);
+			System.out.println("******Soft Assert Worked**************");
 		}
 	}
 

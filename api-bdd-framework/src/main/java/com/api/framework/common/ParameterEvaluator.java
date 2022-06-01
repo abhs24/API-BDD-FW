@@ -137,7 +137,7 @@ public class ParameterEvaluator {
 	 */
 	public static String evaluateEndpointUri(String endPoint) {
 		if (null != endPoint && endPoint.contains("<<<")) {
-			List<String> endPointParameters = UtilityFunctions.findAllByRegEx("<<<\\w+>>>", endPoint);
+			List<String> endPointParameters = UtilityFunctions.findAllByRegEx("<<<\\w.>>>", endPoint);
 			for (String endPointParameter : endPointParameters) {
 				String propertyName = endPointParameter.replaceAll(">>>", "").replaceAll("<<<", "");
 				String strEndPointValue = ParameterEvaluator.evaluateParameter(propertyName);

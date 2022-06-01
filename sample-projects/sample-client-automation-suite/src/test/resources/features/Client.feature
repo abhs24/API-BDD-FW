@@ -75,12 +75,12 @@ Feature: Client Specific Feature
     Then the user verifies response value of node "$.Auth.notifyEmailID" as "abc@tsys.com"
     And the user verifies response value of node "$.Auth.notifyEmailID" as "<<<CONTAINS_@tsys.com>>>"
     And the user verifies the presence of response node having path "$.Auth.transDiscountDetails"
-
+		Then the user verifies status code as "200"
     #************Client Specific Steps added************************************************
     #And the user adds client specific step definitions
     Examples: 
       | SrNo | serviceName | MessageFormat | userAgent   | contentType      | statusCode |
-      |    1 | customer    | JSON          | Mozilla/5.0 | application/json |        200 |
+      |    1 | customer    | JSON          | Mozilla/5.0 | application/json |        20 |
 
   @High @REST_API_POST_GET
   Scenario Outline: To verify if the is able to send POST request and then send GET request with parameter from POST response
