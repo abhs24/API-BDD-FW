@@ -314,9 +314,8 @@ public class RestApiStepDefinitions {
 					+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode);
 			logger.error("!!! Status code is NOT matching with expected status code - actualStatusCode : "
 					+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode);
-			//Assert.fail("Status Code Mismatch !!!");
-			TestContext.getSoftAssert().assertEquals(actualStatusCode, expectedStatusCode);
-			System.out.println("******Soft Assert Worked**************");
+			Assert.fail("Status Code Mismatch !!!");
+			
 		}
 	}
 
