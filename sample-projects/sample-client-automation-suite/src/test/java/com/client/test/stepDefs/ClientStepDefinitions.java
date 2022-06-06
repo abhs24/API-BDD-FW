@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 
 import com.api.framework.common.DBUtils;
+import com.api.framework.javaUtils.TestContext;
 
 import io.cucumber.java.en.Then;
 
@@ -75,8 +76,9 @@ public class ClientStepDefinitions {
 		try {
 			con = DBUtils.getPoolConnection();
 			jsonObject = DBUtils.executeQueryAndReturnResultInJson(con, query);
+			
+			TestContext.getSoftAssert().assertEquals("HI", "JIM");
 			System.out.println("*************************PASS***************************");
-
 			System.out.println("Json Object :-- " + jsonObject);
 
 		} catch (SQLException e) {

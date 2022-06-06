@@ -75,7 +75,7 @@ Feature: Client Specific Feature
     Then the user verifies response value of node "$.Auth.notifyEmailID" as "abc@tsys.com"
     And the user verifies response value of node "$.Auth.notifyEmailID" as "<<<CONTAINS_@tsys.com>>>"
     And the user verifies the presence of response node having path "$.Auth.transDiscountDetails"
-
+		
     #************Client Specific Steps added************************************************
     #And the user adds client specific step definitions
     Examples: 
