@@ -1,13 +1,18 @@
 package com.api.framework.test.stepDefs;
 
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import org.apache.http.auth.AuthScope;
 import org.apache.http.auth.NTCredentials;
 import org.apache.http.client.config.AuthSchemes;
 import org.apache.http.client.config.RequestConfig;
 import org.apache.http.client.protocol.HttpClientContext;
+import org.apache.http.client.utils.URIBuilder;
 import org.apache.http.protocol.HttpContext;
 import org.json.JSONObject;
 import org.slf4j.Logger;
@@ -17,6 +22,7 @@ import org.testng.Assert;
 import com.api.framework.common.ParameterEvaluator;
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.common.QRCodeReader;
+import com.api.framework.common.TestExecutionDataHolder;
 import com.api.framework.httpUtils.RestHttpHandlerObjectFactory;
 import com.api.framework.httpUtils.RestHttpResponseHolder;
 import com.api.framework.javaUtils.TestContext;
@@ -36,6 +42,8 @@ public class RestApiStepDefinitions {
 
 	private static final Logger logger = LoggerFactory.getLogger(RestApiStepDefinitions.class);
 	private static HttpContext localContext = null;
+	private HashMap<String, String> queryParams = new HashMap<String, String>();
+	private URIBuilder uriBuilder;
 
 	@Given("the user is verifying {string} service")
 	public void the_user_wants_to_verify(String restService) {
@@ -199,6 +207,26 @@ public class RestApiStepDefinitions {
 
 		ExtentLogger.info("Request sent to Server : \n");
 		
+		if(!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
+			logger.info("Query Parameters are : "+TestExecutionDataHolder.getQueryParamertersMap());
+			try {
+				if(null != TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl()) {
+					uriBuilder = new URIBuilder(TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+				}else
+					logger.error("****** ERROR !!! 'application.base.url' is null in property file");
+				
+			} catch (URISyntaxException e) {
+				logger.error("****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpint uri.");
+				ExtentReportTestFactory.getTest().error("There's an issue while creating URIBuilder object. Please verify endpint uri");
+				e.printStackTrace();
+			}
+			
+			for(Map.Entry<String, String> entry : TestExecutionDataHolder.getQueryParamertersMap().entrySet())
+				uriBuilder.setParameter(entry.getKey(), entry.getValue());
+			
+			TestContext.getTestExecutionDataHolder().setTestCaseApplicationUrl(uriBuilder.toString());			
+		}
+		
 		if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
 			ExtentLogger.info(
 					MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
@@ -206,6 +234,9 @@ public class RestApiStepDefinitions {
 		}
 		else
 			logger.info("Warning! You are passing Request Template as Empty.");
+		
+		ExtentLogger.info("REST API request will be sent to <b> Base URL </b> :" + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+		logger.info("REST API request will be sent to Base URL : "	+ TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
 		
 		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
 		TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
@@ -229,10 +260,37 @@ public class RestApiStepDefinitions {
 
 		endPoint = ParameterEvaluator.evaluateEndpointUri(endPoint);
 
-		TestContext.getTestExecutionDataHolder()
-				.setEndPointURL(PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
-						+ "/" + TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
-
+		if(!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
+			logger.info("Query Parameters are : "+TestExecutionDataHolder.getQueryParamertersMap());
+			try {
+				if(null != TestContext.getTestExecutionDataHolder().getRestService()) {
+					uriBuilder = new URIBuilder(PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+							+ "/" + TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
+				}else
+					uriBuilder = new URIBuilder(PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+							+endPoint);
+			} catch (URISyntaxException e) {
+				logger.error("****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpint uri.");
+				ExtentReportTestFactory.getTest().error("There's an issue while creating URIBuilder object. Please verify endpint uri");
+				e.printStackTrace();
+			}
+			
+			for(Map.Entry<String, String> entry : TestExecutionDataHolder.getQueryParamertersMap().entrySet())
+				uriBuilder.setParameter(entry.getKey(), entry.getValue());
+			
+			TestContext.getTestExecutionDataHolder().setEndPointURL(uriBuilder.toString());
+			
+		}else {
+			if(null != TestContext.getTestExecutionDataHolder().getRestService()) {
+				TestContext.getTestExecutionDataHolder()
+					.setEndPointURL(PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+							+ "/" + TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
+			}else
+				TestContext.getTestExecutionDataHolder()
+					.setEndPointURL(PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+						+endPoint);
+		}
+		
 		ExtentLogger.info("REST API request will be sent to <b> End point URL </b> :"
 				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
 		logger.info("REST API request will be sent to End point URL : "
@@ -456,6 +514,22 @@ public class RestApiStepDefinitions {
 		}
 		logger.info("The JSON Data is :" + jsonData);
 		Assert.assertEquals(jsonData.get(node), value);
+	}
+	
+	@When("the user sets the request query parameters from datatable")
+	public void the_user_sets_the_request_query_parameters(io.cucumber.datatable.DataTable dataTable) {
+		List<Map<String,String>> data = dataTable.asMaps(String.class,String.class);
+		
+		for(Map<String, String> map : data) 
+			queryParams.put(map.get("key"), map.get("value"));
+			
+		TestExecutionDataHolder.getQueryParamertersMap().putAll(queryParams);
+	}
+	
+	@When("the user sets the request query parameter {string} as {string}")
+	public void the_user_sets_the_request_query_parameters_as(String strKey, String strValue) {
+		TestExecutionDataHolder.getQueryParamertersMap().put(strKey,strValue);
+		
 	}
 
 }
