@@ -28,6 +28,7 @@ public class TestExecutionDataHolder {
 	private HashMap<String, String> headersMap = new HashMap<String, String>();
 	private static Map<String, String> testSuiteLevelPropertyMap = new HashMap<String, String>();
 	private static ThreadLocal<HashMap<String, String>> queryParamertersMap = ThreadLocal.withInitial(HashMap::new);
+	private ThreadLocal<String> attachmentPath = new ThreadLocal<String>();
 	
 	public HashMap<String, String> getHeadersMap() {
 		return headersMap;
@@ -200,4 +201,13 @@ public class TestExecutionDataHolder {
 	synchronized public static HashMap<String, String> getQueryParamertersMap() {
 		return queryParamertersMap.get();
 	}
+
+	public synchronized void setFileUploadPath(String attachmentPath) {
+		this.attachmentPath.set(attachmentPath); 
+	}
+	
+	public synchronized String getFileUploadPath() {
+		return attachmentPath.get();
+	}
+	
 }

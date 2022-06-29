@@ -241,7 +241,6 @@ Feature: Client Specific Feature
     And the user sets the request query parameter "fname" as "Peter Thomas"  
     And the user sets the request query parameter "email" as "pthomas@abc.com"  
     And the user sets the request query parameter "endDate" as "2022-05-16 21:00:00.000000"
-    #And the user sends the "GET" request to endpoint URI "api/pet"
     And the user sends the "GET" request to base URI
     Then the user verifies status code as "418"
 		
@@ -266,5 +265,20 @@ Feature: Client Specific Feature
     Examples: 
       | SrNo |serviceName | MessageFormat | contentType   									| payloadFile |
       |   11 | api				|	JSON          | application/json;charset=utf-8 	| null        |   
+      
+   @FileUpload
+  Scenario Outline: Add query parameters to the Endpoint URI through DataTable
+    Given Test Case id is "TC_ID_<SrNo>"
+    And the user is verifying "<serviceName>" service
+    When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
+    And the user sets the request header parameter "Authorization" as "system eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE2NTY1NzY0NDAsImVtYWlsIjoiZ2xvYmFscGF5IiwiaXNzIjoiaHR0cHM6Ly9kaW1zLmdsb2JhbHBheS5jb20iLCJhdWQiOiIwZjY2OTg1ZC01M2UyLTQ0MzctYjE3NC00NDNlNjUzMjI5NTcifQ.Fjpl0-NqLKgE-pyIhDidZupoNl8nETm7kaFCcR4EdVE"
+    And the user sets the request body parameter "multipartDoc" as file upload path "C://Users//ashelar//Downloads//tiff.tiff"
+    And the user sends the "POST" request to endpoint URI "/v1/upload-doc/upload"
+    #And the user sends the "POST" request to base URI
+    Then the user verifies status code as "200"
+		
+		Examples: 
+      | SrNo |serviceName | MessageFormat | contentType   									| payloadFile |
+      |   11 | api				|	JSON          | application/json;charset=utf-8 	| null        |       
         
-   
+                            

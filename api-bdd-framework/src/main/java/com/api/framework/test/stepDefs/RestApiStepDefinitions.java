@@ -1,5 +1,6 @@
 package com.api.framework.test.stepDefs;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.Arrays;
@@ -7,12 +8,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.http.HttpEntity;
 import org.apache.http.auth.AuthScope;
 import org.apache.http.auth.NTCredentials;
 import org.apache.http.client.config.AuthSchemes;
 import org.apache.http.client.config.RequestConfig;
 import org.apache.http.client.protocol.HttpClientContext;
 import org.apache.http.client.utils.URIBuilder;
+import org.apache.http.entity.mime.MultipartEntityBuilder;
+import org.apache.http.entity.mime.content.FileBody;
 import org.apache.http.protocol.HttpContext;
 import org.json.JSONObject;
 import org.slf4j.Logger;
@@ -44,6 +48,7 @@ public class RestApiStepDefinitions {
 	private static HttpContext localContext = null;
 	private HashMap<String, String> queryParams = new HashMap<String, String>();
 	private URIBuilder uriBuilder;
+	private HttpEntity entity = null;
 
 	@Given("the user is verifying {string} service")
 	public void the_user_wants_to_verify(String restService) {
@@ -245,7 +250,7 @@ public class RestApiStepDefinitions {
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl(),
-						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext));
+						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity));
 		ExtentLogger.info("Response received from Server : \n");
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
@@ -315,7 +320,7 @@ public class RestApiStepDefinitions {
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getEndPointURL(),
-						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext));
+						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity));
 
 		if (MessageProcessorFactory.getIMessageProcessorTypeInstance() == null) {
 			String messageFormat = RestHttpHandlerObjectFactory.getHttpHandlerInstance()
@@ -531,5 +536,21 @@ public class RestApiStepDefinitions {
 		TestExecutionDataHolder.getQueryParamertersMap().put(strKey,strValue);
 		
 	}
+
+	@When("the user sets the request body parameter {string} as file upload path {string}")
+	public void the_user_sets_the_request_body_parameter_as_file_upload_path(String strMulitpartData, String fileUploadPath) {
+		TestContext.getTestExecutionDataHolder().setFileUploadPath(fileUploadPath);
+		ExtentLogger.info("File to upload is : " + fileUploadPath);
+		logger.info("File to upload is : " + fileUploadPath);
+		
+		File file = new File(TestContext.getTestExecutionDataHolder().getFileUploadPath());
+		FileBody fileBody = new FileBody(file);
+
+        MultipartEntityBuilder builder = MultipartEntityBuilder.create();
+        builder.addPart(strMulitpartData, fileBody);
+        entity = builder.build();
+	
+	}
+	
 
 }
