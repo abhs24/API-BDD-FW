@@ -1,6 +1,8 @@
 package com.api.framework.test.stepDefs;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.Arrays;
@@ -10,6 +12,7 @@ import java.util.Map;
 
 import org.apache.commons.io.FilenameUtils;
 import org.apache.http.HttpEntity;
+import org.apache.http.ParseException;
 import org.apache.http.auth.AuthScope;
 import org.apache.http.auth.NTCredentials;
 import org.apache.http.client.config.AuthSchemes;
@@ -338,6 +341,59 @@ public class RestApiStepDefinitions {
 		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
 	}
 
+	@When("the user sends the {string} request to endpoint URI {string} which download image {string}")
+    public void the_user_sends_the_request_to_endpoint_URI_Which_Download_Image(String restHttpMethod, String endPoint, String fileName) {
+
+        ExtentLogger.info("REST Method being executed :<b>" + restHttpMethod + "</b>");
+        logger.info("REST Method being executed :" + restHttpMethod);
+
+        endPoint = ParameterEvaluator.evaluateEndpointUri(endPoint);
+
+        TestContext.getTestExecutionDataHolder()
+                .setEndPointURL(PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+                        + "/" + TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
+
+        ExtentLogger.info("REST API request will be sent to <b> End point URL </b> :"
+                + TestContext.getTestExecutionDataHolder().getEndPointURL());
+        logger.info("REST API request will be sent to End point URL : "
+                + TestContext.getTestExecutionDataHolder().getEndPointURL());
+
+        if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")) {
+            ExtentLogger.info("Request sent to Server : \n");
+            
+            if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+                ExtentLogger.info(MarkupHelper
+                        .createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
+                logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+            }
+            else
+                logger.info("Warning! You are passing Request Template as Empty.");
+        }
+
+        TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
+        TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
+
+        TestContext.getTestExecutionDataHolder().setTestCaseHttpResponse(
+                RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseAsImageUsingHttpRestMethod(restHttpMethod,
+                        TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
+                        TestContext.getTestExecutionDataHolder().getEndPointURL(),
+                        TestContext.getTestExecutionDataHolder().getHeadersMap(), fileName));
+
+        if (MessageProcessorFactory.getIMessageProcessorTypeInstance() == null) {
+            String messageFormat = RestHttpHandlerObjectFactory.getHttpHandlerInstance()
+                    .getMessageFormatFromHttpResponseContentType(RestHttpResponseHolder.getCloseableHttpResponse());
+            TestContext.getTestExecutionDataHolder().setTestCaseRequestFormat(messageFormat);
+            IMessageProcessor iMessageProcessor = MessageProcessorFactory.getMessageProcessor()
+                    .getMessageProcessorInstance(messageFormat);
+            MessageProcessorFactory.setIMessageProcessorTypeInstance(iMessageProcessor);
+        }
+
+        ExtentLogger.info("Response received from Server : \n");
+        ExtentLogger
+                .info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
+        logger.info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
+    }
+	
 	@When("the user stores response node {string} value in property {string}")
 	public void the_user_stores_response_node_value_in_property(String postProcessNodeXpath,
 			String variableNameToStore) {
@@ -520,6 +576,8 @@ public class RestApiStepDefinitions {
 		}
 		logger.info("The JSON Data is :" + jsonData);
 		Assert.assertEquals(jsonData.get(node), value);
+		File  file = new File(path);
+		file.delete();
 	}
 	
 	@When("the user sets the request query parameters from datatable")
@@ -557,5 +615,4 @@ public class RestApiStepDefinitions {
 	
 	}
 	
-
 }
