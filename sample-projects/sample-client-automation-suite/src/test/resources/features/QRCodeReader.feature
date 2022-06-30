@@ -8,7 +8,7 @@ Feature: Read QR Code
     And the user sets the request header parameter "content-type" as "application/json"
     And the user sends the "POST" request to base URI
     # Let's assume that responses of above api is QR code as a image
-    Then Decode QR code from path "qrcode.jpg" and verifies value of node "scheme" as "Amex" 
+    Then Decode QR code from path "qrcode.jpg" and verifies value of node "scheme" as "Abc" 
     
     @DownloadandReadQRCodeImage
        Scenario Outline:  Verify that response code for successfully fetching the Barcode.
