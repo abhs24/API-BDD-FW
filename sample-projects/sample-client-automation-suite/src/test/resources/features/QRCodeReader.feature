@@ -24,6 +24,6 @@ Feature: Read QR Code
          Then  Decode QR code from path "demo.png" and verifies value of node "scheme" as "Abc"
          
          Examples:
-                |    ID|ServiceName         | Method | StatusCode| EndPoint                                             |Path                                                             |
-                | 1    |barcode-manager     | POST   | 200       | /api/v1/barcodemanager/barcode/file |BarcodeRequest/BarcodeManagerController|
+                |    ID|ServiceName         | Method | StatusCode| EndPoint                            |
+                | 1    |barcode-manager     | POST   | 200       | /api/v1/barcodemanager/barcode/file |
 
