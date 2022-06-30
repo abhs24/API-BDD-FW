@@ -7,6 +7,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 import org.apache.http.Header;
+import org.apache.http.HttpEntity;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpDelete;
 import org.apache.http.client.methods.HttpGet;
@@ -35,7 +36,7 @@ public class RestHttpHandler {
 	 * @param String uri - This is the Service endpoint URI
 	 */
 	public String getHttpResponseUsingHttpRestMethod(String httpRestMethod, String request, String uri,
-			Map<String, String> headerMap, HttpContext localContext) {
+			Map<String, String> headerMap, HttpContext localContext, HttpEntity multipartEntity) {
 
 		if (httpRestMethod.isEmpty())
 			return null;
@@ -46,7 +47,7 @@ public class RestHttpHandler {
 			break;
 
 		case "POST":
-			httpResponseFromServer = sendPostRestApiToServer(request, uri, headerMap, localContext);
+			httpResponseFromServer = sendPostRestApiToServer(request, uri, headerMap, localContext, multipartEntity);
 			break;
 
 		case "PUT":
@@ -122,7 +123,7 @@ public class RestHttpHandler {
 	 * @param String headerMap - This is the map which will contain header parameter and values in key value pairs
 	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
 	 */
-	public String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
+	public String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext, HttpEntity multipartEntity) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPost httpPostRequest = new HttpPost(uri);
@@ -136,7 +137,11 @@ public class RestHttpHandler {
 		}
 		String httpPostResponse = "";
 		StringEntity entity;
+		
 		try {
+			if(null != multipartEntity)
+				httpPostRequest.setEntity(multipartEntity);
+			
 			if (request != null) {
 				entity = new StringEntity(request,StandardCharsets.UTF_8);
 				httpPostRequest.setEntity(entity);

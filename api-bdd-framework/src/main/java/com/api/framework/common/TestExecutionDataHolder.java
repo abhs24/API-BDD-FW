@@ -11,7 +11,7 @@ public class TestExecutionDataHolder {
 	private ThreadLocal<String> testCaseMessageName = new ThreadLocal<String>();
 	private ThreadLocal<String> testCaseTemplateRequest = new ThreadLocal<String>();
 	private String testCaseModifiedRequest;
-	private String testCaseApplicationUrl;
+	private ThreadLocal<String>  testCaseApplicationUrl= new ThreadLocal<String>();
 	private RestHttpResponseHolder testCaseResponseHolderObj;
 	private Map<String, String> testCaseLevelPropertyMap = new HashMap<String, String>();
 	private ThreadLocal<RestHttpResponseHolder> testCaseResponseHolder = new ThreadLocal<RestHttpResponseHolder>();
@@ -24,20 +24,22 @@ public class TestExecutionDataHolder {
 	private ThreadLocal<String> testCaseHeaderValue = new ThreadLocal<String>();
 	private ThreadLocal<String> testCasePreProcessNodeName = new ThreadLocal<String>();
 	private String restService;
-	private String endPointURL;
+	private ThreadLocal<String>  endPointURL= new ThreadLocal<String>();
 	private HashMap<String, String> headersMap = new HashMap<String, String>();
 	private static Map<String, String> testSuiteLevelPropertyMap = new HashMap<String, String>();
-
+	private static ThreadLocal<HashMap<String, String>> queryParamertersMap = ThreadLocal.withInitial(HashMap::new);
+	private ThreadLocal<String> attachmentPath = new ThreadLocal<String>();
+	
 	public HashMap<String, String> getHeadersMap() {
 		return headersMap;
 	}
 
 	public String getEndPointURL() {
-		return endPointURL;
+		return endPointURL.get();
 	}
 
 	public void setEndPointURL(String endPointURL) {
-		this.endPointURL = endPointURL;
+		this.endPointURL.set(endPointURL); 
 	}
 
 	public String getRestService() {
@@ -65,7 +67,7 @@ public class TestExecutionDataHolder {
 	}
 
 	public String getTestCaseApplicationUrl() {
-		return testCaseApplicationUrl;
+		return testCaseApplicationUrl.get();
 	}
 
 	public RestHttpResponseHolder getTestCaseResponseHolderObj() {
@@ -137,7 +139,7 @@ public class TestExecutionDataHolder {
 	}
 
 	public void setTestCaseApplicationUrl(String testCaseApplicationUrl) {
-		this.testCaseApplicationUrl = testCaseApplicationUrl;
+		this.testCaseApplicationUrl.set(testCaseApplicationUrl); 
 	}
 
 	public void setTestCaseResponseHolderObj(RestHttpResponseHolder testCaseResponseHolderObj) {
@@ -195,4 +197,17 @@ public class TestExecutionDataHolder {
 	public void setTestSuiteLevelPropertyMap(Map<String, String> testSuiteLevelPropertyMap) {
 		TestExecutionDataHolder.testSuiteLevelPropertyMap = testSuiteLevelPropertyMap;
 	}
+	
+	synchronized public static HashMap<String, String> getQueryParamertersMap() {
+		return queryParamertersMap.get();
+	}
+
+	public synchronized void setFileUploadPath(String attachmentPath) {
+		this.attachmentPath.set(attachmentPath); 
+	}
+	
+	public synchronized String getFileUploadPath() {
+		return attachmentPath.get();
+	}
+	
 }
