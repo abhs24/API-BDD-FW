@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.commons.io.FilenameUtils;
 import org.apache.http.HttpEntity;
 import org.apache.http.auth.AuthScope;
 import org.apache.http.auth.NTCredentials;
@@ -218,11 +219,11 @@ public class RestApiStepDefinitions {
 				if(null != TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl()) {
 					uriBuilder = new URIBuilder(TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
 				}else
-					logger.error("****** ERROR !!! 'application.base.url' is null in property file");
+					logger.error("****** ERROR !!! 'application.base.url' is 'null' or not defined in environment specific property file");
 				
 			} catch (URISyntaxException e) {
-				logger.error("****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpint uri.");
-				ExtentReportTestFactory.getTest().error("There's an issue while creating URIBuilder object. Please verify endpint uri");
+				logger.error("****** ERROR !!! There's an issue while creating URIBuilder object. Please verify base uri in property file.");
+				ExtentReportTestFactory.getTest().error("There's an issue while creating URIBuilder object. Please verify base uri in property file.");
 				e.printStackTrace();
 			}
 			
@@ -275,8 +276,8 @@ public class RestApiStepDefinitions {
 					uriBuilder = new URIBuilder(PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
 							+endPoint);
 			} catch (URISyntaxException e) {
-				logger.error("****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpint uri.");
-				ExtentReportTestFactory.getTest().error("There's an issue while creating URIBuilder object. Please verify endpint uri");
+				logger.error("****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpoint uri.");
+				ExtentReportTestFactory.getTest().error("There's an issue while creating URIBuilder object. Please verify endpoint uri.");
 				e.printStackTrace();
 			}
 			
@@ -539,9 +540,13 @@ public class RestApiStepDefinitions {
 
 	@When("the user sets the request body parameter {string} as file upload path {string}")
 	public void the_user_sets_the_request_body_parameter_as_file_upload_path(String strMulitpartData, String fileUploadPath) {
-		TestContext.getTestExecutionDataHolder().setFileUploadPath(fileUploadPath);
-		ExtentLogger.info("File to upload is : " + fileUploadPath);
-		logger.info("File to upload is : " + fileUploadPath);
+		String resultFolderPath = System.getProperty("user.dir")+fileUploadPath;
+		String separator = System.getProperty("file.separator");
+		String path = resultFolderPath.replace("/", separator);
+		
+		TestContext.getTestExecutionDataHolder().setFileUploadPath(path);
+		ExtentLogger.info("File to upload is : " + path);
+		logger.info("File to upload is : " + path);
 		
 		File file = new File(TestContext.getTestExecutionDataHolder().getFileUploadPath());
 		FileBody fileBody = new FileBody(file);
