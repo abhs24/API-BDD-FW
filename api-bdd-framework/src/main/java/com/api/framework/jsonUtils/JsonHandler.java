@@ -3,6 +3,7 @@ package com.api.framework.jsonUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.commons.validator.routines.RegexValidator;
 import org.slf4j.Logger;
@@ -10,8 +11,11 @@ import org.slf4j.LoggerFactory;
 
 import com.api.framework.reporting.ExtentLogger;
 import com.fasterxml.jackson.core.JsonPointer;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
@@ -421,4 +425,38 @@ public class JsonHandler {
 		return 0;
 
 	}
+	
+	/**
+	 * Method to store inputJson (jsonResponse in most cases) to the map containing unique keys with prefix
+	 * @param inputJson - json response
+	 * @param map - testCaseResponseMap
+	 * @return map - testCaseResponseMap with response content 
+	 * @throws JsonMappingException
+	 * @throws JsonProcessingException
+	 */
+	public static Map<String, String> storeJsonInMap(String inputJson, Map<String, String> map) throws JsonMappingException, JsonProcessingException {
+		ObjectMapper mapper = new ObjectMapper();
+		JsonNode node = mapper.readTree(inputJson);
+		return processJson("", node, map);
+	}
+	
+	private static Map<String, String> processJson(String prefix, JsonNode currentNode, Map<String, String> map) {
+		if (currentNode.isArray()) {
+			ArrayNode arrayNode = (ArrayNode) currentNode;
+			Iterator<JsonNode> node = arrayNode.elements();
+			int index = 1;
+			while (node.hasNext()) {
+				processJson(!prefix.isEmpty() ? prefix + "-" + index : String.valueOf(index), node.next(), map);
+				index += 1;
+			}
+		} else if (currentNode.isObject()) {
+			currentNode.fields().forEachRemaining(entry -> processJson(
+					!prefix.isEmpty() ? prefix + "-" + entry.getKey() : entry.getKey(), entry.getValue(), map));
+		} else {
+			map.put(prefix, currentNode.asText());
+		}
+
+		return map;
+	}	
+	
 }
