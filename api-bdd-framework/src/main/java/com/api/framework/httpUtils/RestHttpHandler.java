@@ -130,8 +130,8 @@ public class RestHttpHandler {
 		if (headerMap.isEmpty()) {
 			httpPostRequest.setHeader("content-type", "application/json");
 		} else {
-			for (String hederKey : headerMap.keySet())
-				httpPostRequest.setHeader(hederKey, headerMap.get(hederKey));
+			for (String headerKey : headerMap.keySet())
+				httpPostRequest.setHeader(headerKey, headerMap.get(headerKey));
 		}
 		String httpPostResponse = "";
 		StringEntity entity;
@@ -159,7 +159,6 @@ public class RestHttpHandler {
 			is.close();
 			fos.close();
 		} catch (UnsupportedOperationException | IOException e1) {
-			// TODO Auto-generated catch block
 			e1.printStackTrace();
 		}
 

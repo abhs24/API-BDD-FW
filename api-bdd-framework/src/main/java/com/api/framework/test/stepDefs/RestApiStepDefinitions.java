@@ -349,9 +349,13 @@ public class RestApiStepDefinitions {
 
         endPoint = ParameterEvaluator.evaluateEndpointUri(endPoint);
 
+        if(null !=  TestContext.getTestExecutionDataHolder().getRestService()) {
         TestContext.getTestExecutionDataHolder()
                 .setEndPointURL(PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
                         + "/" + TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
+        }
+        else
+            logger.error("You are passing null service. Please provide a value.");
 
         ExtentLogger.info("REST API request will be sent to <b> End point URL </b> :"
                 + TestContext.getTestExecutionDataHolder().getEndPointURL());
