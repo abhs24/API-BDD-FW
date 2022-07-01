@@ -1,7 +1,10 @@
 package com.api.framework.httpUtils;
 
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
@@ -78,6 +81,90 @@ public class RestHttpHandler {
 		return httpResponseFromServer;
 
 	}
+	
+
+	/**
+	 * This method will execute the request REST Http method And will download image
+	 * Response received from Server
+	 * 
+	 * @param String httpRestMethod - REST HTTP Method to be executed
+	 * @param String request - Request template to be sent to server
+	 * @param String uri - This is the Service endpoint URI
+	 * @param String fileName - This is the fileName with which you want to download the file
+	 */
+	public String getHttpResponseAsImageUsingHttpRestMethod(String httpRestMethod, String request, String uri,
+			Map<String, String> headerMap, String fileName) {
+
+		if (httpRestMethod.isEmpty())
+			return null;
+		String httpResponseFromServer = "";
+		switch (httpRestMethod) {
+
+		case "POST":
+			httpResponseFromServer = sendPostRestApiToServerAndDownloadImage(request, uri, headerMap, fileName);
+			break;
+
+		}
+		return httpResponseFromServer;
+
+	}
+	
+	
+	/**
+	 * This method will execute POST REST Http Method
+	 * 
+	 * @param String request - This is the Request template which will be sent to
+	 *               server
+	 * @param String uri - This is the Service endpoint URI
+	 * @param String headerMap - This is the map which will contain header parameter
+	 *               and values in key value pairs
+	 * @param String fileName - fileName           
+	 */
+	public String sendPostRestApiToServerAndDownloadImage(String request, String uri, Map<String, String> headerMap,
+			String fileName) {
+		String user = System.getProperty("user.name");
+		CloseableHttpClient httpClient = HttpClients.createDefault();
+		HttpPost httpPostRequest = new HttpPost(uri);
+		CloseableHttpResponse closeableHttpResponse;
+		int statusCode = 0;
+		if (headerMap.isEmpty()) {
+			httpPostRequest.setHeader("content-type", "application/json");
+		} else {
+			for (String headerKey : headerMap.keySet())
+				httpPostRequest.setHeader(headerKey, headerMap.get(headerKey));
+		}
+		String httpPostResponse = "";
+		StringEntity entity;
+
+		try {
+			if (request != null) {
+				entity = new StringEntity(request, StandardCharsets.UTF_8);
+				httpPostRequest.setEntity(entity);
+			}
+			closeableHttpResponse = httpClient.execute(httpPostRequest);
+			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
+			RestHttpResponseHolder.setStatusCode(statusCode);
+			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
+
+			HttpEntity responseEntity = closeableHttpResponse.getEntity();
+			InputStream is = responseEntity.getContent();
+
+			FileOutputStream fos = new FileOutputStream(new File(fileName));
+
+			int inByte;
+			while ((inByte = is.read()) != -1) {
+				fos.write(inByte);
+			}
+
+			is.close();
+			fos.close();
+		} catch (UnsupportedOperationException | IOException e1) {
+			e1.printStackTrace();
+		}
+
+		return httpPostResponse;
+	}
+
 	
 	/**
 	 * This method will execute GET Rest Http Method
