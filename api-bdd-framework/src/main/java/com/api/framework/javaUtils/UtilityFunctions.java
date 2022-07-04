@@ -150,7 +150,6 @@ public class UtilityFunctions {
 		try {
 			Thread.sleep(seconds * 1000);
 		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
@@ -280,9 +279,8 @@ public class UtilityFunctions {
 	/**
 	 * This method will fetch cucumber tags to be executed from testNG.xml file and
 	 * run-config.properties files
-	 * 
-	 * @param tagsToExecuteFromTestNG
-	 * @return
+	 * @param tagsToExecuteFromTestNG as String
+	 * @return tagsToBeExecuted as String
 	 */
 	public static String fetchTagsToBeExecuted(String tagsToExecuteFromTestNG) {
 
@@ -325,9 +323,8 @@ public class UtilityFunctions {
 
 	/**
 	 * This method will return the value of the property passed in propertyName
-	 * 
-	 * @param propertyName
-	 * @return propertyValue
+	 * @param propertyName as String
+	 * @return propertyValue as String
 	 */
 	public static String getPropertyValue(String propertyName) {
 		String propertyValue = null;
@@ -357,8 +354,8 @@ public class UtilityFunctions {
 	 * used in this Generex. For details, refer:
 	 * http://javadox.com/com.github.mifmif/generex/0.0.3/com/mifmif/common/regex/Generex.html
 	 * 
-	 * @param parameter
-	 * @return
+	 * @param parameter as String
+	 * @return generex - Randomly generated regex
 	 */
 	public static String generateRandomStringFromRegex(String parameter) {
 		String expression = parameter.replaceAll("REGEX_", "").replaceAll("<<<", "").replaceAll(">>>", "");

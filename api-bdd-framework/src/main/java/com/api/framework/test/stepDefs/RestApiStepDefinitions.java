@@ -85,8 +85,8 @@ public class RestApiStepDefinitions {
 	/**
 	 * Step Definition for using qTest Integration Capability of framework
 	 * 
-	 * @param testId
-	 * @param ModuleName
+	 * @param testId - Test Case Id as in the qTest
+	 * @param moduleName - Name of the module where results can be stored
 	 */
 	@Given("user execute testcase Id {string} and module {string}")
 	public void user_execute_testcase_Id_and_module(String testId, String moduleName) {

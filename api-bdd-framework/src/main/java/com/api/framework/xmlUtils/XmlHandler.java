@@ -50,8 +50,9 @@ public class XmlHandler {
 	}
 
 	/**
-	 * @param filename
-	 * @return
+	 * This method will parse XML file at specific location
+	 * @param templatePath - Path of the file along with name
+	 * @return templatePath - Parsed XML
 	 */
 	public static String parseXmlFile(String templatePath) {
 
@@ -146,9 +147,10 @@ public class XmlHandler {
 	}
 
 	/**
-	 * @param doc
-	 * @param xpathOfNode
-	 * @param newValue
+	 * This method will update the XMl node value
+	 * @param doc - XML document as instance of Document
+	 * @param xpathOfNode - xpath of node as String
+	 * @param newValue - Node value to be updated as String
 	 */
 	public static void updateNodeValue(Document doc, String xpathOfNode, String newValue) {
 
@@ -173,8 +175,8 @@ public class XmlHandler {
 	/**
 	 * This method will delete the node
 	 * 
-	 * @param doc
-	 * @param xpathOfNode
+	 * @param doc - XML document as instance of Document
+	 * @param xpathOfNode - xpath of node to be deleted as String
 	 */
 	public static void deleteNode(Document doc, String xpathOfNode) {
 		try {
@@ -192,10 +194,9 @@ public class XmlHandler {
 	 * This method will add child node to given reference node. This should be used
 	 * only if there is no child node
 	 * 
-	 * @param doc
-	 * @param nodeName
-	 * @param nodeValue
-	 * @param xpathOfReferenceNode
+	 * @param doc - XML document as instance of Document
+	 * @param nodeName - Name of the child node
+	 * @param xpathOfReferenceNode - xpath of node to which child node has to be added
 	 */
 	public static void addChildNode(Document doc, String nodeName, String xpathOfReferenceNode) {
 		try {
@@ -213,10 +214,9 @@ public class XmlHandler {
 	/**
 	 * This method will add preceding sibling node to the given reference node
 	 * 
-	 * @param doc
-	 * @param nodeName
-	 * @param nodeValue
-	 * @param xpathOfReferenceNode
+	 * @param doc - XML document as instance of Document
+	 * @param nodeName - Name of the sibling node
+	 * @param xpathOfReferenceNode - xpath of node to which sibling node has to be added
 	 */
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public static void addNodeBeforeReferenceNode(Document doc, String nodeName, String xpathOfReferenceNode) {
@@ -247,9 +247,9 @@ public class XmlHandler {
 	/**
 	 * This method will add following sibling node to the given reference node
 	 * 
-	 * @param doc
-	 * @param nodeName
-	 * @param xpathOfReferenceNode
+	 * @param doc - XML document as instance of Document
+	 * @param nodeName - Name of the sibling node
+	 * @param xpathOfReferenceNode - xpath of node to which sibling node has to be added
 	 */
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public static void addNodeAfterReferenceNode(Document doc, String nodeName, String xpathOfReferenceNode) {
@@ -356,8 +356,8 @@ public class XmlHandler {
 	/**
 	 * This method will print the logger based on the result
 	 * 
-	 * @param result
-	 * @param message
+	 * @param result as Boolean
+	 * @param message as String
 	 */
 	private static void loggerPrinter(Boolean result, String message) {
 
@@ -372,9 +372,9 @@ public class XmlHandler {
 	
 	/**
 	 * This method will return the list of nodes matching with the given x-path
-	 * @param doc
-	 * @param xpathOfNode
-	 * @return
+	 * @param doc - XML document
+	 * @param xpathOfNode xpath for match
+	 * @return list of nodes
 	 */
 	public static List<Node> getListOfMatchingXmlNodes(Document doc, String xpathOfNode) {
 		return doc.selectNodes(xpathOfNode);
@@ -387,10 +387,9 @@ public class XmlHandler {
 	 * Usage : Upon adding child xml, if you're getting blank name space e.g. xmlns="" try to 
 	 * add parents or roots name space to you child xml. This will eliminate inserting blank name spaces
 	 * 
-	 * @param doc
-	 * @param nodeName
-	 * @param nodeValue
-	 * @param xpathOfReferenceNode
+	 * @param doc - Instance of XML Document 
+	 * @param xmlToBeAdded - Child XML to be added
+	 * @param xpathOfReferenceNode - xpath of node to which child xml has to be added
 	 */
 	public static void addChildxml(Document doc, String xmlToBeAdded, String xpathOfReferenceNode) {
 		try {
@@ -412,8 +411,8 @@ public class XmlHandler {
 	
 	/**
 	 * This method will parse local xml string and return the xml doc for further processing
-	 * @param xmlMessage
-	 * @return
+	 * @param xmlMessage - XML message to be parsed into document
+	 * @return xmlDocument - Output XML document
 	 */
 	public static synchronized Document parseXmlInStringFormat(String xmlMessage) {
 		Document xmlDocument = null;
@@ -431,9 +430,9 @@ public class XmlHandler {
 	
 	/**
 	 * This method will return true if the xpath is present in the xml else false
-	 * @param xmlString
-	 * @param xpathOfNode
-	 * @return
+	 * @param doc - Instance of XML document
+	 * @param xpathOfNode - Xpath of node to be checked for presence
+	 * @return flag - Return True if node is present otherwise False
 	 */
 	public static boolean checkPresenceOfXmlNode(Document doc, String xpathOfNode) {
 		Boolean flag = false;

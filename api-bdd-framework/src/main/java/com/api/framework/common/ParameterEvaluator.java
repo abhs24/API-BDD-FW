@@ -27,9 +27,8 @@ public class ParameterEvaluator {
 
 	/**
 	 * This method will evaluate the parameter as per given keyword
-	 * 
-	 * @param parameter
-	 * @return
+	 * @param parameter as String
+	 * @return evaluated parameter as String
 	 */
 	public static synchronized String evaluateParameter(String parameter) {
 		return getEvaluatedParameter(getOperationToBePerformed(parameter), parameter);
@@ -95,8 +94,8 @@ public class ParameterEvaluator {
 	 * This method will evaluate the parameter as per given keyword and set the
 	 * outcome value in the given property at test suite level
 	 * 
-	 * @param parameter
-	 * @param propertyName
+	 * @param parameter as String
+	 * @param propertyName as String
 	 */
 	public static synchronized void setTestSuiteLevelProperty(String parameter, String propertyName) {
 		try {
@@ -114,8 +113,8 @@ public class ParameterEvaluator {
 	 * This method will evaluate the parameter as per given keyword and set the
 	 * outcome value in the given property at test case level
 	 * 
-	 * @param parameter
-	 * @param propertyName
+	 * @param parameter as String
+	 * @param propertyName as String
 	 */
 	public static synchronized void setTestCaseLevelProperty(String parameter, String propertyName) {
 		try {
@@ -132,8 +131,8 @@ public class ParameterEvaluator {
 	/**
 	 * This method will evaluate the end point URI for parameters
 	 * 
-	 * @param endPoint
-	 * @return
+	 * @param endPoint as String
+	 * @return endPoint after evaluation
 	 */
 	public static String evaluateEndpointUri(String endPoint) {
 		if (null != endPoint && endPoint.contains("<<<")) {
