@@ -278,9 +278,9 @@ public class UtilityFunctions {
 
 	/**
 	 * This method will fetch cucumber tags to be executed from testNG.xml file and
-	 * run-config.properties files
-	 * @param tagsToExecuteFromTestNG as String
-	 * @return tagsToBeExecuted as String
+	 * run-config.properties files and return logical combination of them
+	 * @param tagsToExecuteFromTestNG - Tags mentioned in testng.xml file
+	 * @return tagsToBeExecuted as String - Logical combination of tags in testng.xml and run-config.properties
 	 */
 	public static String fetchTagsToBeExecuted(String tagsToExecuteFromTestNG) {
 
@@ -322,7 +322,7 @@ public class UtilityFunctions {
 	}
 
 	/**
-	 * This method will return the value of the property passed in propertyName
+	 * This method will return the value of the property passed as propertyName
 	 * @param propertyName as String
 	 * @return propertyValue as String
 	 */

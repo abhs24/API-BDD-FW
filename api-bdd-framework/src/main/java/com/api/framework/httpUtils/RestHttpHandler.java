@@ -31,13 +31,13 @@ import com.api.framework.javaUtils.TestContext;
 public class RestHttpHandler {
 
 	/**
-	 * This method will execute the request REST Http method And will return Response received from Server
+	 * This method will execute the request REST Http method and will return Response received from Server
 	 * @param httpRestMethod - REST HTTP Method to be executed
 	 * @param request - Request template to be sent to server
 	 * @param uri - Service endpoint URI
-	 * @param headerMap - headerMap contains header keys and values
-	 * @param localContext - local context in case NTLM authentication is used else null
-	 * @param multipartEntity - entity for file upload
+	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param localContext - HttpContext to execute ntlm authentication api else null
+	 * @param multipartEntity - HttpEntity for file upload
 	 * @return httpResponseFromServer as String
 	 */
 	public String getHttpResponseUsingHttpRestMethod(String httpRestMethod, String request, String uri,
@@ -90,8 +90,8 @@ public class RestHttpHandler {
 	 * @param httpRestMethod - REST HTTP Method to be executed
 	 * @param request - Request template to be sent to server
 	 * @param uri - Service endpoint or base URI
-	 * @param headerMap - headerMap
-	 * @param fileName - fileName with which you want to download the file
+	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param fileName - Name of with which you want to download the file
 	 * @return httpResponseFromServer as String
 	 */
 	public String getHttpResponseAsImageUsingHttpRestMethod(String httpRestMethod, String request, String uri,
@@ -161,8 +161,8 @@ public class RestHttpHandler {
 	/**
 	 * This method will execute GET Rest Http Method
 	 * @param uri - Service endpoint URI
-	 * @param headerMap - headerMap
-	 * @param localContext - local context in case NTLM authentication is used else null
+	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param localContext - HttpContext to execute ntlm authentication api else null
 	 * @return httpGetResponse as String
 	 */
 	public String sendGetRestApiToServer(String uri,Map<String, String> headerMap, HttpContext localContext) {
@@ -200,7 +200,7 @@ public class RestHttpHandler {
 	 * @param request - Request template to be sent to server
 	 * @param uri - Service endpoint URI
 	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
-	 * @param localContext - This will have additional param in case of NTLM authentication else null
+	 * @param localContext - HttpContext in case of NTLM authentication else null
 	 * @param multipartEntity - Entity for file upload
 	 * @return httpPostResponse as String
 	 */
@@ -251,7 +251,7 @@ public class RestHttpHandler {
 	 * @param request - Request template to be sent to server
 	 * @param uri - Service endpoint URI
 	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
-	 * @param localContext - This is to execute ntlm authentication api else null
+	 * @param localContext - HttpContext to execute ntlm authentication api else null
 	 * @return httpPutResponse as String
 	 */
 	public String sendPutRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
@@ -294,7 +294,7 @@ public class RestHttpHandler {
 	 * This method will execute DELETE REST Http Method
 	 * @param uri - This is the Service endpoint URI
 	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
-	 * @param localContext - This is use to execute ntlm authentication api
+	 * @param localContext - HttpContext to execute ntlm authentication api
 	 * @return httpDeleteResponse as String
 	 */
 	public String sendDeleteRestApiToServer(String uri,Map<String, String> headerMap, HttpContext localContext) {
@@ -332,7 +332,7 @@ public class RestHttpHandler {
 	/**
 	 * This method will execute OPTIONS REST Http Method
 	 * @param uri - This is the Service endpoint URI
-	 * @param localContext - This is use to execute ntlm authentication api
+	 * @param localContext - HttpContext to execute ntlm authentication api else null
 	 * @return httpOptionsResponse as String
 	 */
 	public String sendOptionsRestApiToServer(String uri, HttpContext localContext) {
@@ -364,7 +364,7 @@ public class RestHttpHandler {
 	/**
 	 * This method will execute HEAD REST Http Method
 	 * @param uri - This is the Service endpoint URI
-	 * @param localContext - This is use to execute ntlm authentication api
+	 * @param localContext - HttpContext to execute ntlm authentication api
 	 * @return httpHeadResponse as String
 	 */
 	public String sendHeadRestApiToServer(String uri, HttpContext localContext) {
@@ -397,7 +397,7 @@ public class RestHttpHandler {
 	 * @param request - Request template to be sent to server
 	 * @param uri - This is the Service endpoint URI
 	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
-	 * @param localContext - This is use to execute ntlm authentication api
+	 * @param localContext - HttpContext to execute ntlm authentication api
 	 * @return httpPatchResponse as String
 	 */
 	public String sendPatchRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
@@ -439,7 +439,7 @@ public class RestHttpHandler {
 	/**
 	 * This method will execute TRACE REST Http Method
 	 * @param uri - This is the Service endpoint URI
-	 * @param localContext - This is use to execute ntlm authentication api
+	 * @param localContext - HttpContext to execute ntlm authentication api
 	 * @return httpPatchResponse as String
 	 */
 	public String sendTraceRestApiToServer(String uri, HttpContext localContext) {
