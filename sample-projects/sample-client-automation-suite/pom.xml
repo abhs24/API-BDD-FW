@@ -15,7 +15,7 @@
 		<dependency>
 			<groupId>com.openframework.tsys</groupId>
 			<artifactId>api-bdd-framework</artifactId>
-			<version>5.1.0</version>
+			<version>6.0.0</version>
 		</dependency>
 		<dependency>
 			<groupId>mysql</groupId>
