@@ -1,13 +1,26 @@
 package com.api.framework.test.stepDefs;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
+import org.apache.commons.io.FilenameUtils;
+import org.apache.http.HttpEntity;
+import org.apache.http.ParseException;
 import org.apache.http.auth.AuthScope;
 import org.apache.http.auth.NTCredentials;
 import org.apache.http.client.config.AuthSchemes;
 import org.apache.http.client.config.RequestConfig;
 import org.apache.http.client.protocol.HttpClientContext;
+import org.apache.http.client.utils.URIBuilder;
+import org.apache.http.entity.mime.MultipartEntityBuilder;
+import org.apache.http.entity.mime.content.FileBody;
 import org.apache.http.protocol.HttpContext;
 import org.json.JSONObject;
 import org.slf4j.Logger;
@@ -17,10 +30,12 @@ import org.testng.Assert;
 import com.api.framework.common.ParameterEvaluator;
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.common.QRCodeReader;
+import com.api.framework.common.TestExecutionDataHolder;
 import com.api.framework.httpUtils.RestHttpHandlerObjectFactory;
 import com.api.framework.httpUtils.RestHttpResponseHolder;
 import com.api.framework.javaUtils.TestContext;
 import com.api.framework.javaUtils.UtilityFunctions;
+import com.api.framework.jsonUtils.JsonHandler;
 import com.api.framework.message.processor.IMessageProcessor;
 import com.api.framework.message.processor.MessageProcessorFactory;
 import com.api.framework.reporting.ExtentLogger;
@@ -36,6 +51,9 @@ public class RestApiStepDefinitions {
 
 	private static final Logger logger = LoggerFactory.getLogger(RestApiStepDefinitions.class);
 	private static HttpContext localContext = null;
+	private HashMap<String, String> queryParams = new HashMap<String, String>();
+	private URIBuilder uriBuilder;
+	private HttpEntity entity = null;
 
 	@Given("the user is verifying {string} service")
 	public void the_user_wants_to_verify(String restService) {
@@ -67,8 +85,8 @@ public class RestApiStepDefinitions {
 	/**
 	 * Step Definition for using qTest Integration Capability of framework
 	 * 
-	 * @param testId
-	 * @param ModuleName
+	 * @param testId - Test Case Id as in the qTest
+	 * @param moduleName - Name of the module where results can be stored
 	 */
 	@Given("user execute testcase Id {string} and module {string}")
 	public void user_execute_testcase_Id_and_module(String testId, String moduleName) {
@@ -98,7 +116,8 @@ public class RestApiStepDefinitions {
 	}
 
 	@Given("user execute testcase Id {string} and module {string} and sets attachment path as {string}")
-	public void user_execute_testcase_Id_and_module_and_sets_attachment_path(String testId, String moduleName, String attachmentPath) {
+	public void user_execute_testcase_Id_and_module_and_sets_attachment_path(String testId, String moduleName,
+			String attachmentPath) {
 		testId = ParameterEvaluator.evaluateParameter(testId);
 		moduleName = ParameterEvaluator.evaluateParameter(moduleName);
 		TestContext.getQTestDataHolder().setTestIdAndModuleName(testId, moduleName);
@@ -123,22 +142,23 @@ public class RestApiStepDefinitions {
 		logger.info("Application URL is : " + TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
 
 	}
+
 	@When("the user gets {string} request template having name as {string}")
 	public void the_user_gets_request_template_having_name_as(String messageFormat, String requestTemplateName) {
 
-		requestTemplateName = ParameterEvaluator.evaluateParameter(requestTemplateName);
+		requestTemplateName = ParameterEvaluator.evaluateEndpointUri(requestTemplateName);
 		TestContext.setRestApiStepDefinitionsInstance(this);
 
 		TestContext.getTestExecutionDataHolder().setTestCaseRequestFormat(messageFormat);
 		IMessageProcessor iMessageProcessor = MessageProcessorFactory.getMessageProcessor()
 				.getMessageProcessorInstance(messageFormat);
 		MessageProcessorFactory.setIMessageProcessorTypeInstance(iMessageProcessor);
-		
-		if(!requestTemplateName.trim().equalsIgnoreCase("null")) 
+
+		if (!requestTemplateName.trim().equalsIgnoreCase("null"))
 			TestContext.getTestExecutionDataHolder()
-				.setTestCaseTemplateRequest(UtilityFunctions.getTemplateRequestFromReqPath(requestTemplateName,
-						TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat(),
-						TestContext.getTestExecutionDataHolder().getTestCaseMessageName()));
+					.setTestCaseTemplateRequest(UtilityFunctions.getTemplateRequestFromReqPath(requestTemplateName,
+							TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat(),
+							TestContext.getTestExecutionDataHolder().getTestCaseMessageName()));
 		else
 			logger.info("Warning! You are passing Request Template as Empty.");
 	}
@@ -185,7 +205,8 @@ public class RestApiStepDefinitions {
 		String password = PropertyHolder.testSuiteConfigurationsProperties.getProperty("NTLM_Password");
 		String host = PropertyHolder.testSuiteConfigurationsProperties.getProperty("NTLM_Host");
 		String domain = PropertyHolder.testSuiteConfigurationsProperties.getProperty("NTLM_Domain");
-		TestContext.getCredsProvider().setCredentials(AuthScope.ANY, new NTCredentials(username, password, host, domain));
+		TestContext.getCredsProvider().setCredentials(AuthScope.ANY,
+				new NTCredentials(username, password, host, domain));
 		RequestConfig.custom().setTargetPreferredAuthSchemes(Arrays.asList(AuthSchemes.NTLM)).build();
 		((HttpClientContext) localContext).setCredentialsProvider(TestContext.getCredsProvider());
 		TestContext.setCredsProvider(TestContext.getCredsProvider());
@@ -198,15 +219,42 @@ public class RestApiStepDefinitions {
 		logger.info("REST Method being executed :" + restHttpMethod);
 
 		ExtentLogger.info("Request sent to Server : \n");
-		
-		if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
-			ExtentLogger.info(
-					MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
-			logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+
+		if (!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
+			logger.info("Query Parameters are : " + TestExecutionDataHolder.getQueryParamertersMap());
+			try {
+				if (null != TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl()) {
+					uriBuilder = new URIBuilder(TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+				} else
+					logger.error(
+							"****** ERROR !!! 'application.base.url' is 'null' or not defined in environment specific property file");
+
+			} catch (URISyntaxException e) {
+				logger.error(
+						"****** ERROR !!! There's an issue while creating URIBuilder object. Please verify base uri in property file.");
+				ExtentReportTestFactory.getTest().error(
+						"There's an issue while creating URIBuilder object. Please verify base uri in property file.");
+				e.printStackTrace();
+			}
+
+			for (Map.Entry<String, String> entry : TestExecutionDataHolder.getQueryParamertersMap().entrySet())
+				uriBuilder.setParameter(entry.getKey(), entry.getValue());
+
+			TestContext.getTestExecutionDataHolder().setTestCaseApplicationUrl(uriBuilder.toString());
 		}
-		else
+
+		if (null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+			ExtentLogger.info(MarkupHelper
+					.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
+			logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+		} else
 			logger.info("Warning! You are passing Request Template as Empty.");
-		
+
+		ExtentLogger.info("REST API request will be sent to <b> Base URL </b> :"
+				+ TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+		logger.info("REST API request will be sent to Base URL : "
+				+ TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
+
 		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
 		TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
 
@@ -214,7 +262,19 @@ public class RestApiStepDefinitions {
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl(),
-						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext));
+						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity));
+
+		/******* Code block for handling Complex Json, where response is stored in a TestCaseResponseMap ******/
+		String messageFormat = TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat();
+		if (messageFormat.equalsIgnoreCase("JSON")) {
+			try {
+				JsonHandler.storeJsonInMap(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
+						TestExecutionDataHolder.getTestCaseResponseMap());
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+
 		ExtentLogger.info("Response received from Server : \n");
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
@@ -229,9 +289,40 @@ public class RestApiStepDefinitions {
 
 		endPoint = ParameterEvaluator.evaluateEndpointUri(endPoint);
 
-		TestContext.getTestExecutionDataHolder()
-				.setEndPointURL(PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
-						+ "/" + TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
+		if (!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
+			logger.info("Query Parameters are : " + TestExecutionDataHolder.getQueryParamertersMap());
+			try {
+				if (null != TestContext.getTestExecutionDataHolder().getRestService()) {
+					uriBuilder = new URIBuilder(
+							PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+									+ "/" + TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
+				} else
+					uriBuilder = new URIBuilder(
+							PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+									+ endPoint);
+			} catch (URISyntaxException e) {
+				logger.error(
+						"****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpoint uri.");
+				ExtentReportTestFactory.getTest()
+						.error("There's an issue while creating URIBuilder object. Please verify endpoint uri.");
+				e.printStackTrace();
+			}
+
+			for (Map.Entry<String, String> entry : TestExecutionDataHolder.getQueryParamertersMap().entrySet())
+				uriBuilder.setParameter(entry.getKey(), entry.getValue());
+
+			TestContext.getTestExecutionDataHolder().setEndPointURL(uriBuilder.toString());
+
+		} else {
+			if (null != TestContext.getTestExecutionDataHolder().getRestService()) {
+				TestContext.getTestExecutionDataHolder().setEndPointURL(
+						PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri") + "/"
+								+ TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
+			} else
+				TestContext.getTestExecutionDataHolder().setEndPointURL(
+						PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+								+ endPoint);
+		}
 
 		ExtentLogger.info("REST API request will be sent to <b> End point URL </b> :"
 				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
@@ -240,13 +331,12 @@ public class RestApiStepDefinitions {
 
 		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")) {
 			ExtentLogger.info("Request sent to Server : \n");
-			
-			if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+
+			if (null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
 				ExtentLogger.info(MarkupHelper
 						.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
 				logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
-			}
-			else
+			} else
 				logger.info("Warning! You are passing Request Template as Empty.");
 		}
 
@@ -257,7 +347,77 @@ public class RestApiStepDefinitions {
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getEndPointURL(),
-						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext));
+						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity));
+
+		if (MessageProcessorFactory.getIMessageProcessorTypeInstance() == null) {
+			String messageFormat = RestHttpHandlerObjectFactory.getHttpHandlerInstance()
+					.getMessageFormatFromHttpResponseContentType(RestHttpResponseHolder.getCloseableHttpResponse());
+			TestContext.getTestExecutionDataHolder().setTestCaseRequestFormat(messageFormat);
+			IMessageProcessor iMessageProcessor = MessageProcessorFactory.getMessageProcessor()
+					.getMessageProcessorInstance(messageFormat);
+			MessageProcessorFactory.setIMessageProcessorTypeInstance(iMessageProcessor);
+		}
+		
+		/******* Code block for handling Complex Json, where response is stored in a TestCaseResponseMap ******/
+		String messageFormat = TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat();
+		if (messageFormat.equalsIgnoreCase("JSON")) {
+			try {
+				JsonHandler.storeJsonInMap(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
+						TestExecutionDataHolder.getTestCaseResponseMap());
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+
+		ExtentLogger.info("Response received from Server : \n");
+		ExtentLogger
+				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
+		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
+	}
+
+	@When("the user sends the {string} request to endpoint URI {string} which download image {string}")
+	public void the_user_sends_the_request_to_endpoint_URI_Which_Download_Image(String restHttpMethod, String endPoint,
+			String fileName) {
+
+		ExtentLogger.info("REST Method being executed :<b>" + restHttpMethod + "</b>");
+		logger.info("REST Method being executed :" + restHttpMethod);
+
+		endPoint = ParameterEvaluator.evaluateEndpointUri(endPoint);
+
+		if (null != TestContext.getTestExecutionDataHolder().getRestService()) {
+			TestContext.getTestExecutionDataHolder().setEndPointURL(
+					PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri") + "/"
+							+ TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
+		} else {
+			TestContext.getTestExecutionDataHolder().setEndPointURL(
+					PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+							+ endPoint);
+		}
+
+		ExtentLogger.info("REST API request will be sent to <b> End point URL </b> :"
+				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
+		logger.info("REST API request will be sent to End point URL : "
+				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
+
+		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")) {
+			ExtentLogger.info("Request sent to Server : \n");
+
+			if (null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+				ExtentLogger.info(MarkupHelper
+						.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
+				logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+			} else
+				logger.info("Warning! You are passing Request Template as Empty.");
+		}
+
+		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
+		TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
+
+		TestContext.getTestExecutionDataHolder().setTestCaseHttpResponse(
+				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseAsImageUsingHttpRestMethod(
+						restHttpMethod, TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
+						TestContext.getTestExecutionDataHolder().getEndPointURL(),
+						TestContext.getTestExecutionDataHolder().getHeadersMap(), fileName));
 
 		if (MessageProcessorFactory.getIMessageProcessorTypeInstance() == null) {
 			String messageFormat = RestHttpHandlerObjectFactory.getHttpHandlerInstance()
@@ -315,6 +475,7 @@ public class RestApiStepDefinitions {
 			logger.error("!!! Status code is NOT matching with expected status code - actualStatusCode : "
 					+ actualStatusCode + " expectedStatusCode : " + expectedStatusCode);
 			Assert.fail("Status Code Mismatch !!!");
+
 		}
 	}
 
@@ -455,6 +616,44 @@ public class RestApiStepDefinitions {
 		}
 		logger.info("The JSON Data is :" + jsonData);
 		Assert.assertEquals(jsonData.get(node), value);
+		File file = new File(path);
+		file.delete();
+	}
+
+	@When("the user sets the request query parameters from datatable")
+	public void the_user_sets_the_request_query_parameters(io.cucumber.datatable.DataTable dataTable) {
+		List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+
+		for (Map<String, String> map : data)
+			queryParams.put(map.get("key"), map.get("value"));
+
+		TestExecutionDataHolder.getQueryParamertersMap().putAll(queryParams);
+	}
+
+	@When("the user sets the request query parameter {string} as {string}")
+	public void the_user_sets_the_request_query_parameters_as(String strKey, String strValue) {
+		TestExecutionDataHolder.getQueryParamertersMap().put(strKey, strValue);
+
+	}
+
+	@When("the user sets the request body parameter {string} as file upload path {string}")
+	public void the_user_sets_the_request_body_parameter_as_file_upload_path(String strMulitpartData,
+			String fileUploadPath) {
+		String resultFolderPath = System.getProperty("user.dir") + fileUploadPath;
+		String separator = System.getProperty("file.separator");
+		String path = resultFolderPath.replace("/", separator);
+
+		TestContext.getTestExecutionDataHolder().setFileUploadPath(path);
+		ExtentLogger.info("File to upload is : " + path);
+		logger.info("File to upload is : " + path);
+
+		File file = new File(TestContext.getTestExecutionDataHolder().getFileUploadPath());
+		FileBody fileBody = new FileBody(file);
+
+		MultipartEntityBuilder builder = MultipartEntityBuilder.create();
+		builder.addPart(strMulitpartData, fileBody);
+		entity = builder.build();
+
 	}
 
 }

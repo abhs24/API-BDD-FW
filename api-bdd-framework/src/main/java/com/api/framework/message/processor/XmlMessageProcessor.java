@@ -25,11 +25,10 @@ public class XmlMessageProcessor implements IMessageProcessor {
 	 * provided in the preProcess value, and if no keyword provided, it applies the
 	 * same value and return the pre-processed request in string format
 	 * 
-	 * @param String      strRequest
-	 * @param Map<String, String> testCaseLevelPropertyMap
-	 * @param String      preProcessNode
-	 * @param String      preProcessValue
-	 * @return String updatedReuestAfterPreProcess
+	 * @param strRequest - SOAP/XML Request
+	 * @param preProcessNode - xpath of XML Mode to be updated
+	 * @param preProcessValue - Value to be updated
+	 * @return updatedRequestAfterPreProcess - as String
 	 */
 	@Override
 	public String applyPreProcessModifyNodeValueInRequest(String strRequest, String preProcessNode, String preProcessValue) {
@@ -44,14 +43,14 @@ public class XmlMessageProcessor implements IMessageProcessor {
 	}
 
 	/**
-	 * This method stores the the value of XML Request node in the Response and
+	 * This method stores the the value of node in the Response and
 	 * stores it in a map and then returns the updated map.
 	 * 
-	 * @param String      strResponse
-	 * @param Map<String, String> testCaseLevelPropertyMap
-	 * @param String      postProcessNode
-	 * @param String      postProcessValue
-	 * @return Map<String, String> testCaseLevelPropertyMap
+	 * @param strResponse - SOAP/XML Response
+	 * @param testCaseLevelPropertyMap - Map for storing test case level properties
+	 * @param postProcessNode - Xpath of node to be processed
+	 * @param postProcessValue - Node Value
+	 * @return testCaseLevelPropertyMap - Updated testCaseLevelPropertyMap
 	 */
 	@Override
 	public Map<String, String> applyPostProcessOnTestResponse(String strResponse,
@@ -72,11 +71,11 @@ public class XmlMessageProcessor implements IMessageProcessor {
 	 * This method verifies Response node values based on the keyword provided in
 	 * the preProcess value, and if no keyword give, will apply value as it is.
 	 * 
-	 * @param String      strRequest
-	 * @param Map<String, String> testCaseLevelPropertyMap
-	 * @param String      preProcessNode
-	 * @param String      preProcessValue
-	 * @return String updatedReuestAfterPreProcess
+	 * @param strResponse - SOAP/XML Response in String format
+	 * @param testCaseLevelPropertyMap - Map to store test case level properties
+	 * @param assertionNode - Xpath of the node where to apply assertions
+	 * @param assertionValue - Assertion value
+	 * @return testResultFlag - Boolean flag with result of assertion
 	 */
 	@Override
 	public boolean applyAssertionsOnTestResponse(String strResponse, Map<String, String> testCaseLevelPropertyMap,

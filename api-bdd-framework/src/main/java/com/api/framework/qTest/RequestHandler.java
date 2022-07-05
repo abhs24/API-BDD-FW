@@ -24,8 +24,9 @@ public class RequestHandler {
 
 	/**
 	 * This method will execute GET Rest Http Method
-	 * 
-	 * @param String uri - This is the Service endpoint URI
+	 * @param uri - Service endpoint URI
+	 * @param headerMap - headerMap
+	 * @return httpGetResponse as String
 	 */
 	public String sendGetRestApiToServer(String uri, Map<String, String> headerMap) {
 
@@ -51,16 +52,13 @@ public class RequestHandler {
 	}
 
 	/**
-	 * This method will execute POST REST Http Method
-	 * 
-	 * @param String request - This is the Request template which will be sent to
-	 *               server
-	 * @param String uri - This is the Service endpoint URI
-	 * @param String headerMap - This is the map which will contain header parameter
-	 *               and values in key value pairs
+	 * This method will execute POST REST Http Method and return the http response
+	 * @param postData - Request template to be sent to server
+	 * @param uri - Service endpoint URI
+	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @return httpPostResponse as String
 	 */
 	public String sendPostRestApiToServer(String postData, String uri, Map<String, String> headerMap) {
-
 		CloseableHttpClient httpClient;
 		httpClient = HttpClients.createDefault();
 		HttpPost httpPostRequest = new HttpPost(uri);
@@ -94,10 +92,9 @@ public class RequestHandler {
 
 	/**
 	 * This method will extract String response into String from InputStreamReader
-	 *
-	 * @param InputStreamReader
+	 * @param is InputStreamReader
+	 * @return sb StringBuilder as String
 	 */
-
 	private String getStringFromInputStream(InputStreamReader is) {
 		BufferedReader br = null;
 		StringBuilder sb = new StringBuilder();

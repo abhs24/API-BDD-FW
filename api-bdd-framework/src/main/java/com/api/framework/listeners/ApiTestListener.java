@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.testng.IInvokedMethod;
 import org.testng.IInvokedMethodListener;
 import org.testng.ITestResult;
+import org.testng.asserts.SoftAssert;
 
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.common.RuntimeTestDataHolder;
@@ -20,7 +21,8 @@ import com.api.framework.reporting.ExtentLogger;
 public class ApiTestListener implements IInvokedMethodListener {
 	
 	private static final Logger logger = LoggerFactory.getLogger(ApiTestListener.class);
-
+	private SoftAssert softAssert;
+	
 	/*
 	 * (non-Javadoc)
 	 * 
@@ -35,6 +37,9 @@ public class ApiTestListener implements IInvokedMethodListener {
 			RestHttpHandlerObjectFactory.createInstance();
 			RuntimeTestDataHolder.setRunTimeTestData(new HashMap<String, String>());
 			TestContext.setQTestDataHolder();
+			softAssert = new SoftAssert();
+			TestContext.setSoftAssert(softAssert);	
+			
 		}
 	}
 

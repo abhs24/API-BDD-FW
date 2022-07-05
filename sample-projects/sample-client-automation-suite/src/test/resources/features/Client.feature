@@ -75,7 +75,7 @@ Feature: Client Specific Feature
     Then the user verifies response value of node "$.Auth.notifyEmailID" as "abc@tsys.com"
     And the user verifies response value of node "$.Auth.notifyEmailID" as "<<<CONTAINS_@tsys.com>>>"
     And the user verifies the presence of response node having path "$.Auth.transDiscountDetails"
-
+		
     #************Client Specific Steps added************************************************
     #And the user adds client specific step definitions
     Examples: 
@@ -232,5 +232,54 @@ Feature: Client Specific Feature
     # ************* This step can be used if we want to use Qtest Integration and upload attachment ************************
     Given user execute testcase Id "TC-16" and module 'TestCases->Subject->CMF->2019 Test Cases->19.6.1 test cases->Defects' and sets attachment path as 'D://Login.html'
    
+  
+   @QueryParams
+  Scenario Outline: Add query parameters to the Base URI
+    Given Test Case id is "TC_ID_<SrNo>"
+    When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
+    And the user sets the request header parameter "content-type" as "<contentType>"
+    And the user sets the request query parameter "fname" as "Peter Thomas"  
+    And the user sets the request query parameter "email" as "pthomas@abc.com"  
+    And the user sets the request query parameter "endDate" as "2022-05-16 21:00:00.000000"
+    And the user sends the "GET" request to base URI
+    Then the user verifies status code as "418"
+		
+    Examples: 
+      | SrNo | MessageFormat | contentType   							 			| payloadFile |
+      |   11 | JSON          | application/json;charset=utf-8 	| null        |
       
-    
+  @QueryParams
+  Scenario Outline: Add query parameters to the Endpoint URI through DataTable
+    Given Test Case id is "TC_ID_<SrNo>"
+    And the user is verifying "<serviceName>" service
+    When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
+    And the user sets the request header parameter "content-type" as "<contentType>"
+    And the user sets the request query parameters from datatable
+      | key  				| value        											|
+      | fname			  | Peter Thomas  								    |
+      | endDate 		| 2022-05-16 21:00:00.000000				|
+      |	email				|	pthomas@abc.com										|
+    And the user sends the "GET" request to endpoint URI "/pet"
+    Then the user verifies status code as "200"
+		
+    Examples: 
+      | SrNo |serviceName | MessageFormat | contentType   									| payloadFile |
+      |   11 | api				|	JSON          | application/json;charset=utf-8 	| null        |   
+      
+   @FileUpload
+  Scenario Outline: Upload file as body parameter in POST request
+    Given Test Case id is "TC_ID_<SrNo>"
+    And the user is verifying "<serviceName>" service
+    When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
+    And the user sets the request header parameter "Authorization" as "system XYZ"
+    And the user sets the request body parameter "multipartDoc" as file upload path "/src/test/resources/images/sample.jpeg"
+    And the user sends the "POST" request to endpoint URI "/v1/upload-doc/upload"
+    #And the user sends the "POST" request to base URI
+    Then the user verifies status code as "200"
+			
+		Examples: 
+      | SrNo |serviceName | MessageFormat | contentType   									| payloadFile |
+      |   11 | api				|	JSON          | application/json;charset=utf-8 	| null        |       
+        
+     
+                            

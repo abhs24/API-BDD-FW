@@ -5,6 +5,7 @@ import java.util.HashMap;
 
 import org.apache.http.client.CredentialsProvider;
 import org.apache.http.impl.client.BasicCredentialsProvider;
+import org.testng.asserts.SoftAssert;
 
 import com.api.framework.common.TestExecutionDataHolder;
 import com.api.framework.httpUtils.RestHttpResponseHolder;
@@ -19,7 +20,17 @@ public class TestContext {
 	private static ThreadLocal<QTestDataHolder> qTestDataHolder = new ThreadLocal<QTestDataHolder>();
 	public static HashMap<String, String> automationContentMap = new HashMap<String, String>();
 	private static CredentialsProvider credsProvider = new BasicCredentialsProvider();
+	private static ThreadLocal <SoftAssert> softAssertHolder = new ThreadLocal<SoftAssert>();
 
+	
+	public static SoftAssert getSoftAssert() {
+		return softAssertHolder.get();
+	}
+
+	public static void setSoftAssert(SoftAssert softAssert) {
+		softAssertHolder.set(softAssert);
+	}
+	
 	public static RestApiStepDefinitions getRestApiStepDefinitionsInstance() {
 		return restApiStepDefinitions.get();
 	}

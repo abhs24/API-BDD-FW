@@ -19,9 +19,11 @@ public class QRCodeReader {
 
 	/**
 	 * This method will get path of QR code image and give output data in JSON format
-	 * 
-	 * @param Path of QR Code image
-	 * @return JSONObject
+	 * @param path - Path of QR Code image
+	 * @return JSONObject - Result in Json format
+	 * @throws FileNotFoundException FileNotFoundException
+	 * @throws IOException IOException 
+	 * @throws NotFoundException NotFoundException
 	 */
 	public static JSONObject readQRCode(String path)
 			throws FileNotFoundException, IOException, NotFoundException {

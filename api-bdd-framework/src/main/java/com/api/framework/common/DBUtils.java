@@ -82,7 +82,8 @@ public class DBUtils {
 
 	/**
 	 * This method is used to get connection from pool which can be used by parallel running threads and is thread safe
-	 * 
+	 * @return connection - Object of SQL connection
+	 * @throws SQLException - Thrown when connection is not successful due to several reasons
 	 */
 	public static Connection getPoolConnection() throws SQLException {
 
@@ -97,6 +98,7 @@ public class DBUtils {
 	/**
 	 * This method is used to clear any idle connections in the pool and close the pool and can be called at the end of
 	 * suite execution
+	 * @throws Exception - Any Exception which might occurs
 	 */
 	public static void closePool() throws Exception {
 
@@ -106,10 +108,10 @@ public class DBUtils {
 	}
 
 	/**
-	 * This method is used to execute sql queries which include both SELECT and UPDATE queries
-	 * 
-	 * @param Connection con - Connection retrived from pool using getPoolConnection
-	 * @param String     query - Sql query in String format
+	 * This method is used to execute SQL queries which include both SELECT and UPDATE queries
+	 * @param con - Connection retrieved from pool using getPoolConnection
+	 * @param query - SQL query in String format
+	 * @return output - Output of the query as String
 	 */
 	public static String executeQuery(Connection con, String query) {
 
@@ -152,10 +154,9 @@ public class DBUtils {
 
 	/**
 	 * This method is used to execute SELECT queries and return all the rows/records in List of Map Object
-	 * 
-	 * @param con    con - Connection retrived from pool using getPoolConnection
-	 * @param String query - Sql query in String format
-	 * @return List of Map objects
+	 * @param con - Connection retrieved from pool using getPoolConnection
+	 * @param query - SQL query in String format
+	 * @return listOfMap - Result of execution as Map
 	 */
 	public static List<Map<String, Object>> executeQueryAndReturnResultInListOfMaps(Connection con, String query) {
 
@@ -204,13 +205,12 @@ public class DBUtils {
 	}
 
 	/**
-	 * This method is used to execute SELECT queries and return all the rows/records in Json Object
-	 * 
-	 * @param con    con - Connection retrived from pool using getPoolConnection
-	 * @param String query - Sql query in String format
-	 * @return Json object
+	 * This method is used to execute SELECT queries and return all the rows/records in JSON Object
+	 * @param con - Connection retrieved from pool using getPoolConnection
+	 * @param query - SQL query to be executed in String format
+	 * @return json - Result of query execution, JSON object as String
 	 */
-	public static String executeQueryAndReturnResultInJson(Connection con, String query) throws SQLException {
+	public static String executeQueryAndReturnResultInJson(Connection con, String query){
 
 		try {
 			prepStmt = con.prepareStatement(query);

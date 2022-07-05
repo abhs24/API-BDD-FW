@@ -1,12 +1,16 @@
 package com.api.framework.httpUtils;
 
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 import org.apache.http.Header;
+import org.apache.http.HttpEntity;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpDelete;
 import org.apache.http.client.methods.HttpGet;
@@ -27,15 +31,17 @@ import com.api.framework.javaUtils.TestContext;
 public class RestHttpHandler {
 
 	/**
-	 * This method will execute the request REST Http method And will return
-	 * Response received from Server
-	 * 
-	 * @param String httpRestMethod - REST HTTP Method to be executed
-	 * @param String request - Request template to be sent to server
-	 * @param String uri - This is the Service endpoint URI
+	 * This method will execute the request REST Http method and will return Response received from Server
+	 * @param httpRestMethod - REST HTTP Method to be executed
+	 * @param request - Request template to be sent to server
+	 * @param uri - Service endpoint URI
+	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param localContext - HttpContext to execute ntlm authentication api else null
+	 * @param multipartEntity - HttpEntity for file upload
+	 * @return httpResponseFromServer as String
 	 */
 	public String getHttpResponseUsingHttpRestMethod(String httpRestMethod, String request, String uri,
-			Map<String, String> headerMap, HttpContext localContext) {
+			Map<String, String> headerMap, HttpContext localContext, HttpEntity multipartEntity) {
 
 		if (httpRestMethod.isEmpty())
 			return null;
@@ -46,7 +52,7 @@ public class RestHttpHandler {
 			break;
 
 		case "POST":
-			httpResponseFromServer = sendPostRestApiToServer(request, uri, headerMap, localContext);
+			httpResponseFromServer = sendPostRestApiToServer(request, uri, headerMap, localContext, multipartEntity);
 			break;
 
 		case "PUT":
@@ -78,10 +84,86 @@ public class RestHttpHandler {
 
 	}
 	
+
+	/**
+	 * This method will execute the request REST Http method And will download image
+	 * @param httpRestMethod - REST HTTP Method to be executed
+	 * @param request - Request template to be sent to server
+	 * @param uri - Service endpoint or base URI
+	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param fileName - Name of with which you want to download the file
+	 * @return httpResponseFromServer as String
+	 */
+	public String getHttpResponseAsImageUsingHttpRestMethod(String httpRestMethod, String request, String uri,
+			Map<String, String> headerMap, String fileName) {
+
+		if (httpRestMethod.isEmpty())
+			return null;
+		String httpResponseFromServer = "";
+		switch (httpRestMethod) {
+
+		case "POST":
+			httpResponseFromServer = sendPostRestApiToServerAndDownloadImage(request, uri, headerMap, fileName);
+			break;
+
+		}
+		return httpResponseFromServer;
+
+	}
+	
+	
+	public String sendPostRestApiToServerAndDownloadImage(String request, String uri, Map<String, String> headerMap,
+			String fileName) {
+		String user = System.getProperty("user.name");
+		CloseableHttpClient httpClient = HttpClients.createDefault();
+		HttpPost httpPostRequest = new HttpPost(uri);
+		CloseableHttpResponse closeableHttpResponse;
+		int statusCode = 0;
+		if (headerMap.isEmpty()) {
+			httpPostRequest.setHeader("content-type", "application/json");
+		} else {
+			for (String headerKey : headerMap.keySet())
+				httpPostRequest.setHeader(headerKey, headerMap.get(headerKey));
+		}
+		String httpPostResponse = "";
+		StringEntity entity;
+
+		try {
+			if (request != null) {
+				entity = new StringEntity(request, StandardCharsets.UTF_8);
+				httpPostRequest.setEntity(entity);
+			}
+			closeableHttpResponse = httpClient.execute(httpPostRequest);
+			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
+			RestHttpResponseHolder.setStatusCode(statusCode);
+			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
+
+			HttpEntity responseEntity = closeableHttpResponse.getEntity();
+			InputStream is = responseEntity.getContent();
+
+			FileOutputStream fos = new FileOutputStream(new File(fileName));
+
+			int inByte;
+			while ((inByte = is.read()) != -1) {
+				fos.write(inByte);
+			}
+
+			is.close();
+			fos.close();
+		} catch (UnsupportedOperationException | IOException e1) {
+			e1.printStackTrace();
+		}
+
+		return httpPostResponse;
+	}
+
+	
 	/**
 	 * This method will execute GET Rest Http Method
-	 * 
-	 * @param String uri - This is the Service endpoint URI
+	 * @param uri - Service endpoint URI
+	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param localContext - HttpContext to execute ntlm authentication api else null
+	 * @return httpGetResponse as String
 	 */
 	public String sendGetRestApiToServer(String uri,Map<String, String> headerMap, HttpContext localContext) {
 
@@ -108,21 +190,21 @@ public class RestHttpHandler {
 			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
 			httpGetResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		return httpGetResponse;
 	}
 	
 	/**
-	 * This method will execute POST REST Http Method
-	 * 
-	 * @param String request - This is the Request template which will be sent to server
-	 * @param String uri - This is the Service endpoint URI
-	 * @param String headerMap - This is the map which will contain header parameter and values in key value pairs
-	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
+	 * This method will execute POST REST Http Method and return the http response
+	 * @param request - Request template to be sent to server
+	 * @param uri - Service endpoint URI
+	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param localContext - HttpContext in case of NTLM authentication else null
+	 * @param multipartEntity - Entity for file upload
+	 * @return httpPostResponse as String
 	 */
-	public String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
+	public String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext, HttpEntity multipartEntity) {
 
 		CloseableHttpClient httpClient = HttpClients.createDefault();
 		HttpPost httpPostRequest = new HttpPost(uri);
@@ -136,7 +218,11 @@ public class RestHttpHandler {
 		}
 		String httpPostResponse = "";
 		StringEntity entity;
+		
 		try {
+			if(null != multipartEntity)
+				httpPostRequest.setEntity(multipartEntity);
+			
 			if (request != null) {
 				entity = new StringEntity(request,StandardCharsets.UTF_8);
 				httpPostRequest.setEntity(entity);
@@ -154,7 +240,6 @@ public class RestHttpHandler {
 			//getContentTypeFromHttpResponse(closeableHttpResponse);
 			httpPostResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e1) {
-			// TODO Auto-generated catch block
 			e1.printStackTrace();
 		}
 
@@ -163,11 +248,11 @@ public class RestHttpHandler {
 
 	/**
 	 * This method will execute PUT REST Http Method
-	 * 
-	 * @param String request - Request template to be sent to server
-	 * @param String uri - This is the Service endpoint URI
-	 * @param String headerMap - This is the map which will contain header parameter and values in key value pairs
-	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api     
+	 * @param request - Request template to be sent to server
+	 * @param uri - Service endpoint URI
+	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param localContext - HttpContext to execute ntlm authentication api else null
+	 * @return httpPutResponse as String
 	 */
 	public String sendPutRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
 		CloseableHttpClient httpClient = HttpClients.createDefault();
@@ -207,9 +292,10 @@ public class RestHttpHandler {
 
 	/**
 	 * This method will execute DELETE REST Http Method
-	 * 
-	 * @param String uri - This is the Service endpoint URI
-	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
+	 * @param uri - This is the Service endpoint URI
+	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param localContext - HttpContext to execute ntlm authentication api
+	 * @return httpDeleteResponse as String
 	 */
 	public String sendDeleteRestApiToServer(String uri,Map<String, String> headerMap, HttpContext localContext) {
 
@@ -245,9 +331,9 @@ public class RestHttpHandler {
 
 	/**
 	 * This method will execute OPTIONS REST Http Method
-	 * 
-	 * @param String uri - This is the Service endpoint URI
-	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
+	 * @param uri - This is the Service endpoint URI
+	 * @param localContext - HttpContext to execute ntlm authentication api else null
+	 * @return httpOptionsResponse as String
 	 */
 	public String sendOptionsRestApiToServer(String uri, HttpContext localContext) {
 
@@ -270,7 +356,6 @@ public class RestHttpHandler {
 			httpOptionsResponse = getStringFromInputStream(
 					new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		return httpOptionsResponse;
@@ -278,9 +363,9 @@ public class RestHttpHandler {
 
 	/**
 	 * This method will execute HEAD REST Http Method
-	 * 
-	 * @param String uri - This is the Service endpoint URI
-	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
+	 * @param uri - This is the Service endpoint URI
+	 * @param localContext - HttpContext to execute ntlm authentication api
+	 * @return httpHeadResponse as String
 	 */
 	public String sendHeadRestApiToServer(String uri, HttpContext localContext) {
 
@@ -309,11 +394,11 @@ public class RestHttpHandler {
 
 	/**
 	 * This method will execute PATCH REST Http Method
-	 * 
-	 * @param String request - Request template to be sent to server
-	 * @param String uri - This is the Service endpoint URI
-	 * @param String headerMap - This is the map which will contain header parameter and values in key value pairs
-	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
+	 * @param request - Request template to be sent to server
+	 * @param uri - This is the Service endpoint URI
+	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param localContext - HttpContext to execute ntlm authentication api
+	 * @return httpPatchResponse as String
 	 */
 	public String sendPatchRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
 
@@ -345,7 +430,6 @@ public class RestHttpHandler {
 			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
 			httpPatchResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e1) {
-			// TODO Auto-generated catch block
 			e1.printStackTrace();
 		}
 
@@ -354,9 +438,9 @@ public class RestHttpHandler {
 
 	/**
 	 * This method will execute TRACE REST Http Method
-	 * 
-	 * @param String uri - This is the Service endpoint URI
-	 * @param HttpClientContext localContext - This is use to execute ntlm authentication api
+	 * @param uri - This is the Service endpoint URI
+	 * @param localContext - HttpContext to execute ntlm authentication api
+	 * @return httpPatchResponse as String
 	 */
 	public String sendTraceRestApiToServer(String uri, HttpContext localContext) {
 
@@ -378,7 +462,6 @@ public class RestHttpHandler {
 			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
 			httpPatchResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
 		} catch (UnsupportedOperationException | IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		return httpPatchResponse;
@@ -386,10 +469,9 @@ public class RestHttpHandler {
 
 	/**
 	 * This method will extract String response into String from InputStreamReader
-	 *
-	 * @param InputStreamReader
+	 * @param is InputStreamReader
+	 * @return sb StringBuilder as String
 	 */
-
 	private String getStringFromInputStream(InputStreamReader is) {
 		BufferedReader br = null;
 		StringBuilder sb = new StringBuilder();
