@@ -10,7 +10,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.io.FilenameUtils;
 import org.apache.http.HttpEntity;
 import org.apache.http.ParseException;
 import org.apache.http.auth.AuthScope;
@@ -93,9 +92,7 @@ public class RestApiStepDefinitions {
 		testId = ParameterEvaluator.evaluateParameter(testId);
 		moduleName = ParameterEvaluator.evaluateParameter(moduleName);
 		TestContext.getQTestDataHolder().setTestIdAndModuleName(testId, moduleName);
-		// Attachment which will be attached to test case in QTest
-		TestContext.getQTestDataHolder().setAttachmentPath("test-output/index.html");
-
+		
 		TestContext.getTestExecutionDataHolder().setTestCaseID(testId);
 		ExtentLogger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
 		logger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
@@ -218,10 +215,10 @@ public class RestApiStepDefinitions {
 		ExtentLogger.info("REST Method being executed :<b>" + restHttpMethod + "</b>");
 		logger.info("REST Method being executed :" + restHttpMethod);
 
-		ExtentLogger.info("Request sent to Server : \n");
+		if(!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
+			logger.info("Query Parameters are : "+TestExecutionDataHolder.getQueryParamertersMap());
+			ExtentLogger.info("QUERY PARAMETERS: "+ TestExecutionDataHolder.getQueryParamertersMap());
 
-		if (!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
-			logger.info("Query Parameters are : " + TestExecutionDataHolder.getQueryParamertersMap());
 			try {
 				if (null != TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl()) {
 					uriBuilder = new URIBuilder(TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl());
@@ -242,10 +239,12 @@ public class RestApiStepDefinitions {
 
 			TestContext.getTestExecutionDataHolder().setTestCaseApplicationUrl(uriBuilder.toString());
 		}
+		
+		if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+			ExtentLogger.info("REQUEST BODY : \n");
+			ExtentLogger.info(
+					MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
 
-		if (null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
-			ExtentLogger.info(MarkupHelper
-					.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
 			logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
 		} else
 			logger.info("Warning! You are passing Request Template as Empty.");
@@ -257,7 +256,7 @@ public class RestApiStepDefinitions {
 
 		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
 		TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
-
+		
 		TestContext.getTestExecutionDataHolder().setTestCaseHttpResponse(
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
@@ -266,7 +265,7 @@ public class RestApiStepDefinitions {
 
 		/******* Code block for handling Complex Json, where response is stored in a TestCaseResponseMap ******/
 		String messageFormat = TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat();
-		if (messageFormat.equalsIgnoreCase("JSON")) {
+		if (messageFormat.equalsIgnoreCase("JSON")&& TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse().startsWith("{")) {
 			try {
 				JsonHandler.storeJsonInMap(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
 						TestExecutionDataHolder.getTestCaseResponseMap());
@@ -279,6 +278,7 @@ public class RestApiStepDefinitions {
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
 		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
+		
 	}
 
 	@When("the user sends the {string} request to endpoint URI {string}")
@@ -289,8 +289,10 @@ public class RestApiStepDefinitions {
 
 		endPoint = ParameterEvaluator.evaluateEndpointUri(endPoint);
 
-		if (!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
-			logger.info("Query Parameters are : " + TestExecutionDataHolder.getQueryParamertersMap());
+		if(!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
+			logger.info("Query Parameters are : "+TestExecutionDataHolder.getQueryParamertersMap());
+			ExtentLogger.info("QUERY PARAMETERS: "+ TestExecutionDataHolder.getQueryParamertersMap());
+
 			try {
 				if (null != TestContext.getTestExecutionDataHolder().getRestService()) {
 					uriBuilder = new URIBuilder(
@@ -329,10 +331,10 @@ public class RestApiStepDefinitions {
 		logger.info("REST API request will be sent to End point URL : "
 				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
 
-		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")) {
-			ExtentLogger.info("Request sent to Server : \n");
+		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH") || restHttpMethod.contains("DELETE")) {
+			if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+				ExtentLogger.info("REQUEST BODY : \n");
 
-			if (null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
 				ExtentLogger.info(MarkupHelper
 						.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
 				logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
@@ -342,7 +344,7 @@ public class RestApiStepDefinitions {
 
 		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
 		TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
-
+		
 		TestContext.getTestExecutionDataHolder().setTestCaseHttpResponse(
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
@@ -360,7 +362,7 @@ public class RestApiStepDefinitions {
 		
 		/******* Code block for handling Complex Json, where response is stored in a TestCaseResponseMap ******/
 		String messageFormat = TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat();
-		if (messageFormat.equalsIgnoreCase("JSON")) {
+		if (messageFormat.equalsIgnoreCase("JSON") && TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse().startsWith("{")) {
 			try {
 				JsonHandler.storeJsonInMap(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
 						TestExecutionDataHolder.getTestCaseResponseMap());
@@ -432,6 +434,7 @@ public class RestApiStepDefinitions {
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
 		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
+	
 	}
 
 	@When("the user stores response node {string} value in property {string}")

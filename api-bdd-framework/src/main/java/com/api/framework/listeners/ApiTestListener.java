@@ -11,6 +11,7 @@ import org.testng.asserts.SoftAssert;
 
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.common.RuntimeTestDataHolder;
+import com.api.framework.common.TestExecutionDataHolder;
 import com.api.framework.httpUtils.RestHttpHandlerObjectFactory;
 import com.api.framework.javaUtils.TestContext;
 import com.api.framework.javaUtils.UtilityFunctions;
@@ -55,7 +56,8 @@ public class ApiTestListener implements IInvokedMethodListener {
 
 		MessageProcessorFactory.endIMessageProcessorInstance();
 		RestHttpHandlerObjectFactory.endInstance();
-
+		
+		TestExecutionDataHolder.getTestResultMap().put("TC_ID", TestContext.getTestExecutionDataHolder().getTestCaseID());
 		if (method.isTestMethod()) {
 			if (testResult.isSuccess() == true)
 				ExtentLogger.pass("<font size='3' color='LimeGreen'> <b> Test Case Passed </b></font></color>");
@@ -91,8 +93,8 @@ public class ApiTestListener implements IInvokedMethodListener {
         float lExecutionTime = (float) ((testResult.getEndMillis() - testResult.getStartMillis()) / 1000);
         logger.info("Test Execution Time : " +String.format("%.2f", lExecutionTime)+ " sec.");
         ExtentLogger.info("Test Execution Time : " + String.format("%.2f", lExecutionTime)+ " sec.");
-        
-		}
+    
+       }
         
 	}
 

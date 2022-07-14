@@ -29,4 +29,26 @@ public class EncodingAPI {
 
 		return encodedfile;
 	}
+	
+	
+	/**
+	 * This method is used to encode String data into Base64 format
+	 * @param strTestStepResult - Pass String data as an input
+	 * @return String - Return encoded data in String format
+	 */
+	public static String encodeInputStringToBase64Binary(String strTestStepResult) {
+		byte[] encodedBytes = null;
+		try {
+
+			encodedBytes = Base64.encodeBase64(strTestStepResult.getBytes());
+
+		} catch (Exception e) {
+			ExtentLogger.info("<font size='2' color='Orange'> <b>WARNING!!!</b></font></color>"
+					+ " Unable to encode Test Step Result into Base64. Please check the Test Step Result Step once.");
+		}
+
+		return new String(encodedBytes);
+	}
+	
+	
 }
