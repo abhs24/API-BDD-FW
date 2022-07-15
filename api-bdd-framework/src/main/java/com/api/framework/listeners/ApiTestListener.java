@@ -57,7 +57,7 @@ public class ApiTestListener implements IInvokedMethodListener {
 		MessageProcessorFactory.endIMessageProcessorInstance();
 		RestHttpHandlerObjectFactory.endInstance();
 		
-		TestExecutionDataHolder.getTestResultMap().put("TC_ID", TestContext.getTestExecutionDataHolder().getTestCaseID());
+		TestExecutionDataHolder.setTestResultsMap("TC_ID", TestContext.getTestExecutionDataHolder().getTestCaseID());
 		if (method.isTestMethod()) {
 			if (testResult.isSuccess() == true)
 				ExtentLogger.pass("<font size='3' color='LimeGreen'> <b> Test Case Passed </b></font></color>");

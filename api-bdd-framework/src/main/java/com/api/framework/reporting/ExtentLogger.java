@@ -9,17 +9,17 @@ public class ExtentLogger {
 
 	public static void info(String message) {
 		ExtentReportTestFactory.getTest().log(Status.INFO, message);
-		TestExecutionDataHolder.setTestResultLogs("[INFO]"+"	" +message);
+		TestExecutionDataHolder.setTestStepsResultLogs("[INFO]"+"	" +message);
 	}
 
 	public static void pass(String message) {
 		ExtentReportTestFactory.getTest().pass(message);
-		TestExecutionDataHolder.setTestResultLogs(message);
+		TestExecutionDataHolder.setTestStepsResultLogs(message);
 	}
 
 	public static void error(String message) {
 		ExtentReportTestFactory.getTest().error(message);
-		TestExecutionDataHolder.setTestResultLogs("[ERROR]"+"	" +message);
+		TestExecutionDataHolder.setTestStepsResultLogs("[ERROR]"+"	" +message);
 	}
 
 	public static void error(Throwable thorowable) {
@@ -28,7 +28,7 @@ public class ExtentLogger {
 
 	public static void fail(String message) {
 		ExtentReportTestFactory.getTest().fail(message);
-		TestExecutionDataHolder.setTestResultLogs(message);
+		TestExecutionDataHolder.setTestStepsResultLogs(message);
 	}
 
 	public static void fail(Throwable thorowable) {
@@ -37,7 +37,7 @@ public class ExtentLogger {
 
 	public static void info(Markup createCodeBlock) {
 		ExtentReportTestFactory.getTest().log(Status.INFO, createCodeBlock);
-		TestExecutionDataHolder.setTestResultLogs(createCodeBlock.getMarkup());
+		TestExecutionDataHolder.setTestStepsResultLogs(createCodeBlock.getMarkup());
 	}
 	
 	public static void assignCategory(String category) {
@@ -46,7 +46,7 @@ public class ExtentLogger {
 
 	public static void warning(String message) {
 		ExtentReportTestFactory.getTest().warning(message);
-		TestExecutionDataHolder.setTestResultLogs("[WARNING]"+"	" +message);
+		TestExecutionDataHolder.setTestStepsResultLogs("[WARNING]"+"	" +message);
 	}
 	
 	public static void warning(Throwable thorowable) {

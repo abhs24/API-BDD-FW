@@ -15,7 +15,7 @@ public class ParallelTestRunner extends BaseRunner {
 	public void runScenarios(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) throws Throwable {
 		ExtentReportTestFactory.createNewTest(featureWrapper.toString(), pickleWrapper.toString());
 		ExtentReportTestFactory.assignTestCategories(pickleWrapper.getPickle().getTags());
-		TestExecutionDataHolder.getTestResultMap().put("SCENARIO_NAME", pickleWrapper.getPickle().getName());
+		TestExecutionDataHolder.setTestResultsMap("SCENARIO_NAME", pickleWrapper.getPickle().getName());
 		cucumberRunner.runScenario(pickleWrapper.getPickle());
 		TestContext.getSoftAssert().assertAll();
 	}

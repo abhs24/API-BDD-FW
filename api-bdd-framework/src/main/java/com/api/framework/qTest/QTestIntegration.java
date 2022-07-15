@@ -175,7 +175,7 @@ public class QTestIntegration {
 		requestData = req.updateJsonNodeValueInQTest(requestData, "$.test_logs[0].automation_content", TestContext.getQTestDataHolder().getAutomationContent());
 		requestData = req.updateJsonNodeValueInQTest(requestData, "$.test_logs[0].module_names","[" + TestContext.getQTestDataHolder().geteExecutionModuleName() + "]");
 
-		if (null != TestContext.getQTestDataHolder().getAttachmentPath() || null != TestContext.getQTestDataHolder().getScreenshotPath() || null != TestExecutionDataHolder.getTestResultMap()) {
+		if (null != TestContext.getQTestDataHolder().getAttachmentPath() || null != TestContext.getQTestDataHolder().getScreenshotPath() || null != TestExecutionDataHolder.getTestResultsMap()) {
 			JSONArray attachmentArr = new JSONArray();
 			String attachementData = EncodingAPI.encodeFileToBase64Binary(TestContext.getQTestDataHolder().getAttachmentPath());
 			
@@ -237,9 +237,9 @@ public class QTestIntegration {
 	 */
 	public static String generateReportForEachTestCase() {
 		StringBuilder htmlStringBuilder = new StringBuilder();
-		String tcId = TestExecutionDataHolder.getTestResultMap().get("TC_ID");
-		String scenarioName = TestExecutionDataHolder.getTestResultMap().get("SCENARIO_NAME");
-		String testStepDetails = TestExecutionDataHolder.getTestResultLogs();
+		String tcId = TestExecutionDataHolder.getTestResultsMap().get("TC_ID");
+		String scenarioName = TestExecutionDataHolder.getTestResultsMap().get("SCENARIO_NAME");
+		String testStepDetails = TestExecutionDataHolder.getTestStepsResultLogs();
 
 		htmlStringBuilder.append("<html><head><title>Test Scenario Execution Report</title></head>");
 		htmlStringBuilder.append("<body><h3 style=\"font-family: Verdana;\"> Test Scenario Execution Report </h3>");
