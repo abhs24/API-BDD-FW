@@ -217,7 +217,7 @@ public class RestApiStepDefinitions {
 
 		if(!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
 			logger.info("Query Parameters are : "+TestExecutionDataHolder.getQueryParamertersMap());
-			ExtentLogger.info("QUERY PARAMETERS: "+ TestExecutionDataHolder.getQueryParamertersMap());
+			ExtentLogger.info("Query Parameters are : "+ TestExecutionDataHolder.getQueryParamertersMap());
 
 			try {
 				if (null != TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl()) {
@@ -241,7 +241,7 @@ public class RestApiStepDefinitions {
 		}
 		
 		if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
-			ExtentLogger.info("REQUEST BODY : \n");
+			ExtentLogger.info("Request Body : \n");
 			ExtentLogger.info(
 					MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
 
@@ -291,7 +291,7 @@ public class RestApiStepDefinitions {
 
 		if(!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
 			logger.info("Query Parameters are : "+TestExecutionDataHolder.getQueryParamertersMap());
-			ExtentLogger.info("QUERY PARAMETERS: "+ TestExecutionDataHolder.getQueryParamertersMap());
+			ExtentLogger.info("Query Parameters are : "+ TestExecutionDataHolder.getQueryParamertersMap());
 
 			try {
 				if (null != TestContext.getTestExecutionDataHolder().getRestService()) {
@@ -333,7 +333,7 @@ public class RestApiStepDefinitions {
 
 		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH") || restHttpMethod.contains("DELETE")) {
 			if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
-				ExtentLogger.info("REQUEST BODY : \n");
+				ExtentLogger.info("Request Body : \n");
 
 				ExtentLogger.info(MarkupHelper
 						.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));

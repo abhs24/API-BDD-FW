@@ -29,10 +29,10 @@ public class TestExecutionDataHolder {
 	private static Map<String, String> testSuiteLevelPropertyMap = new HashMap<String, String>();
 	private static ThreadLocal<HashMap<String, String>> queryParamertersMap = ThreadLocal.withInitial(HashMap::new);
 	private ThreadLocal<String> attachmentPath = new ThreadLocal<String>();
+	private static ThreadLocal<HashMap<String, String>> testCaseResponseMap = ThreadLocal.withInitial(HashMap::new);
 	private static ThreadLocal<HashMap<String, String>> testResultsMap = ThreadLocal.withInitial(HashMap::new);
 	private static ThreadLocal<String> testStepsResultLogs= new ThreadLocal<String>();
-	private static ThreadLocal<HashMap<String, String>> testCaseResponseMap = ThreadLocal.withInitial(HashMap::new);
-
+	
 	public String getTestCaseID() {
 		return testCaseID.get();
 	}
@@ -125,6 +125,14 @@ public class TestExecutionDataHolder {
 		return testCaseResponseMap.get();
 	}
 
+	public static HashMap<String, String> getTestResultsMap() {
+		return 	testResultsMap.get();
+	}
+	
+	public static String getTestStepsResultLogs() {
+		return testStepsResultLogs.get();
+	}	
+
 	public void setTestCaseID(String testCaseID) {
 		this.testCaseID.set(testCaseID);
 	}
@@ -213,20 +221,16 @@ public class TestExecutionDataHolder {
 		return queryParamertersMap.get();
 	}
 
-	public static HashMap<String, String> getTestResultsMap() {
-		return 	testResultsMap.get();
-	}
-	
-	public static void setTestResultsMap(String headerKey, String headerValue) {
-		testResultsMap.get().put(headerKey, headerValue);
-	}
-
 	public synchronized void setFileUploadPath(String attachmentPath) {
 		this.attachmentPath.set(attachmentPath);
 	}
 
 	public synchronized static void setTestCaseResponseMap(HashMap<String, String> testCaseResponseMap) {
 		TestExecutionDataHolder.testCaseResponseMap.set(testCaseResponseMap);
+	}
+
+	public static void setTestResultsMap(String headerKey, String headerValue) {
+		testResultsMap.get().put(headerKey, headerValue);
 	}
 
 	public static void setTestStepsResultLogs(String message) {
@@ -236,8 +240,5 @@ public class TestExecutionDataHolder {
 			testStepsResultLogs.set(message);
 	}
 
-	public static String getTestStepsResultLogs() {
-		return testStepsResultLogs.get();
-	}	
-
+	
 }
