@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 
 import com.api.framework.jsonUtils.JsonHandler;
 import com.api.framework.common.PropertyHolder;
+import com.api.framework.common.TestExecutionDataHolder;
 import com.api.framework.javaUtils.TestContext;
 import com.api.framework.reporting.ExtentLogger;
 
@@ -174,9 +175,10 @@ public class QTestIntegration {
 		requestData = req.updateJsonNodeValueInQTest(requestData, "$.test_logs[0].automation_content", TestContext.getQTestDataHolder().getAutomationContent());
 		requestData = req.updateJsonNodeValueInQTest(requestData, "$.test_logs[0].module_names","[" + TestContext.getQTestDataHolder().geteExecutionModuleName() + "]");
 
-		if (null != TestContext.getQTestDataHolder().getAttachmentPath() || null != TestContext.getQTestDataHolder().getScreenshotPath()) {
+		if (null != TestContext.getQTestDataHolder().getAttachmentPath() || null != TestContext.getQTestDataHolder().getScreenshotPath() || null != TestExecutionDataHolder.getTestResultsMap()) {
 			JSONArray attachmentArr = new JSONArray();
 			String attachementData = EncodingAPI.encodeFileToBase64Binary(TestContext.getQTestDataHolder().getAttachmentPath());
+			
 			if (null != attachementData) {
 				JSONObject attachmentJson = new JSONObject();
 				attachmentJson.put("name", TestContext.getQTestDataHolder().getTestName() + ".html");
@@ -184,8 +186,17 @@ public class QTestIntegration {
 				attachmentJson.put("data", attachementData);
 				attachmentJson.put("author", new JSONObject());
 				attachmentArr.put(attachmentJson);
-			} else
-				logger.warn("Attachment doesnt exist on the specified path. You may want to correct the path : " + TestContext.getQTestDataHolder().getAttachmentPath());
+			} 
+			
+			String testStepResult = EncodingAPI.encodeInputStringToBase64Binary(generateReportForEachTestCase());
+			if	(null != testStepResult){
+				JSONObject attachmentJson = new JSONObject();
+				attachmentJson.put("name", TestContext.getQTestDataHolder().getTestName()+"_TestScenarioReport.html");
+				attachmentJson.put("content_type", "application/htm");
+				attachmentJson.put("data", testStepResult);
+				attachmentJson.put("author", new JSONObject());
+				attachmentArr.put(attachmentJson);
+			}
 
 			String snapshotData = EncodingAPI.encodeFileToBase64Binary(TestContext.getQTestDataHolder().getScreenshotPath());
 			if (null != snapshotData) {
@@ -218,6 +229,42 @@ public class QTestIntegration {
 		}
 		requestData = req.updateJsonNodeValueInQTest(requestData, "$.test_logs[0].test_step_logs", jsonArray.toString());
 		return requestData;
+	}
+	
+	/**
+	 * This method is used to create HTML Report for each Test Case
+	 * @return String - Returns Test Step Result as a String 
+	 */
+	public static String generateReportForEachTestCase() {
+		StringBuilder htmlStringBuilder = new StringBuilder();
+		String tcId = TestExecutionDataHolder.getTestResultsMap().get("TC_ID");
+		String scenarioName = TestExecutionDataHolder.getTestResultsMap().get("SCENARIO_NAME");
+		String testStepDetails = TestExecutionDataHolder.getTestStepsResultLogs();
+
+		htmlStringBuilder.append("<html><head><title>Test Scenario Execution Report</title></head>");
+		htmlStringBuilder.append("<body><h3 style=\"font-family: Verdana;\"> Test Scenario Execution Report </h3>");
+		htmlStringBuilder.append(
+				"<h5 style=\"font-family: Verdana; text-align:left\"> Please see the information below for your test execution. </h5>");
+		htmlStringBuilder.append("<table style=\"table-layout: fixed; width: 100%;\" >");
+
+		htmlStringBuilder.append("<thead style=\"background: #0B6FA4; border-bottom: 5px solid #FFFFFF;\">");
+		htmlStringBuilder.append(
+				"<tr><th style=\"border: 1px solid #FFFFFF; padding: 15px 50px; font-size: 12px; font-weight: bold; color: #FFFFFF; border-left: 2px solid #FFFFFF; width : 75px\"> TC ID </th>");
+		htmlStringBuilder.append(
+				"<th style=\"border: 1px solid #FFFFFF; padding: 15px 100px; font-size: 12px; font-weight: bold; color: #FFFFFF; border-left: 2px solid #FFFFFF; width : 150px\"> SCENARIO NAME </th>");
+		htmlStringBuilder.append(
+				"<th style=\"border: 1px solid #FFFFFF; padding: 15px 15px; font-size: 12px; font-weight: bold; color: #FFFFFF; border-left: 2px solid #FFFFFF;\"> TEST STEP DETAILS </th></tr></thead>");
+
+		htmlStringBuilder.append("<tr><td style=\"border: 1px solid #FFFFFF; padding: 3px 5px word-wrap: break-word;\">"
+				+ tcId + "</td>");
+		htmlStringBuilder.append("<td style=\"border: 1px solid #FFFFFF; padding: 3px 5px word-wrap: break-word;\">"
+				+ scenarioName + "</td>");
+
+		htmlStringBuilder.append("<td style=\"word-wrap: break-word;\">" + testStepDetails + "</td>");
+
+		htmlStringBuilder.append("</table>" + "</body>" + "</html>");
+
+		return htmlStringBuilder.toString();
 	}
 
 }
