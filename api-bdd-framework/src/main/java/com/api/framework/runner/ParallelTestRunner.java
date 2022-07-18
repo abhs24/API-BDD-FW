@@ -1,7 +1,8 @@
 package com.api.framework.runner;
 
 import org.testng.annotations.Test;
-import com.api.framework.runner.BaseRunner;
+
+import com.api.framework.common.TestExecutionDataHolder;
 import com.api.framework.javaUtils.TestContext;
 import com.api.framework.reporting.ExtentReportTestFactory;
 
@@ -14,6 +15,7 @@ public class ParallelTestRunner extends BaseRunner {
 	public void runScenarios(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) throws Throwable {
 		ExtentReportTestFactory.createNewTest(featureWrapper.toString(), pickleWrapper.toString());
 		ExtentReportTestFactory.assignTestCategories(pickleWrapper.getPickle().getTags());
+		TestExecutionDataHolder.setTestResultsMap("SCENARIO_NAME", pickleWrapper.getPickle().getName());
 		cucumberRunner.runScenario(pickleWrapper.getPickle());
 		TestContext.getSoftAssert().assertAll();
 	}

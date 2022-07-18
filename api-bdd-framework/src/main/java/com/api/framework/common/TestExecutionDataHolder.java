@@ -30,7 +30,9 @@ public class TestExecutionDataHolder {
 	private static ThreadLocal<HashMap<String, String>> queryParamertersMap = ThreadLocal.withInitial(HashMap::new);
 	private ThreadLocal<String> attachmentPath = new ThreadLocal<String>();
 	private static ThreadLocal<HashMap<String, String>> testCaseResponseMap = ThreadLocal.withInitial(HashMap::new);
-
+	private static ThreadLocal<HashMap<String, String>> testResultsMap = ThreadLocal.withInitial(HashMap::new);
+	private static ThreadLocal<String> testStepsResultLogs= new ThreadLocal<String>();
+	
 	public String getTestCaseID() {
 		return testCaseID.get();
 	}
@@ -122,6 +124,14 @@ public class TestExecutionDataHolder {
 	public synchronized static HashMap<String, String> getTestCaseResponseMap() {
 		return testCaseResponseMap.get();
 	}
+
+	public static HashMap<String, String> getTestResultsMap() {
+		return 	testResultsMap.get();
+	}
+	
+	public static String getTestStepsResultLogs() {
+		return testStepsResultLogs.get();
+	}	
 
 	public void setTestCaseID(String testCaseID) {
 		this.testCaseID.set(testCaseID);
@@ -219,4 +229,16 @@ public class TestExecutionDataHolder {
 		TestExecutionDataHolder.testCaseResponseMap.set(testCaseResponseMap);
 	}
 
+	public static void setTestResultsMap(String headerKey, String headerValue) {
+		testResultsMap.get().put(headerKey, headerValue);
+	}
+
+	public static void setTestStepsResultLogs(String message) {
+		if (null != testStepsResultLogs.get())
+			testStepsResultLogs.set(testStepsResultLogs.get() + "<br>" + message);
+		else
+			testStepsResultLogs.set(message);
+	}
+
+	
 }
