@@ -1,25 +1,26 @@
 package com.api.framework.test.stepDefs;
 
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 import java.net.URISyntaxException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.apache.http.HttpEntity;
-import org.apache.http.ParseException;
 import org.apache.http.auth.AuthScope;
 import org.apache.http.auth.NTCredentials;
 import org.apache.http.client.config.AuthSchemes;
 import org.apache.http.client.config.RequestConfig;
+import org.apache.http.client.entity.UrlEncodedFormEntity;
 import org.apache.http.client.protocol.HttpClientContext;
 import org.apache.http.client.utils.URIBuilder;
 import org.apache.http.entity.mime.MultipartEntityBuilder;
 import org.apache.http.entity.mime.content.FileBody;
+import org.apache.http.message.BasicNameValuePair;
 import org.apache.http.protocol.HttpContext;
 import org.json.JSONObject;
 import org.slf4j.Logger;
@@ -53,6 +54,9 @@ public class RestApiStepDefinitions {
 	private HashMap<String, String> queryParams = new HashMap<String, String>();
 	private URIBuilder uriBuilder;
 	private HttpEntity entity = null;
+	private MultipartEntityBuilder multipartEntityBuilder = MultipartEntityBuilder.create();
+	private UrlEncodedFormEntity urlEncodedFormEntity = null;
+	private List<BasicNameValuePair> parameterNameValuePairs = new ArrayList<BasicNameValuePair>();
 
 	@Given("the user is verifying {string} service")
 	public void the_user_wants_to_verify(String restService) {
@@ -261,7 +265,7 @@ public class RestApiStepDefinitions {
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl(),
-						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity));
+						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity, urlEncodedFormEntity));
 
 		/******* Code block for handling Complex Json, where response is stored in a TestCaseResponseMap ******/
 		String messageFormat = TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat();
@@ -349,7 +353,7 @@ public class RestApiStepDefinitions {
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getEndPointURL(),
-						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity));
+						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity, urlEncodedFormEntity));
 
 		if (MessageProcessorFactory.getIMessageProcessorTypeInstance() == null) {
 			String messageFormat = RestHttpHandlerObjectFactory.getHttpHandlerInstance()
@@ -653,10 +657,35 @@ public class RestApiStepDefinitions {
 		File file = new File(TestContext.getTestExecutionDataHolder().getFileUploadPath());
 		FileBody fileBody = new FileBody(file);
 
-		MultipartEntityBuilder builder = MultipartEntityBuilder.create();
-		builder.addPart(strMulitpartData, fileBody);
-		entity = builder.build();
-
+		multipartEntityBuilder.addPart(strMulitpartData, fileBody);
+		entity = multipartEntityBuilder.build();
 	}
-
+	
+	@When("the user sets the request body parameter {string} as type text{string}")
+	public void the_user_sets_the_request_body_parameter_as_type_text(String key,
+			String value) {				
+		multipartEntityBuilder.addTextBody(key, value);
+		entity = multipartEntityBuilder.build();
+	}
+	
+	@When("the user sets the request request body parameter as xxx-www-form-url-encoded {string} as {string}")
+	public void the_user_sets_the_request_body_parameter_as_xxx_form_urlencoded(String parameterKey,
+			String parameterValue) {
+		
+		parameterNameValuePairs.add(new BasicNameValuePair(parameterKey, parameterValue));
+		
+		try {
+			urlEncodedFormEntity = new UrlEncodedFormEntity(parameterNameValuePairs);
+		} catch (UnsupportedEncodingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		urlEncodedFormEntity.setContentType("application/x-www-form-urlencoded");	
+		
+		ExtentLogger.info("Key " + parameterKey + " Value "
+				+ parameterValue + " added to request body as xxx-www-form-url-encode parameter");
+		logger.info("Key " + parameterKey + " Value "
+				+ parameterValue + " added to request body as xxx-www-form-url-encode parameter");		
+	}
 }
