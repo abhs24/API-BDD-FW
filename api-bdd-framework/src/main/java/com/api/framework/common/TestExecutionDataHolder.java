@@ -25,6 +25,7 @@ public class TestExecutionDataHolder {
 	private ThreadLocal<String> testCasePreProcessNodeName = new ThreadLocal<String>();
 	private ThreadLocal<String> restService = new ThreadLocal<String>();
 	private ThreadLocal<String> endPointURL = new ThreadLocal<String>();
+	private ThreadLocal<String> applicationName = new ThreadLocal<String>();
 	private HashMap<String, String> headersMap = new HashMap<String, String>();
 	private static Map<String, String> testSuiteLevelPropertyMap = new HashMap<String, String>();
 	private static ThreadLocal<HashMap<String, String>> queryParamertersMap = ThreadLocal.withInitial(HashMap::new);
@@ -43,6 +44,10 @@ public class TestExecutionDataHolder {
 
 	public String getEndPointURL() {
 		return endPointURL.get();
+	}
+	
+	public String getApplicationName() {
+		return applicationName.get();
 	}
 
 	public String getRestService() {
@@ -207,6 +212,10 @@ public class TestExecutionDataHolder {
 
 	public void setEndPointURL(String endPointURL) {
 		this.endPointURL.set(endPointURL);
+	}
+	
+	public void setApplicationName(String applicationName) {
+		this.applicationName.set(applicationName);
 	}
 
 	public void setTestCasePreProcessNodeName(String testCasePreProcessNodeName) {
