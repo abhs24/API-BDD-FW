@@ -11,6 +11,7 @@ import java.util.Map;
 
 import org.apache.http.Header;
 import org.apache.http.HttpEntity;
+import org.apache.http.client.entity.UrlEncodedFormEntity;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpDelete;
 import org.apache.http.client.methods.HttpGet;
@@ -41,7 +42,7 @@ public class RestHttpHandler {
 	 * @return httpResponseFromServer as String
 	 */
 	public String getHttpResponseUsingHttpRestMethod(String httpRestMethod, String request, String uri,
-			Map<String, String> headerMap, HttpContext localContext, HttpEntity multipartEntity) {
+			Map<String, String> headerMap, HttpContext localContext, HttpEntity multipartEntity, UrlEncodedFormEntity urlEncodedFormEntity) {
 
 		if (httpRestMethod.isEmpty())
 			return null;
@@ -52,7 +53,7 @@ public class RestHttpHandler {
 			break;
 
 		case "POST":
-			httpResponseFromServer = sendPostRestApiToServer(request, uri, headerMap, localContext, multipartEntity);
+			httpResponseFromServer = sendPostRestApiToServer(request, uri, headerMap, localContext, multipartEntity, urlEncodedFormEntity);
 			break;
 
 		case "PUT":
@@ -167,7 +168,7 @@ public class RestHttpHandler {
 	 */
 	public String sendGetRestApiToServer(String uri,Map<String, String> headerMap, HttpContext localContext) {
 
-		CloseableHttpClient httpClient = HttpClients.createDefault();
+		CloseableHttpClient httpClient = HttpClients.createSystem();
 		HttpGet httpGetRequest = new HttpGet(uri);
 		String httpGetResponse = "";
 		int statusCode=0;
@@ -204,9 +205,9 @@ public class RestHttpHandler {
 	 * @param multipartEntity - Entity for file upload
 	 * @return httpPostResponse as String
 	 */
-	public String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext, HttpEntity multipartEntity) {
+	public String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext, HttpEntity multipartEntity, UrlEncodedFormEntity urlEncodedFormEntity) {
 
-		CloseableHttpClient httpClient = HttpClients.createDefault();
+		CloseableHttpClient httpClient = HttpClients.createSystem();
 		HttpPost httpPostRequest = new HttpPost(uri);
 		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
@@ -222,6 +223,9 @@ public class RestHttpHandler {
 		try {
 			if(null != multipartEntity)
 				httpPostRequest.setEntity(multipartEntity);
+			
+			if(null != urlEncodedFormEntity)
+				httpPostRequest.setEntity(urlEncodedFormEntity);
 			
 			if (request != null) {
 				entity = new StringEntity(request,StandardCharsets.UTF_8);
@@ -255,7 +259,7 @@ public class RestHttpHandler {
 	 * @return httpPutResponse as String
 	 */
 	public String sendPutRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
-		CloseableHttpClient httpClient = HttpClients.createDefault();
+		CloseableHttpClient httpClient = HttpClients.createSystem();
 		HttpPut httpPutRequest = new HttpPut(uri);
 		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
@@ -299,7 +303,7 @@ public class RestHttpHandler {
 	 */
 	public String sendDeleteRestApiToServer(String uri,Map<String, String> headerMap, HttpContext localContext) {
 
-		CloseableHttpClient httpClient = HttpClients.createDefault();
+		CloseableHttpClient httpClient = HttpClients.createSystem();
 		HttpDelete httpDeleteRequest = new HttpDelete(uri);
 		String httpDeleteResponse = "";
 		CloseableHttpResponse closeableHttpResponse;
@@ -337,7 +341,7 @@ public class RestHttpHandler {
 	 */
 	public String sendOptionsRestApiToServer(String uri, HttpContext localContext) {
 
-		CloseableHttpClient httpClient = HttpClients.createDefault();
+		CloseableHttpClient httpClient = HttpClients.createSystem();
 		HttpOptions httpOptionsRequest = new HttpOptions(uri);
 		String httpOptionsResponse = "";
 		CloseableHttpResponse closeableHttpResponse;
@@ -369,7 +373,7 @@ public class RestHttpHandler {
 	 */
 	public String sendHeadRestApiToServer(String uri, HttpContext localContext) {
 
-		CloseableHttpClient httpClient = HttpClients.createDefault();
+		CloseableHttpClient httpClient = HttpClients.createSystem();
 		HttpHead httpHeadRequest = new HttpHead(uri);
 		String httpHeadResponse = "";
 		CloseableHttpResponse closeableHttpResponse;
@@ -402,7 +406,7 @@ public class RestHttpHandler {
 	 */
 	public String sendPatchRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
 
-		CloseableHttpClient httpClient = HttpClients.createDefault();
+		CloseableHttpClient httpClient = HttpClients.createSystem();
 		HttpPatch httpPatchRequest = new HttpPatch(uri);
 		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
@@ -444,7 +448,7 @@ public class RestHttpHandler {
 	 */
 	public String sendTraceRestApiToServer(String uri, HttpContext localContext) {
 
-		CloseableHttpClient httpClient = HttpClients.createDefault();
+		CloseableHttpClient httpClient = HttpClients.createSystem();
 		HttpTrace httpTraceRequest = new HttpTrace(uri);
 		
 		String httpPatchResponse = "";
