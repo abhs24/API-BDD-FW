@@ -282,7 +282,7 @@ Feature: Client Specific Feature
       |   11 | api				|	JSON          | application/json;charset=utf-8 	| null        |     
       
 		@UploadFormDataParameter
-  Scenario: Send 'x-www-form-UrlEncoded' as request body parameter.
+  Scenario: Send text format form data as request body parameter.
     Given Test Case id is "TC_ID_<SrNo>"
     When the user sets the request header parameter "Authorization" as "system XYZ"
     And the user sets the request body parameter "FormDataParameterKey" as type text "FormDataParameterValue"
@@ -293,7 +293,7 @@ Feature: Client Specific Feature
     @XWwwFormUrlEncodedParams
   Scenario: Send 'x-www-form-UrlEncoded' as request body parameter.
     Given Test Case id is "TC_ID_<SrNo>"
-    When the user sets the request request body parameter as xxx-www-form-url-encoded "UrlEncodedParameterKey" as "UrlEncodedParameterValue"
+    When the user sets the request body parameter as xxx-www-form-url-encoded "UrlEncodedParameterKey" as "UrlEncodedParameterValue"
     And the user sends the "POST" request to endpoint URI "/v1/upload-doc/upload"
     #And the user sends the "POST" request to base URI
     Then the user verifies status code as "200"  
