@@ -668,7 +668,7 @@ public class RestApiStepDefinitions {
 		entity = multipartEntityBuilder.build();
 	}
 	
-	@When("the user sets the request request body parameter as xxx-www-form-url-encoded {string} as {string}")
+	@When("the user sets the request body parameter as xxx-www-form-url-encoded {string} as {string}")
 	public void the_user_sets_the_request_body_parameter_as_xxx_form_urlencoded(String parameterKey,
 			String parameterValue) {
 		
@@ -677,7 +677,6 @@ public class RestApiStepDefinitions {
 		try {
 			urlEncodedFormEntity = new UrlEncodedFormEntity(parameterNameValuePairs);
 		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		

@@ -30,8 +30,8 @@ public class DBUtils {
 	private static String output = "";
 	private static ResultSet rs = null;
 	private static PreparedStatement prepStmt = null;
-	private static List<Map<String, Object>> listOfMap = new ArrayList<Map<String, Object>>();
-
+	private static List<Map<String, Object>> listOfMap = null;
+	
 	static {
 		if (PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required") != null && PropertyHolder.testSuiteConfigurationsProperties.getProperty("database.testing.required").equalsIgnoreCase("yes")) {
 			driver = PropertyHolder.testSuiteConfigurationsProperties.getProperty("driver.class.name");
@@ -159,7 +159,7 @@ public class DBUtils {
 	 * @return listOfMap - Result of execution as Map
 	 */
 	public static List<Map<String, Object>> executeQueryAndReturnResultInListOfMaps(Connection con, String query) {
-
+		listOfMap = new ArrayList<Map<String, Object>>();
 		try {
 			prepStmt = con.prepareStatement(query);
 			boolean query_exec_status = prepStmt.execute(query);
@@ -211,7 +211,7 @@ public class DBUtils {
 	 * @return json - Result of query execution, JSON object as String
 	 */
 	public static String executeQueryAndReturnResultInJson(Connection con, String query){
-
+		listOfMap = new ArrayList<Map<String, Object>>();
 		try {
 			prepStmt = con.prepareStatement(query);
 			boolean query_exec_status = prepStmt.execute(query);
