@@ -233,8 +233,8 @@ public class RestApiStepDefinitions {
 			} catch (URISyntaxException e) {
 				logger.error(
 						"****** ERROR !!! There's an issue while creating URIBuilder object. Please verify base uri in property file.");
-				ExtentReportTestFactory.getTest().error(
-						"There's an issue while creating URIBuilder object. Please verify base uri in property file.");
+//				ExtentReportTestFactory.getTest().error(
+//						"There's an issue while creating URIBuilder object. Please verify base uri in property file.");
 				e.printStackTrace();
 			}
 
@@ -309,8 +309,8 @@ public class RestApiStepDefinitions {
 			} catch (URISyntaxException e) {
 				logger.error(
 						"****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpoint uri.");
-				ExtentReportTestFactory.getTest()
-						.error("There's an issue while creating URIBuilder object. Please verify endpoint uri.");
+//				ExtentReportTestFactory.getTest()
+//						.error("There's an issue while creating URIBuilder object. Please verify endpoint uri.");
 				e.printStackTrace();
 			}
 
@@ -617,8 +617,8 @@ public class RestApiStepDefinitions {
 		} catch (NotFoundException | IOException e) {
 			logger.error(
 					"****** ERROR !!! There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
-			ExtentReportTestFactory.getTest().error(
-					"There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
+//			ExtentReportTestFactory.getTest().error(
+//					"There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
 			e.printStackTrace();
 		}
 		logger.info("The JSON Data is :" + jsonData);

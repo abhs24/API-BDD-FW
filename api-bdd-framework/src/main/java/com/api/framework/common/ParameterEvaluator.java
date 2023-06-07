@@ -83,8 +83,8 @@ public class ParameterEvaluator {
 		} catch (Exception e) {
 			e.printStackTrace();
 			logger.error("There is some problem in Evaluating Parameter. Please check logs for more details");
-			ExtentReportTestFactory.getTest()
-					.error("There is some problem in Evaluating Parameter. Please check logs for more details");
+//			ExtentReportTestFactory.getTest()
+//					.error("There is some problem in Evaluating Parameter. Please check logs for more details");
 		}
 		return processedParameter;
 		

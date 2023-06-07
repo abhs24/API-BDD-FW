@@ -174,9 +174,9 @@ public class UtilityFunctions {
 		} catch (IOException e) {
 			logger.error("*********ERROR : Exception occurred while fetching request template at path '" + fileName
 					+ "'. Please check if the template is present or template name contains file extension");
-			ExtentReportTestFactory.getTest()
-					.error("*********ERROR : Exception occurred while fetching request template at path '" + fileName
-							+ "'. Please check if the template is present or template name contains file extension");
+//			ExtentReportTestFactory.getTest()
+//					.error("*********ERROR : Exception occurred while fetching request template at path '" + fileName
+//							+ "'. Please check if the template is present or template name contains file extension");
 			e.printStackTrace();
 		}
 		return outputString;
