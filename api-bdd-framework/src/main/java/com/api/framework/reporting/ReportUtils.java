@@ -52,7 +52,7 @@ public class ReportUtils {
 			Markup m = MarkupHelper.createTable(data);
 			
 			ExtentReportTestFactory.createNewTest("Test Execution Statistics", "Summary Report");
-			ExtentReportTestFactory.getTest().log(Status.INFO, m);
+			ExtentLogger.info(m);
 			
 		} catch (Exception e) {
 			e.printStackTrace();

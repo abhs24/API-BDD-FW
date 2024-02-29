@@ -88,7 +88,7 @@ public class RestApiStepDefinitions {
 	/**
 	 * Step Definition for using qTest Integration Capability of framework
 	 * 
-	 * @param testId - Test Case Id as in the qTest
+	 * @param testId     - Test Case Id as in the qTest
 	 * @param moduleName - Name of the module where results can be stored
 	 */
 	@Given("user execute testcase Id {string} and module {string}")
@@ -96,7 +96,7 @@ public class RestApiStepDefinitions {
 		testId = ParameterEvaluator.evaluateParameter(testId);
 		moduleName = ParameterEvaluator.evaluateParameter(moduleName);
 		TestContext.getQTestDataHolder().setTestIdAndModuleName(testId, moduleName);
-		
+
 		TestContext.getTestExecutionDataHolder().setTestCaseID(testId);
 		ExtentLogger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
 		logger.info("Test case ID is :" + TestContext.getTestExecutionDataHolder().getTestCaseID());
@@ -219,9 +219,9 @@ public class RestApiStepDefinitions {
 		ExtentLogger.info("REST Method being executed :<b>" + restHttpMethod + "</b>");
 		logger.info("REST Method being executed :" + restHttpMethod);
 
-		if(!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
-			logger.info("Query Parameters are : "+TestExecutionDataHolder.getQueryParamertersMap());
-			ExtentLogger.info("Query Parameters are : "+ TestExecutionDataHolder.getQueryParamertersMap());
+		if (!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
+			logger.info("Query Parameters are : " + TestExecutionDataHolder.getQueryParamertersMap());
+			ExtentLogger.info("Query Parameters are : " + TestExecutionDataHolder.getQueryParamertersMap());
 
 			try {
 				if (null != TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl()) {
@@ -233,8 +233,8 @@ public class RestApiStepDefinitions {
 			} catch (URISyntaxException e) {
 				logger.error(
 						"****** ERROR !!! There's an issue while creating URIBuilder object. Please verify base uri in property file.");
-//				ExtentReportTestFactory.getTest().error(
-//						"There's an issue while creating URIBuilder object. Please verify base uri in property file.");
+				ExtentLogger.error(
+						"****** ERROR !!! There's an issue while creating URIBuilder object. Please verify base uri in property file.");
 				e.printStackTrace();
 			}
 
@@ -243,11 +243,11 @@ public class RestApiStepDefinitions {
 
 			TestContext.getTestExecutionDataHolder().setTestCaseApplicationUrl(uriBuilder.toString());
 		}
-		
-		if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+
+		if (null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
 			ExtentLogger.info("Request Body : \n");
-			ExtentLogger.info(
-					MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
+			ExtentLogger.info(MarkupHelper
+					.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
 
 			logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
 		} else
@@ -260,16 +260,21 @@ public class RestApiStepDefinitions {
 
 		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
 		TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
-		
+
 		TestContext.getTestExecutionDataHolder().setTestCaseHttpResponse(
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getTestCaseApplicationUrl(),
-						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity, urlEncodedFormEntity));
+						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity,
+						urlEncodedFormEntity));
 
-		/******* Code block for handling Complex Json, where response is stored in a TestCaseResponseMap ******/
+		/*******
+		 * Code block for handling Complex Json, where response is stored in a
+		 * TestCaseResponseMap
+		 ******/
 		String messageFormat = TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat();
-		if (messageFormat.equalsIgnoreCase("JSON")&& TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse().startsWith("{")) {
+		if (messageFormat.equalsIgnoreCase("JSON")
+				&& TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse().startsWith("{")) {
 			try {
 				JsonHandler.storeJsonInMap(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
 						TestExecutionDataHolder.getTestCaseResponseMap());
@@ -282,7 +287,7 @@ public class RestApiStepDefinitions {
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
 		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
-		
+
 	}
 
 	@When("the user sends the {string} request to endpoint URI {string}")
@@ -293,9 +298,9 @@ public class RestApiStepDefinitions {
 
 		endPoint = ParameterEvaluator.evaluateEndpointUri(endPoint);
 
-		if(!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
-			logger.info("Query Parameters are : "+TestExecutionDataHolder.getQueryParamertersMap());
-			ExtentLogger.info("Query Parameters are : "+ TestExecutionDataHolder.getQueryParamertersMap());
+		if (!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
+			logger.info("Query Parameters are : " + TestExecutionDataHolder.getQueryParamertersMap());
+			ExtentLogger.info("Query Parameters are : " + TestExecutionDataHolder.getQueryParamertersMap());
 
 			try {
 				if (null != TestContext.getTestExecutionDataHolder().getRestService()) {
@@ -309,8 +314,8 @@ public class RestApiStepDefinitions {
 			} catch (URISyntaxException e) {
 				logger.error(
 						"****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpoint uri.");
-//				ExtentReportTestFactory.getTest()
-//						.error("There's an issue while creating URIBuilder object. Please verify endpoint uri.");
+				ExtentLogger.error(
+						"****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpoint uri.");
 				e.printStackTrace();
 			}
 
@@ -335,8 +340,9 @@ public class RestApiStepDefinitions {
 		logger.info("REST API request will be sent to End point URL : "
 				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
 
-		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH") || restHttpMethod.contains("DELETE")) {
-			if(null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")
+				|| restHttpMethod.contains("DELETE")) {
+			if (null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
 				ExtentLogger.info("Request Body : \n");
 
 				ExtentLogger.info(MarkupHelper
@@ -348,12 +354,13 @@ public class RestApiStepDefinitions {
 
 		TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
 		TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
-		
+
 		TestContext.getTestExecutionDataHolder().setTestCaseHttpResponse(
 				RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
 						TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
 						TestContext.getTestExecutionDataHolder().getEndPointURL(),
-						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity, urlEncodedFormEntity));
+						TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity,
+						urlEncodedFormEntity));
 
 		if (MessageProcessorFactory.getIMessageProcessorTypeInstance() == null) {
 			String messageFormat = RestHttpHandlerObjectFactory.getHttpHandlerInstance()
@@ -363,10 +370,14 @@ public class RestApiStepDefinitions {
 					.getMessageProcessorInstance(messageFormat);
 			MessageProcessorFactory.setIMessageProcessorTypeInstance(iMessageProcessor);
 		}
-		
-		/******* Code block for handling Complex Json, where response is stored in a TestCaseResponseMap ******/
+
+		/*******
+		 * Code block for handling Complex Json, where response is stored in a
+		 * TestCaseResponseMap
+		 ******/
 		String messageFormat = TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat();
-		if (messageFormat.equalsIgnoreCase("JSON") && TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse().startsWith("{")) {
+		if (messageFormat.equalsIgnoreCase("JSON")
+				&& TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse().startsWith("{")) {
 			try {
 				JsonHandler.storeJsonInMap(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
 						TestExecutionDataHolder.getTestCaseResponseMap());
@@ -438,7 +449,7 @@ public class RestApiStepDefinitions {
 		ExtentLogger
 				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
 		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
-	
+
 	}
 
 	@When("the user stores response node {string} value in property {string}")
@@ -617,8 +628,8 @@ public class RestApiStepDefinitions {
 		} catch (NotFoundException | IOException e) {
 			logger.error(
 					"****** ERROR !!! There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
-//			ExtentReportTestFactory.getTest().error(
-//					"There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
+			ExtentLogger.error(
+					"****** ERROR !!! There is some problem with the QRCode image or its path. Please verify QRCode image or it's path");
 			e.printStackTrace();
 		}
 		logger.info("The JSON Data is :" + jsonData);
@@ -660,31 +671,30 @@ public class RestApiStepDefinitions {
 		multipartEntityBuilder.addPart(strMulitpartData, fileBody);
 		entity = multipartEntityBuilder.build();
 	}
-	
+
 	@When("the user sets the request body parameter {string} as type text{string}")
-	public void the_user_sets_the_request_body_parameter_as_type_text(String key,
-			String value) {				
+	public void the_user_sets_the_request_body_parameter_as_type_text(String key, String value) {
 		multipartEntityBuilder.addTextBody(key, value);
 		entity = multipartEntityBuilder.build();
 	}
-	
+
 	@When("the user sets the request body parameter as xxx-www-form-url-encoded {string} as {string}")
 	public void the_user_sets_the_request_body_parameter_as_xxx_form_urlencoded(String parameterKey,
 			String parameterValue) {
-		
+
 		parameterNameValuePairs.add(new BasicNameValuePair(parameterKey, parameterValue));
-		
+
 		try {
 			urlEncodedFormEntity = new UrlEncodedFormEntity(parameterNameValuePairs);
 		} catch (UnsupportedEncodingException e) {
 			e.printStackTrace();
 		}
-		
-		urlEncodedFormEntity.setContentType("application/x-www-form-urlencoded");	
-		
-		ExtentLogger.info("Key " + parameterKey + " Value "
-				+ parameterValue + " added to request body as xxx-www-form-url-encode parameter");
-		logger.info("Key " + parameterKey + " Value "
-				+ parameterValue + " added to request body as xxx-www-form-url-encode parameter");		
+
+		urlEncodedFormEntity.setContentType("application/x-www-form-urlencoded");
+
+		ExtentLogger.info("Key " + parameterKey + " Value " + parameterValue
+				+ " added to request body as xxx-www-form-url-encode parameter");
+		logger.info("Key " + parameterKey + " Value " + parameterValue
+				+ " added to request body as xxx-www-form-url-encode parameter");
 	}
 }

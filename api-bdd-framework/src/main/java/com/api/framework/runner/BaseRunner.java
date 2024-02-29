@@ -60,8 +60,6 @@ public class BaseRunner extends AbstractTestNGCucumberTests{
 
 	@Test(groups = "cucumber", description = "Runs Cucumber Scenarios", dataProvider = "scenarios")
 	public void runScenario(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) {
-//		TestMetaData.setFeatureWrapper(featureWrapper);
-//		TestMetaData.setPickleWrapper(pickleWrapper);
 		
 		super.runScenario(pickleWrapper, featureWrapper);
 	}
@@ -85,7 +83,6 @@ public class BaseRunner extends AbstractTestNGCucumberTests{
 				logger.info("'database.testing.required' flag is set to 'no' or missing or is invalid in 'test-suite-config.properties' file. If you want to perform database testing, please set 'database.testing.required' property as 'yes'.");
 			}
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
