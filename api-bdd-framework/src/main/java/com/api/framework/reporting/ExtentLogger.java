@@ -42,7 +42,7 @@ public class ExtentLogger {
 	}
 	
 	public static void assignCategory(String category) {
-		ExtentReportTestFactory.getTest().assignCategory(category);
+		ExtentCucumberAdapter.getCurrentStep().assignCategory(category);
 	}
 
 	public static void warning(String message) {
