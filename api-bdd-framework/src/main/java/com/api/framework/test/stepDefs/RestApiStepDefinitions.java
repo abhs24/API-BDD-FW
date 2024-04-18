@@ -249,7 +249,10 @@ public class RestApiStepDefinitions {
 			ExtentLogger.info(MarkupHelper
 					.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
 
-			logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+			if (PropertyHolder.testSuiteConfigurationsProperties.getProperty("enableDebugLogging")
+					.equalsIgnoreCase("yes"))
+				logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+
 		} else
 			logger.info("Warning! You are passing Request Template as Empty.");
 
@@ -347,7 +350,10 @@ public class RestApiStepDefinitions {
 
 				ExtentLogger.info(MarkupHelper
 						.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
-				logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+				if (PropertyHolder.testSuiteConfigurationsProperties.getProperty("enableDebugLogging")
+						.equalsIgnoreCase("yes"))
+					logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+
 			} else
 				logger.info("Warning! You are passing Request Template as Empty.");
 		}
@@ -422,7 +428,10 @@ public class RestApiStepDefinitions {
 			if (null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
 				ExtentLogger.info(MarkupHelper
 						.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
-				logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+				if (PropertyHolder.testSuiteConfigurationsProperties.getProperty("enableDebugLogging")
+						.equalsIgnoreCase("yes"))
+					logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+
 			} else
 				logger.info("Warning! You are passing Request Template as Empty.");
 		}
