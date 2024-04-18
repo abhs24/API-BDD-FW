@@ -1,27 +1,23 @@
 package com.api.framework.runner;
-import io.cucumber.testng.AbstractTestNGCucumberTests;
-import io.cucumber.testng.FeatureWrapper;
-import io.cucumber.testng.PickleWrapper;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.ITestContext;
-import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Listeners;
-import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import com.api.framework.common.DBUtils;
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.javaUtils.TestContext;
-import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.listeners.ApiTestListener;
 import com.api.framework.qTest.QTestIntegration;
 import com.api.framework.reporting.ExtentReportTestFactory;
+import com.api.framework.reporting.ReportUtils;
 
+import io.cucumber.testng.AbstractTestNGCucumberTests;
+import io.cucumber.testng.FeatureWrapper;
+import io.cucumber.testng.PickleWrapper;
 import io.cucumber.testng.TestNGCucumberRunner;
 
 @Listeners(ApiTestListener.class)
@@ -67,7 +63,7 @@ public class BaseRunner extends AbstractTestNGCucumberTests{
 
 	@AfterSuite
 	public void afterSuite(ITestContext testContext) {
-		// ReportUtils.generateExecutionStatistics(testContext);
+		 ReportUtils.generateExecutionStatistics(testContext);
 		// ExtentReportTestFactory.addTestExecutionDataHolderToMap(testExecutionDataHolder.getTestCaseID(),
 		// testExecutionDataHolder);
 		ExtentReportTestFactory.flushReport();

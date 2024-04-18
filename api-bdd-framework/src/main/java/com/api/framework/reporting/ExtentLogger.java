@@ -46,7 +46,7 @@ public class ExtentLogger {
 	}
 
 	public static void warning(String message) {
-		ExtentCucumberAdapter.getCurrentStep().log(Status.WARNING, message);
+		ExtentCucumberAdapter.getCurrentStep().log(Status.WARNING, "[WARNING] : " + message);
 		TestExecutionDataHolder.setTestStepsResultLogs("[WARNING]" + "	" + message);
 	}
 	
