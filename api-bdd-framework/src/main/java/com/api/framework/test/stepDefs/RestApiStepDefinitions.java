@@ -249,8 +249,8 @@ public class RestApiStepDefinitions {
 			ExtentLogger.info(MarkupHelper
 					.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
 
-			if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enableDebugLogging")
-					&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enableDebugLogging")
+			if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+					&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
 							.equalsIgnoreCase("yes"))
 				logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
 
@@ -351,8 +351,8 @@ public class RestApiStepDefinitions {
 
 				ExtentLogger.info(MarkupHelper
 						.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
-				if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enableDebugLogging")
-						&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enableDebugLogging")
+				if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+						&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
 								.equalsIgnoreCase("yes"))
 					logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
 
@@ -430,8 +430,8 @@ public class RestApiStepDefinitions {
 			if (null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
 				ExtentLogger.info(MarkupHelper
 						.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
-				if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enableDebugLogging")
-						&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enableDebugLogging")
+				if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+						&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
 								.equalsIgnoreCase("yes"))
 					logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
 
