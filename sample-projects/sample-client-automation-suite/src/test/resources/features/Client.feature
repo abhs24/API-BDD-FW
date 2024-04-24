@@ -5,6 +5,8 @@ Feature: Client Specific Feature
     # Given Test Case id is "TC_ID_1"
     # ************* This step can be used if we want to use Qtest Integration ************************
     Given user execute testcase Id "TC-16" and module 'TestCases->Subject->CMF->2019 Test Cases->19.6.1 test cases->Defects'
+	# ************* This step can be used if we want to use Rally Integration ************************
+ 	Given User execute testcases Id "TC323180" and testSet 'TS999' in Rally
     # XML
     When the user gets "XML" request template having name as "TestCaseTemplate"
     And the user sets the request header parameter "content-type" as "<contentType>"

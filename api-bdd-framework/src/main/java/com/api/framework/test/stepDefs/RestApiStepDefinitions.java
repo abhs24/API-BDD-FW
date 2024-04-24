@@ -42,6 +42,7 @@ import com.api.framework.reporting.ExtentLogger;
 import com.api.framework.reporting.ExtentReportTestFactory;
 import com.aventstack.extentreports.markuputils.MarkupHelper;
 import com.google.zxing.NotFoundException;
+import com.rally.utils.RallyContext;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -708,5 +709,11 @@ public class RestApiStepDefinitions {
 				+ " added to request body as xxx-www-form-url-encode parameter");
 		logger.info("Key " + parameterKey + " Value " + parameterValue
 				+ " added to request body as xxx-www-form-url-encode parameter");
+	}
+	
+	@Given("User execute testcases Id {string} and testSet {string} in Rally")
+	public void user_execute_testcases_Id_and_testSet_in_Rally(String testId, String testSetId) {
+		 RallyContext.getRallyDataHolder().setTestIdandTestSet(testId, testSetId);
+		 RallyContext.getRallyDataHolder().setAttachmentPath("attachmentPath");
 	}
 }

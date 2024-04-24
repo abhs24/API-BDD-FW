@@ -19,6 +19,7 @@ import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.FeatureWrapper;
 import io.cucumber.testng.PickleWrapper;
 import io.cucumber.testng.TestNGCucumberRunner;
+import com.rally.utils.RallyIntegration;
 
 @Listeners(ApiTestListener.class)
 public class BaseRunner extends AbstractTestNGCucumberTests{
@@ -49,6 +50,25 @@ public class BaseRunner extends AbstractTestNGCucumberTests{
 		} catch (Exception e) {
 			logger.error(
 					"Please check 'QTestServerURL' Properties are configured correctly in 'qtest-configuration.properties' file");
+		}
+		
+		//rally integration
+		try {
+			if (PropertyHolder.testSuiteConfigurationsProperties.getProperty("rally.integration.required") != null
+					&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("rally.integration.required")
+					.equalsIgnoreCase("yes")) {
+				RallyIntegration rallyIntegration = new RallyIntegration(
+						PropertyHolder.testSuiteConfigurationsProperties.getProperty("Rally_token"),
+						PropertyHolder.testSuiteConfigurationsProperties.getProperty("RallyServerURL"),
+						PropertyHolder.testSuiteConfigurationsProperties.getProperty("ApplicationName"));
+				rallyIntegration.setUp();
+			} else
+				logger.info(
+						"Rally Integration set to false or 'rally.integration.required' property is missing in 'test-suite-config.properties' file");
+
+		} catch (Exception e) {
+			logger.error(
+					"Please check 'RallyServerURL' Properties are configured correctly in 'rally-configuration.properties' file");
 		}
 
 	}

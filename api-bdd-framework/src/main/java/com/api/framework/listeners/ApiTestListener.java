@@ -18,6 +18,8 @@ import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.message.processor.MessageProcessorFactory;
 import com.api.framework.qTest.QTestIntegration;
 import com.api.framework.reporting.ExtentLogger;
+import com.rally.utils.RallyContext;
+import com.rally.utils.RallyIntegration;
 
 public class ApiTestListener implements IInvokedMethodListener {
 	
@@ -38,6 +40,11 @@ public class ApiTestListener implements IInvokedMethodListener {
 			RestHttpHandlerObjectFactory.createInstance();
 			RuntimeTestDataHolder.setRunTimeTestData(new HashMap<String, String>());
 			TestContext.setQTestDataHolder();
+			if (PropertyHolder.testSuiteConfigurationsProperties.getProperty("rally.integration.required") != null){
+				RallyContext.setRallyDataHolder();
+				RallyContext.getRallyDataHolder().setRallyIntegrationStatus(
+						PropertyHolder.testSuiteConfigurationsProperties.getProperty("rally.integration.required"));
+			}
 			softAssert = new SoftAssert();
 			TestContext.setSoftAssert(softAssert);	
 			
@@ -89,6 +96,13 @@ public class ApiTestListener implements IInvokedMethodListener {
 				logger.info("QTest Integration is enabled but Test case Id is not specified");
 		} else
 			logger.info("QTest Integration is not enabled!!!");
+		
+		if (RallyContext.getRallyDataHolder().getRallyIntegrationStatus()) {
+			if(RallyContext.getRallyDataHolder().getTestId() != null) {
+				RallyIntegration.tearDown_BDD(PropertyHolder.testSuiteConfigurationsProperties.getProperty("BuildNumber"),
+						testResult, "");	
+			}
+		}
 
         float lExecutionTime = (float) ((testResult.getEndMillis() - testResult.getStartMillis()) / 1000);
         logger.info("Test Execution Time : " +String.format("%.2f", lExecutionTime)+ " sec.");
