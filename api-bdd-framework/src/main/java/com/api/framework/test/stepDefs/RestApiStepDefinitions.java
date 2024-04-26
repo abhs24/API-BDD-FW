@@ -711,7 +711,7 @@ public class RestApiStepDefinitions {
 				+ " added to request body as xxx-www-form-url-encode parameter");
 	}
 	
-	@Given("User execute testcases Id {string} and testSet {string} in Rally")
+	@Given("user execute testcase Id {string} and testSet {string} in rally")
 	public void user_execute_testcases_Id_and_testSet_in_Rally(String testId, String testSetId) {
 		 RallyContext.getRallyDataHolder().setTestIdandTestSet(testId, testSetId);
 		 RallyContext.getRallyDataHolder().setAttachmentPath("attachmentPath");
