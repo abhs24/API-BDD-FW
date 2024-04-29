@@ -1,23 +1,29 @@
 package com.api.framework.runner;
 
 import org.testng.annotations.Test;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.api.framework.common.TestExecutionDataHolder;
 import com.api.framework.javaUtils.TestContext;
-import com.api.framework.reporting.ExtentReportTestFactory;
-
+import org.testng.annotations.DataProvider;
 import io.cucumber.testng.FeatureWrapper;
 import io.cucumber.testng.PickleWrapper;
 
 public class ParallelTestRunner extends BaseRunner {
 
-	@Test(groups = "cucumber", description = "Runs Cucumber Feature", dataProvider = "cucumber-examples-parallel")
-	public void runScenarios(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) throws Throwable {
-		ExtentReportTestFactory.createNewTest(featureWrapper.toString(), pickleWrapper.toString());
-		ExtentReportTestFactory.assignTestCategories(pickleWrapper.getPickle().getTags());
-		TestExecutionDataHolder.setTestResultsMap("SCENARIO_NAME", pickleWrapper.getPickle().getName());
-		cucumberRunner.runScenario(pickleWrapper.getPickle());
-		TestContext.getSoftAssert().assertAll();
+	private static final Logger logger = LoggerFactory.getLogger(ParallelTestRunner.class);
+
+	@Override
+	@DataProvider(parallel = true)
+	public Object[][] scenarios() {
+		Object[][] cucumberScenarios = null;
+		try {
+			cucumberScenarios = super.scenarios();
+		} catch (Exception e) {
+			logger.error("!!!!!!!!!!!!ERROR Please check feature file if there are any lexical errors!!!");
+		}
+		return cucumberScenarios;
 	}
+	
 
 }

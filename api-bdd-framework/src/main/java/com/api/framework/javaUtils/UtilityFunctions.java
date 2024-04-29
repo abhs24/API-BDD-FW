@@ -19,6 +19,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.api.framework.common.PropertyHolder;
+import com.api.framework.reporting.ExtentLogger;
 import com.api.framework.reporting.ExtentReportTestFactory;
 import com.api.framework.xmlUtils.XmlHandler;
 import com.mifmif.common.regex.Generex;
@@ -174,9 +175,8 @@ public class UtilityFunctions {
 		} catch (IOException e) {
 			logger.error("*********ERROR : Exception occurred while fetching request template at path '" + fileName
 					+ "'. Please check if the template is present or template name contains file extension");
-			ExtentReportTestFactory.getTest()
-					.error("*********ERROR : Exception occurred while fetching request template at path '" + fileName
-							+ "'. Please check if the template is present or template name contains file extension");
+			ExtentLogger.error("*********ERROR : Exception occurred while fetching request template at path '" + fileName
+					+ "'. Please check if the template is present or template name contains file extension");
 			e.printStackTrace();
 		}
 		return outputString;

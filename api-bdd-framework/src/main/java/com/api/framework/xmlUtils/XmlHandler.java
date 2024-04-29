@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xml.sax.InputSource;
 
+import com.api.framework.common.PropertyHolder;
 import com.api.framework.reporting.ExtentLogger;
 
 public class XmlHandler {
@@ -63,9 +64,8 @@ public class XmlHandler {
 			templatePath = objXmlDocument.asXML();
 		} catch (Exception e) {
 			e.printStackTrace();
-			loggerPrinter(false,
-					"!!! Exception occurred while fetching request template at path '" + templatePath
-							+ "'. Please check if the template is present or template name contains file extension");
+			loggerPrinter(false, "!!! Exception occurred while fetching request template at path '" + templatePath
+					+ "'. Please check if the template is present or template name contains file extension");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
@@ -148,9 +148,10 @@ public class XmlHandler {
 
 	/**
 	 * This method will update the XMl node value
-	 * @param doc - XML document as instance of Document
+	 * 
+	 * @param doc         - XML document as instance of Document
 	 * @param xpathOfNode - xpath of node as String
-	 * @param newValue - Node value to be updated as String
+	 * @param newValue    - Node value to be updated as String
 	 */
 	public static void updateNodeValue(Document doc, String xpathOfNode, String newValue) {
 
@@ -158,7 +159,10 @@ public class XmlHandler {
 			Node node = doc.selectSingleNode(xpathOfNode);
 			node.setText(newValue);
 			loggerPrinter(true, "Value of Node [" + xpathOfNode + "] has been updated to \"" + newValue + "\"");
-			formatXmlDocument(doc);
+			if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+					&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+							.equalsIgnoreCase("yes"))
+				formatXmlDocument(doc);
 		} catch (Exception e) {
 			loggerPrinter(false, "!!! Exception Occurred while updating value of [" + xpathOfNode + "]");
 			ExtentLogger.error(e);
@@ -175,7 +179,7 @@ public class XmlHandler {
 	/**
 	 * This method will delete the node
 	 * 
-	 * @param doc - XML document as instance of Document
+	 * @param doc         - XML document as instance of Document
 	 * @param xpathOfNode - xpath of node to be deleted as String
 	 */
 	public static void deleteNode(Document doc, String xpathOfNode) {
@@ -194,9 +198,10 @@ public class XmlHandler {
 	 * This method will add child node to given reference node. This should be used
 	 * only if there is no child node
 	 * 
-	 * @param doc - XML document as instance of Document
-	 * @param nodeName - Name of the child node
-	 * @param xpathOfReferenceNode - xpath of node to which child node has to be added
+	 * @param doc                  - XML document as instance of Document
+	 * @param nodeName             - Name of the child node
+	 * @param xpathOfReferenceNode - xpath of node to which child node has to be
+	 *                             added
 	 */
 	public static void addChildNode(Document doc, String nodeName, String xpathOfReferenceNode) {
 		try {
@@ -214,9 +219,10 @@ public class XmlHandler {
 	/**
 	 * This method will add preceding sibling node to the given reference node
 	 * 
-	 * @param doc - XML document as instance of Document
-	 * @param nodeName - Name of the sibling node
-	 * @param xpathOfReferenceNode - xpath of node to which sibling node has to be added
+	 * @param doc                  - XML document as instance of Document
+	 * @param nodeName             - Name of the sibling node
+	 * @param xpathOfReferenceNode - xpath of node to which sibling node has to be
+	 *                             added
 	 */
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public static void addNodeBeforeReferenceNode(Document doc, String nodeName, String xpathOfReferenceNode) {
@@ -234,11 +240,10 @@ public class XmlHandler {
 					parentContent.add(index - 1, newElement);
 				}
 			}
-			loggerPrinter(true,
-					"Node '" + nodeName + "' added before the node [" + xpathOfReferenceNode + "] ");
+			loggerPrinter(true, "Node '" + nodeName + "' added before the node [" + xpathOfReferenceNode + "] ");
 		} catch (Exception e) {
-			loggerPrinter(false, "!!! Exception Occurred while adding node '" + nodeName
-					+ "' to the parent node of [" + xpathOfReferenceNode + "]");
+			loggerPrinter(false, "!!! Exception Occurred while adding node '" + nodeName + "' to the parent node of ["
+					+ xpathOfReferenceNode + "]");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
@@ -247,9 +252,10 @@ public class XmlHandler {
 	/**
 	 * This method will add following sibling node to the given reference node
 	 * 
-	 * @param doc - XML document as instance of Document
-	 * @param nodeName - Name of the sibling node
-	 * @param xpathOfReferenceNode - xpath of node to which sibling node has to be added
+	 * @param doc                  - XML document as instance of Document
+	 * @param nodeName             - Name of the sibling node
+	 * @param xpathOfReferenceNode - xpath of node to which sibling node has to be
+	 *                             added
 	 */
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public static void addNodeAfterReferenceNode(Document doc, String nodeName, String xpathOfReferenceNode) {
@@ -266,11 +272,10 @@ public class XmlHandler {
 					parentContent.add(index + 1, newElement);
 				}
 			}
-			loggerPrinter(true,
-					"Node '" + nodeName + "' added after the node [" + xpathOfReferenceNode + "] ");
+			loggerPrinter(true, "Node '" + nodeName + "' added after the node [" + xpathOfReferenceNode + "] ");
 		} catch (Exception e) {
-			loggerPrinter(false, "!!! Exception Occurred while adding node '" + nodeName
-					+ "' to the parent node of [" + xpathOfReferenceNode + "]");
+			loggerPrinter(false, "!!! Exception Occurred while adding node '" + nodeName + "' to the parent node of ["
+					+ xpathOfReferenceNode + "]");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
@@ -293,31 +298,33 @@ public class XmlHandler {
 								+ "\" has been matched successfully.");
 					} else {
 						result = false;
-						loggerPrinter(result, "!!! Comparison is unsuccessful for node [" + xpathOfNode
-								+ "]" + "Actual Value : " + actualValue + " Expected Match : " + actualRegex);
-						}
-					} else if (valueToBeCompared.contains("<<<CONTAINS_")) {
-						// Implementation for checking substring in the response
-						String actualValueToBeCompared = valueToBeCompared.replaceAll("CONTAINS_", "").replaceAll("<<<", "").replaceAll(">>>", "");
-						if (actualValue.contains(actualValueToBeCompared)) {
-							result = true;
-							loggerPrinter(result, "Value of Node [" + xpathOfNode + "] contains \""
-									+ actualValueToBeCompared + "\" has been verified successfully.");
-						} else {
-							result = false;
-							loggerPrinter(result, "!!! Comparison is unsuccessful for node [" + xpathOfNode
-									+ "]" + "Actual Value '" + actualValue + "' doesnot contain " + actualValueToBeCompared+"'");
-						}
-				
-					} else {
-					if (actualValue.equalsIgnoreCase(valueToBeCompared)) {
+						loggerPrinter(result, "!!! Comparison is unsuccessful for node [" + xpathOfNode + "]"
+								+ "Actual Value : " + actualValue + " Expected Match : " + actualRegex);
+					}
+				} else if (valueToBeCompared.contains("<<<CONTAINS_")) {
+					// Implementation for checking substring in the response
+					String actualValueToBeCompared = valueToBeCompared.replaceAll("CONTAINS_", "").replaceAll("<<<", "")
+							.replaceAll(">>>", "");
+					if (actualValue.contains(actualValueToBeCompared)) {
 						result = true;
-						loggerPrinter(result, "Value of Node [" + xpathOfNode + "] as \""
-								+ valueToBeCompared + "\" has been verified successfully.");
+						loggerPrinter(result, "Value of Node [" + xpathOfNode + "] contains \""
+								+ actualValueToBeCompared + "\" has been verified successfully.");
 					} else {
 						result = false;
-						loggerPrinter(result, "!!! Comparison is unsuccessful for node [" + xpathOfNode
-								+ "]" + "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
+						loggerPrinter(result,
+								"!!! Comparison is unsuccessful for node [" + xpathOfNode + "]" + "Actual Value '"
+										+ actualValue + "' doesnot contain " + actualValueToBeCompared + "'");
+					}
+
+				} else {
+					if (actualValue.equalsIgnoreCase(valueToBeCompared)) {
+						result = true;
+						loggerPrinter(result, "Value of Node [" + xpathOfNode + "] as \"" + valueToBeCompared
+								+ "\" has been verified successfully.");
+					} else {
+						result = false;
+						loggerPrinter(result, "!!! Comparison is unsuccessful for node [" + xpathOfNode + "]"
+								+ "Actual Value : " + actualValue + " Expected Value : " + valueToBeCompared);
 					}
 				}
 			}
@@ -356,7 +363,7 @@ public class XmlHandler {
 	/**
 	 * This method will print the logger based on the result
 	 * 
-	 * @param result as Boolean
+	 * @param result  as Boolean
 	 * @param message as String
 	 */
 	private static void loggerPrinter(Boolean result, String message) {
@@ -369,48 +376,55 @@ public class XmlHandler {
 			logger.error(message);
 		}
 	}
-	
+
 	/**
 	 * This method will return the list of nodes matching with the given x-path
-	 * @param doc - XML document
+	 * 
+	 * @param doc         - XML document
 	 * @param xpathOfNode xpath for match
 	 * @return list of nodes
 	 */
 	public static List<Node> getListOfMatchingXmlNodes(Document doc, String xpathOfNode) {
 		return doc.selectNodes(xpathOfNode);
 	}
-	
+
 	/**
 	 * This method will add child node to given reference node. This should be used
 	 * only if there is no child node
 	 * 
-	 * Usage : Upon adding child xml, if you're getting blank name space e.g. xmlns="" try to 
-	 * add parents or roots name space to you child xml. This will eliminate inserting blank name spaces
+	 * Usage : Upon adding child xml, if you're getting blank name space e.g.
+	 * xmlns="" try to add parents or roots name space to you child xml. This will
+	 * eliminate inserting blank name spaces
 	 * 
-	 * @param doc - Instance of XML Document 
-	 * @param xmlToBeAdded - Child XML to be added
-	 * @param xpathOfReferenceNode - xpath of node to which child xml has to be added
+	 * @param doc                  - Instance of XML Document
+	 * @param xmlToBeAdded         - Child XML to be added
+	 * @param xpathOfReferenceNode - xpath of node to which child xml has to be
+	 *                             added
 	 */
 	public static void addChildxml(Document doc, String xmlToBeAdded, String xpathOfReferenceNode) {
 		try {
-			
+
 			Document xmlDocument = parseXmlInStringFormat(xmlToBeAdded);
 			Element elementTobeAdded = xmlDocument.getDocument().getRootElement();
-			
+
 			Node node = doc.selectSingleNode(xpathOfReferenceNode);
 			((Branch) node).add(elementTobeAdded);
 			loggerPrinter(true, "Child Node xml added to [" + xpathOfReferenceNode + "] ");
-			formatXmlDocument(doc);
+			if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+					&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+							.equalsIgnoreCase("yes"))
+				formatXmlDocument(doc);
 		} catch (Exception e) {
-			loggerPrinter(false, "!!! Exception Occurred while addding child xml to ["
-					+ xpathOfReferenceNode + "]");
+			loggerPrinter(false, "!!! Exception Occurred while addding child xml to [" + xpathOfReferenceNode + "]");
 			ExtentLogger.error(e);
 			e.printStackTrace();
 		}
 	}
-	
+
 	/**
-	 * This method will parse local xml string and return the xml doc for further processing
+	 * This method will parse local xml string and return the xml doc for further
+	 * processing
+	 * 
 	 * @param xmlMessage - XML message to be parsed into document
 	 * @return xmlDocument - Output XML document
 	 */
@@ -427,10 +441,11 @@ public class XmlHandler {
 		}
 		return xmlDocument;
 	}
-	
+
 	/**
 	 * This method will return true if the xpath is present in the xml else false
-	 * @param doc - Instance of XML document
+	 * 
+	 * @param doc         - Instance of XML document
 	 * @param xpathOfNode - Xpath of node to be checked for presence
 	 * @return flag - Return True if node is present otherwise False
 	 */

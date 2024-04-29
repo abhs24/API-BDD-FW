@@ -18,12 +18,14 @@ import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.message.processor.MessageProcessorFactory;
 import com.api.framework.qTest.QTestIntegration;
 import com.api.framework.reporting.ExtentLogger;
+import com.rally.utils.RallyContext;
+import com.rally.utils.RallyIntegration;
 
 public class ApiTestListener implements IInvokedMethodListener {
-	
+
 	private static final Logger logger = LoggerFactory.getLogger(ApiTestListener.class);
 	private SoftAssert softAssert;
-	
+
 	/*
 	 * (non-Javadoc)
 	 * 
@@ -38,9 +40,19 @@ public class ApiTestListener implements IInvokedMethodListener {
 			RestHttpHandlerObjectFactory.createInstance();
 			RuntimeTestDataHolder.setRunTimeTestData(new HashMap<String, String>());
 			TestContext.setQTestDataHolder();
+			try {
+				if (PropertyHolder.testSuiteConfigurationsProperties
+						.getProperty("rally.integration.required") != null) {
+					RallyContext.setRallyDataHolder();
+					RallyContext.getRallyDataHolder().setRallyIntegrationStatus(
+							PropertyHolder.testSuiteConfigurationsProperties.getProperty("rally.integration.required"));
+				}
+			} catch (NullPointerException e) {
+				logger.info("rally.integration.required flag is not defined, setting this up as FALSE by default");
+			}
 			softAssert = new SoftAssert();
-			TestContext.setSoftAssert(softAssert);	
-			
+			TestContext.setSoftAssert(softAssert);
+
 		}
 	}
 
@@ -56,7 +68,7 @@ public class ApiTestListener implements IInvokedMethodListener {
 
 		MessageProcessorFactory.endIMessageProcessorInstance();
 		RestHttpHandlerObjectFactory.endInstance();
-		
+
 		TestExecutionDataHolder.setTestResultsMap("TC_ID", TestContext.getTestExecutionDataHolder().getTestCaseID());
 		if (method.isTestMethod()) {
 			if (testResult.isSuccess() == true)
@@ -70,42 +82,50 @@ public class ApiTestListener implements IInvokedMethodListener {
 				logger.debug("******** Screenshot attached to extent report");
 				ExtentLogger.fail("<font size='3' color='Red'> <b> Test Case Failed </b></font></color>");
 			}
-		
-		if (TestContext.getQTestDataHolder().getQTestIntegrationStatus()) {
-			if (TestContext.getQTestDataHolder().getTestId() != null) {
-				TestContext.getQTestDataHolder().setTestExecCycleId(
-						PropertyHolder.testSuiteConfigurationsProperties.getProperty("TestExecCycleId"));
-				TestContext.getQTestDataHolder()
-						.setTestExecutionStartTime(UtilityFunctions.epochToTime(testResult.getStartMillis()));
-				TestContext.getQTestDataHolder()
-						.setTestExecutionEndtime(UtilityFunctions.epochToTime(testResult.getEndMillis()));
-				if (testResult.isSuccess())
-					TestContext.getQTestDataHolder().setTestStatus("PASSED");
-				else
-					TestContext.getQTestDataHolder().setTestStatus("FAILED");
 
-				QTestIntegration.updateTestResults();
+			if (TestContext.getQTestDataHolder().getQTestIntegrationStatus()) {
+				if (TestContext.getQTestDataHolder().getTestId() != null) {
+					TestContext.getQTestDataHolder().setTestExecCycleId(
+							PropertyHolder.testSuiteConfigurationsProperties.getProperty("TestExecCycleId"));
+					TestContext.getQTestDataHolder()
+							.setTestExecutionStartTime(UtilityFunctions.epochToTime(testResult.getStartMillis()));
+					TestContext.getQTestDataHolder()
+							.setTestExecutionEndtime(UtilityFunctions.epochToTime(testResult.getEndMillis()));
+					if (testResult.isSuccess())
+						TestContext.getQTestDataHolder().setTestStatus("PASSED");
+					else
+						TestContext.getQTestDataHolder().setTestStatus("FAILED");
+
+					QTestIntegration.updateTestResults();
+				} else
+					logger.info("QTest Integration is enabled but Test case Id is not specified");
 			} else
-				logger.info("QTest Integration is enabled but Test case Id is not specified");
-		} else
-			logger.info("QTest Integration is not enabled!!!");
+				logger.info("QTest Integration is not enabled!!!");
 
-        float lExecutionTime = (float) ((testResult.getEndMillis() - testResult.getStartMillis()) / 1000);
-        logger.info("Test Execution Time : " +String.format("%.2f", lExecutionTime)+ " sec.");
-        ExtentLogger.info("Test Execution Time : " + String.format("%.2f", lExecutionTime)+ " sec.");
-    
-       }
-        
+			try {
+				if (RallyContext.getRallyDataHolder().getRallyIntegrationStatus()) {
+					if (RallyContext.getRallyDataHolder().getTestId() != null) {
+						RallyIntegration.tearDown_BDD(PropertyHolder.testSuiteConfigurationsProperties.getProperty("BuildNumber"), testResult, "");
+					}
+				}
+			} catch (NullPointerException e) {}
+
+			float lExecutionTime = (float) ((testResult.getEndMillis() - testResult.getStartMillis()) / 1000);
+			logger.info("Test Execution Time : " + String.format("%.2f", lExecutionTime) + " sec.");
+			ExtentLogger.info("Test Execution Time : " + String.format("%.2f", lExecutionTime) + " sec.");
+
+		}
+
 	}
 
 	private void assignExceptionCategory(Throwable t) {
 		switch (t.getClass().toString().replace("class", "").replace(" ", "")) {
 
 		case "java.lang.AssertionError":
-			
+
 			ExtentLogger.assignCategory("***Application-Issue***");
-			ExtentLogger.info(
-					"<font size='3' color='Orange'>Test Case Failed due to Application issue!!!</font></color>");
+			ExtentLogger
+					.info("<font size='3' color='Orange'>Test Case Failed due to Application issue!!!</font></color>");
 			break;
 
 		case "java.lang.NullPointerException":
