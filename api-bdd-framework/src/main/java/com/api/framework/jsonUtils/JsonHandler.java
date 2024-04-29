@@ -9,6 +9,7 @@ import org.apache.commons.validator.routines.RegexValidator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.api.framework.common.PropertyHolder;
 import com.api.framework.reporting.ExtentLogger;
 import com.fasterxml.jackson.core.JsonPointer;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -41,7 +42,10 @@ public class JsonHandler {
 				parsedValue = JsonPath.read(valueToBeUpdated, "$");
 			}
 			jsonDocumentContext.put(jsonPath, jsonKey, parsedValue);
-			logger.info(jsonDocumentContext.jsonString().toString());
+			if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+					&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+							.equalsIgnoreCase("yes"))
+				logger.info(jsonDocumentContext.jsonString().toString());
 			loggerPrinter(true, "Value of Node [" + jsonKey + "] has been updated to \"" + valueToBeUpdated + "\"");
 		} catch (Exception e) {
 			loggerPrinter(false, "!!! Exception Occurred while updating value of [" + jsonKey + "]");
@@ -214,7 +218,10 @@ public class JsonHandler {
 			jsonDocumentContext = JsonPath.parse(strJsonRequest);
 			jsonDocumentContext.put(xpathOfJsonNode, nodeName, "");
 			loggerPrinter(true, "Node [" + nodeName + "] has been added to " + xpathOfJsonNode);
-			// logger.info(jsonDocumentContext.jsonString().toString());
+			if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+					&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+							.equalsIgnoreCase("yes"))
+				logger.info(jsonDocumentContext.jsonString().toString());
 		} catch (Exception e) {
 			loggerPrinter(false, "!!! Exception Occurred while adding node to [" + xpathOfJsonNode + "]");
 			ExtentLogger.error(e);

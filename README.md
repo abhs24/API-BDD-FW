@@ -10,6 +10,7 @@
 - [**Features of GAF**](#features-of-gaf)
 - [**Getting Started with GAF**](#getting-started-with-gaf)
 - [**Keep Yourself up to date with GAF**](#keep-yourself-up-to-date-with-gaf)
+- [**Pluggable Utilities**](#pluggable-utilities)
 - [**Help and Feedback**](#help-and-feedback)
 ---
 
@@ -35,6 +36,7 @@
 14)	***Predefined Steps and Step Definitions*** for almost all *API Operations* including *Request Pre-Processing, Sending Request to server, Response Post-Processing*
 
 15)	Inbuilt **QTest Integration**
+16)	Inbuilt **Rally Integration**
 
 [Back To The Top](#table-of-contents)
 
@@ -51,7 +53,7 @@
 	<dependency>
 		<groupId>com.openframework.tsys</groupId>
 		<artifactId>api-bdd-framework</artifactId>
-		<version>4.1.2</version>
+		<version>8.0.0</version>
 	</dependency>
 	```
 
@@ -61,7 +63,7 @@
 		<plugin>
 			<groupId>org.apache.maven.plugins</groupId>
 			<artifactId>maven-surefire-plugin</artifactId>
-			<version>2.14.1</version>
+			<version>2.15</version>
 			<configuration>
 			<!-- Suite testng xml file to consider for test execution -->
 				<suiteXmlFiles>
@@ -200,6 +202,54 @@
 [Back To The Top](#table-of-contents)
 
 ---
+
+## **Pluggable Utilities**
+> Test Enablement Team have developed set of 'Standalone Utilities' that can be plugged into GAF or **any other** automation framework to enhance the automation capabilities and enrich the automation experience. Below are the details of these utilities -
+
+	
+- **QTest Intergation for Test Management**
+
+	qTest is a test management tool used for Project Management, Bug Tracking, and Test Management. This feature is natively integrated into GSF which allows the Test results to be updated into QTest directly once Test Scripts execution is completed. 
+	
+	> Below are some configurations that we need to do in our client side automation framework in order to utilise qTest methods and capabilities.
+
+	- Set flag ```qTest.integration.required=yes``` in ```test-suite-config.properties``` file at path ```src/test/resources/properties/framework```. Set this flag ```qTest.integration.required=no``` if you do not want to use it for any Test runs
+	- To use ```qTest integration``` capability of this GAF framework you need to create ```qtest-configuration.properties``` file at path ```src/test/resources/properties/user-defined/```. 
+  	This ```qtest-configuration.properties``` file includes qTest related properties such as ```token, qTest Server URL, Project ID, Module Id etc..``` which are required to map the automation test with qTest test cases.
+	- There is one pre-defined feature step & corresponding step definition prepared for qtest integration which you can use in your project to facilitate this mapping.
+
+		```
+		Feature Step : User execute testcases Id "TC-XX" and module 'TestCases->Subject->CMF->2019 Test Cases->19.4.1 test cases->Defects'
+		```
+
+		> Refer Sample ```qtest-configuration.properties``` file [here..](https://github.globalpay.com/test-enablement/api-bdd-framework/blob/master/sample-projects/sample-client-automation-suite/src/test/resources/properties/user-defined/qtest-configuration.properties)
+
+		> Refer Sample qTest [feature step](https://github.globalpay.com/test-enablement/api-bdd-framework/blob/master/sample-projects/sample-client-automation-suite/src/test/resources/features/Client.feature) for more details
+
+		> Refer 'step-by-step' guide for integration of this library with 'Generic-Selenium-Framework' or 'Any other automation framework [here..](https://github.globalpay.com/test-enablement/qtest-integration-utility/blob/master/README.md)
+    
+- **Rally Intergation for Test/Project Management**
+
+	Rally is a test management tool used for Project and Test Management. GAF has inbuilt integration of Rally which allows the Test results to be updated into Rally directly once Test Scripts execution is completed. 
+	
+	> Below are some configurations that we need to do in our client side automation framework in order to utilise Rally methods and capabilities.
+
+	- Set flag ```rally.integration.required=yes``` in ```test-suite-config.properties``` file at path ```src/test/resources/properties/framework```. Set this flag ```rally.integration.required=no``` if you do not want to use it for any Test runs
+	- To use ```rally integration``` capability of this GSF framework you need to create ```rally-configuration.properties``` file at path ```src/test/resources/properties/user-defined/```. 
+  	This ```rally-configuration.properties``` file includes rally related properties such as ```Rally token, Rally Server URL, Rally Application Name, Build Number etc..``` which are required to map the automation test with test cases in Rally.
+	- There is one pre-defined feature step & corresponding step definition prepared for this integration which you need to use in your project to facilitate this mapping.
+
+		```
+		Feature Step : User execute testcases Id "TC323180" and testSet 'TS999'
+		```
+
+		> Refer Sample ```rally-configuration.properties``` file [here..](https://github.globalpay.com/test-enablement/api-bdd-framework/blob/api_bumpup/sample-projects/sample-client-automation-suite/src/test/resources/properties/user-defined/rally-configuration.properties)
+
+		> Refer scenario ```@RallyIntegration``` implemented in sample project [feature step](https://github.globalpay.com/test-enablement/api-bdd-framework/blob/api_bumpup/sample-projects/sample-client-automation-suite/src/test/resources/features/Client.feature) for more details
+
+		> Refer 'step-by-step' guide for integration of this library with 'Generic-Selenium-Framework' or 'Any other automation framework [here..](https://github.globalpay.com/test-enablement/rally-integration-utility/blob/master/README.md)
+
+[Back To The Top](#table-of-contents)	
 
 ## **Keep Yourself up to date with GAF**
 

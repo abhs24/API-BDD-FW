@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 
 import com.api.framework.javaUtils.TestContext;
 import com.api.framework.javaUtils.UtilityFunctions;
+import com.api.framework.reporting.ExtentLogger;
 import com.api.framework.reporting.ExtentReportTestFactory;
 
 public class ParameterEvaluator {
@@ -27,6 +28,7 @@ public class ParameterEvaluator {
 
 	/**
 	 * This method will evaluate the parameter as per given keyword
+	 * 
 	 * @param parameter - Parameter to be evaluated as String
 	 * @return parameter - Evaluated parameter as String
 	 */
@@ -42,7 +44,7 @@ public class ParameterEvaluator {
 				return false;
 			}
 		}).map(Map.Entry::getValue).findFirst().orElse("default");
-		
+
 		return operation;
 	}
 
@@ -83,19 +85,19 @@ public class ParameterEvaluator {
 		} catch (Exception e) {
 			e.printStackTrace();
 			logger.error("There is some problem in Evaluating Parameter. Please check logs for more details");
-			ExtentReportTestFactory.getTest()
-					.error("There is some problem in Evaluating Parameter. Please check logs for more details");
+			ExtentLogger.error("There is some problem in Evaluating Parameter. Please check logs for more details");
 		}
 		return processedParameter;
-		
+
 	}
 
 	/**
 	 * This method will evaluate the parameter as per given keyword and set the
 	 * outcome value in the given property at test suite level
 	 * 
-	 * @param parameter - Parameter to be evaluated as String
-	 * @param propertyName - Name of the property where evaluated parameter can be stored
+	 * @param parameter    - Parameter to be evaluated as String
+	 * @param propertyName - Name of the property where evaluated parameter can be
+	 *                     stored
 	 */
 	public static synchronized void setTestSuiteLevelProperty(String parameter, String propertyName) {
 		try {
@@ -113,8 +115,9 @@ public class ParameterEvaluator {
 	 * This method will evaluate the parameter as per given keyword and set the
 	 * outcome value in the given property at test case level
 	 * 
-	 * @param parameter - Parameter to be evaluated as String
-	 * @param propertyName - Name of the property where evaluated parameter can be stored
+	 * @param parameter    - Parameter to be evaluated as String
+	 * @param propertyName - Name of the property where evaluated parameter can be
+	 *                     stored
 	 */
 	public static synchronized void setTestCaseLevelProperty(String parameter, String propertyName) {
 		try {

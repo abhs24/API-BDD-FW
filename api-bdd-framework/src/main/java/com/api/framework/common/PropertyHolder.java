@@ -46,7 +46,11 @@ public class PropertyHolder {
 			input = new FileInputStream("src/test/resources/properties/framework/test-suite-config.properties");
 			testSuiteConfigurationsProperties = new CustomJavaProperties();
 			testSuiteConfigurationsProperties.load(input);
-			loadPropertyFile("src/test/resources/properties/framework/run-config.properties");
+			if(new File("src/test/resources/properties/framework/run-config.properties").exists())
+				loadPropertyFile("src/test/resources/properties/framework/run-config.properties");
+			if(new File("src/test/resources/extent.properties").exists())
+				loadPropertyFile("src/test/resources/extent.properties");
+	
 
 			Set<Object> keyObjArray = testSuiteConfigurationsProperties.keySet().stream().collect(Collectors.toSet());
 			for (Object keyObj : keyObjArray) {

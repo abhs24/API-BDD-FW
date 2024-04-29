@@ -297,6 +297,14 @@ Feature: Client Specific Feature
     And the user sends the "POST" request to endpoint URI "/v1/upload-doc/upload"
     #And the user sends the "POST" request to base URI
     Then the user verifies status code as "200"  
+    
+  @RallyIntegration
+  Scenario: Verify the Rally Integration Functionality
+  	# ************* This step can be used if we want to use Rally Integration ************************
+    Given user execute testcase Id "TC323180" and testSet 'TS999' in rally
+    When the user gets "JSON" request template having name as "TestCaseTemplate"
+    And the user sets the request header parameter "content-type" as "application/json"
+    # Post Process
+    And the user sends the "POST" request to base URI
+    Then the user verifies status code as "200"  
         
-     
-                            
