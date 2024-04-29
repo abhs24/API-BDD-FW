@@ -222,9 +222,9 @@
 		Feature Step : User execute testcases Id "TC-XX" and module 'TestCases->Subject->CMF->2019 Test Cases->19.4.1 test cases->Defects'
 		```
 
-		> Refer Sample ```qtest-configuration.properties``` file [here..](https://github.globalpay.com/test-enablement/generic-selenium-framework/blob/master/orange-hrm/src/test/resources/properties/user-defined/qTestConfiguration.properties)
+		> Refer Sample ```qtest-configuration.properties``` file [here..](https://github.globalpay.com/test-enablement/api-bdd-framework/blob/master/sample-projects/sample-client-automation-suite/src/test/resources/properties/user-defined/qtest-configuration.properties)
 
-		> Refer Sample qTest [feature step](https://github.globalpay.com/test-enablement/generic-selenium-framework/blob/master/orange-hrm/src/test/resources/feature/Login.feature) and [step definition](https://github.globalpay.com/test-enablement/generic-selenium-framework/blob/master/orange-hrm/src/main/java/com/orangehrm/pages/web/LoginPage.java) for more details
+		> Refer Sample qTest [feature step](https://github.globalpay.com/test-enablement/api-bdd-framework/blob/master/sample-projects/sample-client-automation-suite/src/test/resources/features/Client.feature) for more details
 
 		> Refer 'step-by-step' guide for integration of this library with 'Generic-Selenium-Framework' or 'Any other automation framework [here..](https://github.globalpay.com/test-enablement/qtest-integration-utility/blob/master/README.md)
     
@@ -243,9 +243,9 @@
 		Feature Step : User execute testcases Id "TC323180" and testSet 'TS999'
 		```
 
-		> Refer Sample ```rally-configuration.properties``` file [here..](https://github.globalpay.com/test-enablement/generic-selenium-framework/blob/master/orange-hrm/src/test/resources/properties/user-defined/rally-configuration.properties)
+		> Refer Sample ```rally-configuration.properties``` file [here..](https://github.globalpay.com/test-enablement/api-bdd-framework/blob/api_bumpup/sample-projects/sample-client-automation-suite/src/test/resources/properties/user-defined/rally-configuration.properties)
 
-		> Refer scenario ```@RallyTest``` implemented in sample orange-hrm project [feature step](https://github.globalpay.com/test-enablement/generic-selenium-framework/blob/master/orange-hrm/src/test/resources/feature/Login.feature) and [step definition](https://github.globalpay.com/test-enablement/generic-selenium-framework/blob/master/orange-hrm/src/main/java/com/orangehrm/pages/web/LoginPage.java) for more details
+		> Refer scenario ```@RallyIntegration``` implemented in sample project [feature step](https://github.globalpay.com/test-enablement/api-bdd-framework/blob/api_bumpup/sample-projects/sample-client-automation-suite/src/test/resources/features/Client.feature) for more details
 
 		> Refer 'step-by-step' guide for integration of this library with 'Generic-Selenium-Framework' or 'Any other automation framework [here..](https://github.globalpay.com/test-enablement/rally-integration-utility/blob/master/README.md)
 
