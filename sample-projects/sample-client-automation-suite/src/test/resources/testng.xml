@@ -5,7 +5,7 @@
 <parameter name="cucumber.features" value="classpath:features/Client.feature"/> <!--  Mandatory : Run specific/multiple feature file (comma separated) -->	
 <parameter name="cucumber.glue" value="com.api.framework.test.stepDefs,com.client.test.stepDefs"/>	<!--  Mandatory : Glue code Folder name -->
 <parameter name="cucumber.plugin" value="html:target/cucumber-reports/cucumber.html,com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"/> <!--  Mandatory : For Extent Cucumber Adapter Reporting -->
-<parameter name="cucumber.filter.tags" value="@REST_API_POST_GET"/> <!--  Mandatory : Tags for execution -->
+<parameter name="cucumber.filter.tags" value="@RallyIntegration"/> <!--  Mandatory : Tags for execution -->
 <!-- <parameter name="cucumber.filter.tags" value="@Low or @Okta"/> --> <!--  Run multiple Tags separated by 'or'-->
 
   <test name="Test">
