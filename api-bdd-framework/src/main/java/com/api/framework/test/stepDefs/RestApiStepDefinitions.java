@@ -868,7 +868,7 @@ public class RestApiStepDefinitions {
 		}else {
 			ExtentLogger.error("Expected HTTP status code <b>" + expectedStatusCode + "</b> didn't matched with the actual HTTP status code <b>" + RestHttpResponseHolder.getStatusCode() + "</b> after <b>" + retryNumber + "</b> retry.");
 			logger.error("Expected HTTP status code " + expectedStatusCode + " didn't matched with the actual HTTP status code " + RestHttpResponseHolder.getStatusCode() + " after " + retryNumber + " retry.");
-			Assert.fail("Status Code Mismatch !!!");
+			Assert.fail("Expected HTTP status code " + expectedStatusCode + " didn't matched with the actual HTTP status code " + RestHttpResponseHolder.getStatusCode() + " after " + retryNumber + " retry.");
 		}
 	}
 
@@ -1041,7 +1041,7 @@ public class RestApiStepDefinitions {
 		}else {
 			ExtentLogger.info("Expected node value <b>" + expectedNodeValue + "</b> didn't matched with the actual node value <b>" + reponseNode + "</b> after <b>" + retryNumber + "</b> retry.");
 			logger.info("Expected node value " + expectedNodeValue + " didn't matched with the actual node value " + reponseNode + " after " + retryNumber + " retry.");
-			Assert.fail("Status Code Mismatch !!!");
+			Assert.fail("Expected node value " + expectedNodeValue + " didn't matched with the actual node value " + reponseNode + " after " + retryNumber + " retry.");
 		}
 	}
 }
