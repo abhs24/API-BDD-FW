@@ -9,7 +9,10 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Stream;
 
+import com.api.framework.xmlUtils.XmlHandler;
 import org.apache.http.HttpEntity;
 import org.apache.http.auth.AuthScope;
 import org.apache.http.auth.NTCredentials;
@@ -485,7 +488,6 @@ public class RestApiStepDefinitions {
 
 		TestContext.getTestExecutionDataHolder().setTestCaseAssertionNode(assertionNodeXpath);
 		TestContext.getTestExecutionDataHolder().setTestCaseAssertionNodeValue(assertionValue);
-
 		MessageProcessorFactory.getIMessageProcessorTypeInstance().applyAssertionsOnTestResponse(
 				TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
 				TestContext.getTestExecutionDataHolder().getTestCaseLevelPropertyMap(),
@@ -715,5 +717,331 @@ public class RestApiStepDefinitions {
 	public void user_execute_testcases_Id_and_testSet_in_Rally(String testId, String testSetId) {
 		 RallyContext.getRallyDataHolder().setTestIdandTestSet(testId, testSetId);
 		 RallyContext.getRallyDataHolder().setAttachmentPath("attachmentPath");
+	}
+
+	@When("the user sends the {string} request to endpoint URI {string} with retry count {string} and wait {string} seconds until status code as {string}")
+	public void the_user_sends_the_request_to_endpoint_URI_with_retry_count_and_wait_seconds_until_status_code_as(String restHttpMethod, String endPoint, String retryCount, String waitTime, String expectedStatusCode){
+		ExtentLogger.info("REST Method being executed : <b>" + restHttpMethod + "</b>");
+		ExtentLogger.info("Retry Count : <b>" + retryCount + "</b>");
+		ExtentLogger.info("Wait Time (in seconds) : <b>" + waitTime + "</b>");
+		logger.info("REST Method being executed : {}", restHttpMethod);
+		logger.info("Retry Count : {}", retryCount);
+		logger.info("Wait Time (in seconds) : {}", waitTime);
+		int sleepTime = 0;
+		try {
+			sleepTime = Integer.parseInt(waitTime);
+		}catch (NumberFormatException e){
+			logger.error("****** ERROR !!! waitTime is incorrect. Please provide waitTime in seconds and it should be integer.");
+			ExtentLogger.error("****** ERROR !!! waitTime is incorrect. Please provide waitTime in seconds and it should be integer.");
+			e.printStackTrace();
+		}
+		int retryNumber = 0;
+		try {
+			retryNumber = Integer.parseInt(retryCount);
+		}catch (NumberFormatException e){
+			logger.error("****** ERROR !!! retryCount is incorrect. Please provide retryCount in integer.");
+			ExtentLogger.error("****** ERROR !!! retryCount is incorrect. Please provide retryCount in integer.");
+			e.printStackTrace();
+		}
+
+        endPoint = ParameterEvaluator.evaluateEndpointUri(endPoint);
+
+		if (!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
+			logger.info("Query Parameters are : {}", TestExecutionDataHolder.getQueryParamertersMap());
+			ExtentLogger.info("Query Parameters are : " + TestExecutionDataHolder.getQueryParamertersMap());
+
+			try {
+				if (null != TestContext.getTestExecutionDataHolder().getRestService()) {
+					uriBuilder = new URIBuilder(
+							PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+									+ "/" + TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
+				} else
+					uriBuilder = new URIBuilder(
+							PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+									+ endPoint);
+			} catch (URISyntaxException e) {
+				logger.error("****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpoint uri.");
+				ExtentLogger.error("****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpoint uri.");
+				e.printStackTrace();
+			}
+
+			for (Map.Entry<String, String> entry : TestExecutionDataHolder.getQueryParamertersMap().entrySet())
+				uriBuilder.setParameter(entry.getKey(), entry.getValue());
+
+			TestContext.getTestExecutionDataHolder().setEndPointURL(uriBuilder.toString());
+
+		} else {
+			if (null != TestContext.getTestExecutionDataHolder().getRestService()) {
+				TestContext.getTestExecutionDataHolder().setEndPointURL(
+						PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri") + "/"
+								+ TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
+			} else
+				TestContext.getTestExecutionDataHolder().setEndPointURL(
+						PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+								+ endPoint);
+		}
+
+		ExtentLogger.info("REST API request will be sent to <b> End point URL </b> :"
+				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
+		logger.info("REST API request will be sent to End point URL : "
+				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
+
+		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")
+				|| restHttpMethod.contains("DELETE")) {
+			if (null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+				ExtentLogger.info("Request Body : \n");
+
+				ExtentLogger.info(MarkupHelper
+						.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
+				if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+						&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+						.equalsIgnoreCase("yes"))
+					logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+
+			} else
+				logger.info("Warning! You are passing Request Template as Empty.");
+		}
+
+		boolean success = false;
+		int actualRetry = 0;
+		for (int i = 0; i < retryNumber; i++) {
+			actualRetry = i;
+			TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
+			TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
+
+			TestContext.getTestExecutionDataHolder().setTestCaseHttpResponse(
+					RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
+							TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
+							TestContext.getTestExecutionDataHolder().getEndPointURL(),
+							TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity,
+							urlEncodedFormEntity));
+			int actualStatusCode = RestHttpResponseHolder.getStatusCode();
+			if(Integer.parseInt(expectedStatusCode) == actualStatusCode){
+				ExtentLogger.info("Expected HTTP status code <b>" + expectedStatusCode + "</b> matched with the actual HTTP status code <b>" + RestHttpResponseHolder.getStatusCode() + "</b> after <b>" + (i + 1) + "</b> retry.");
+				logger.info("Expected HTTP status code " + expectedStatusCode + " matched with the actual HTTP status code " + RestHttpResponseHolder.getStatusCode() + " after " + (i + 1) + " retry.");
+				success = true;
+				break;
+			}else{
+				ExtentLogger.warning("Expected HTTP status code <b>" + expectedStatusCode + "</b> didn't matched with the actual HTTP status code <b>" + RestHttpResponseHolder.getStatusCode() + "</b> after <b>" + (i + 1) + "</b> retry.");
+				logger.warn("Expected HTTP status code " + expectedStatusCode + " didn't matched with the actual HTTP status code " + RestHttpResponseHolder.getStatusCode() + " after " + (i + 1) + " retry.");
+				try {
+					logger.info("waiting for " + sleepTime+ " seconds.");
+					TimeUnit.SECONDS.sleep(sleepTime);
+				} catch (InterruptedException e) {
+					throw new RuntimeException(e);
+				}
+			}
+		}
+
+		if (MessageProcessorFactory.getIMessageProcessorTypeInstance() == null) {
+			String messageFormat = RestHttpHandlerObjectFactory.getHttpHandlerInstance()
+					.getMessageFormatFromHttpResponseContentType(RestHttpResponseHolder.getCloseableHttpResponse());
+			TestContext.getTestExecutionDataHolder().setTestCaseRequestFormat(messageFormat);
+			IMessageProcessor iMessageProcessor = MessageProcessorFactory.getMessageProcessor()
+					.getMessageProcessorInstance(messageFormat);
+			MessageProcessorFactory.setIMessageProcessorTypeInstance(iMessageProcessor);
+		}
+
+		/*******
+		 * Code block for handling Complex Json, where response is stored in a
+		 * TestCaseResponseMap
+		 ******/
+		String messageFormat = TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat();
+		if (messageFormat.equalsIgnoreCase("JSON")
+				&& TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse().startsWith("{")) {
+			try {
+				JsonHandler.storeJsonInMap(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
+						TestExecutionDataHolder.getTestCaseResponseMap());
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+
+		ExtentLogger.info("Response received from Server : \n");
+		ExtentLogger
+				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
+		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
+
+		if(success){
+			ExtentLogger.info("Expected HTTP status code <b>" + expectedStatusCode + "</b> matched with the actual HTTP status code <b>" + RestHttpResponseHolder.getStatusCode() + "</b> after <b>" + (actualRetry + 1) + "</b> retry.");
+			logger.info("Expected HTTP status code " + expectedStatusCode + " matched with the actual HTTP status code " + RestHttpResponseHolder.getStatusCode() + " after " + (actualRetry + 1) + " retry.");
+		}else {
+			ExtentLogger.error("Expected HTTP status code <b>" + expectedStatusCode + "</b> didn't matched with the actual HTTP status code <b>" + RestHttpResponseHolder.getStatusCode() + "</b> after <b>" + retryNumber + "</b> retry.");
+			logger.error("Expected HTTP status code " + expectedStatusCode + " didn't matched with the actual HTTP status code " + RestHttpResponseHolder.getStatusCode() + " after " + retryNumber + " retry.");
+			Assert.fail("Status Code Mismatch !!!");
+		}
+	}
+
+	@When("the user sends the {string} request to endpoint URI {string} with retry count {string} and wait {string} seconds until response value of node {string} as {string}")
+	public void the_user_sends_the_request_to_endpoint_URI_with_retry_count_and_wait_seconds_until_response_value_of_node_as(String restHttpMethod, String endPoint, String retryCount, String waitTime, String nodePath, String expectedNodeValue){
+
+		ExtentLogger.info("REST Method being executed : <b>" + restHttpMethod + "</b>");
+		ExtentLogger.info("Retry Count : <b>" + retryCount + "</b>");
+		ExtentLogger.info("Wait Time (in seconds) : <b>" + waitTime + "</b>");
+		logger.info("REST Method being executed : {}", restHttpMethod);
+		logger.info("Retry Count : {}", retryCount);
+		logger.info("Wait Time (in seconds) : {}", waitTime);
+		int sleepTime = 0;
+		try {
+			sleepTime = Integer.parseInt(waitTime);
+		}catch (NumberFormatException e){
+			logger.error("****** ERROR !!! waitTime is incorrect. Please provide waitTime in seconds and it should be integer.");
+			ExtentLogger.error("****** ERROR !!! waitTime is incorrect. Please provide waitTime in seconds and it should be integer.");
+			e.printStackTrace();
+		}
+		int retryNumber = 0;
+		try {
+			retryNumber = Integer.parseInt(retryCount);
+		}catch (NumberFormatException e){
+			logger.error("****** ERROR !!! retryCount is incorrect. Please provide retryCount in integer.");
+			ExtentLogger.error("****** ERROR !!! retryCount is incorrect. Please provide retryCount in integer.");
+			e.printStackTrace();
+		}
+
+		endPoint = ParameterEvaluator.evaluateEndpointUri(endPoint);
+
+		if (!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
+			logger.info("Query Parameters are : {}", TestExecutionDataHolder.getQueryParamertersMap());
+			ExtentLogger.info("Query Parameters are : " + TestExecutionDataHolder.getQueryParamertersMap());
+
+			try {
+				if (null != TestContext.getTestExecutionDataHolder().getRestService()) {
+					uriBuilder = new URIBuilder(
+							PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+									+ "/" + TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
+				} else
+					uriBuilder = new URIBuilder(
+							PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+									+ endPoint);
+			} catch (URISyntaxException e) {
+				logger.error("****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpoint uri.");
+				ExtentLogger.error("****** ERROR !!! There's an issue while creating URIBuilder object. Please verify endpoint uri.");
+				e.printStackTrace();
+			}
+
+			for (Map.Entry<String, String> entry : TestExecutionDataHolder.getQueryParamertersMap().entrySet())
+				uriBuilder.setParameter(entry.getKey(), entry.getValue());
+
+			TestContext.getTestExecutionDataHolder().setEndPointURL(uriBuilder.toString());
+
+		} else {
+			if (null != TestContext.getTestExecutionDataHolder().getRestService()) {
+				TestContext.getTestExecutionDataHolder().setEndPointURL(
+						PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri") + "/"
+								+ TestContext.getTestExecutionDataHolder().getRestService() + endPoint);
+			} else
+				TestContext.getTestExecutionDataHolder().setEndPointURL(
+						PropertyHolder.testSuiteConfigurationsProperties.getProperty("application.endpoint.uri")
+								+ endPoint);
+		}
+
+		ExtentLogger.info("REST API request will be sent to <b> End point URL </b> :"
+				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
+		logger.info("REST API request will be sent to End point URL : "
+				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
+
+		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")
+				|| restHttpMethod.contains("DELETE")) {
+			if (null != TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()) {
+				ExtentLogger.info("Request Body : \n");
+
+				ExtentLogger.info(MarkupHelper
+						.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest()));
+				if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+						&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
+						.equalsIgnoreCase("yes"))
+					logger.info(TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest());
+
+			} else
+				logger.info("Warning! You are passing Request Template as Empty.");
+		}
+
+		boolean success = false;
+		String reponseNode = "";
+		int actualRetry = 0;
+		for (int i = 0; i < retryNumber; i++) {
+			actualRetry = 0;
+			TestContext.getTestExecutionDataHolder().setTestCaseResponseHolder(new RestHttpResponseHolder());
+			TestContext.setRestHttpResponseHolder(new RestHttpResponseHolder());
+
+			TestContext.getTestExecutionDataHolder().setTestCaseHttpResponse(
+					RestHttpHandlerObjectFactory.getHttpHandlerInstance().getHttpResponseUsingHttpRestMethod(restHttpMethod,
+							TestContext.getTestExecutionDataHolder().getTestCaseTemplateRequest(),
+							TestContext.getTestExecutionDataHolder().getEndPointURL(),
+							TestContext.getTestExecutionDataHolder().getHeadersMap(), localContext, entity,
+							urlEncodedFormEntity));
+
+			nodePath = ParameterEvaluator.evaluateParameter(nodePath);
+			expectedNodeValue = ParameterEvaluator.evaluateParameter(expectedNodeValue);
+
+			TestContext.getTestExecutionDataHolder().setTestCaseAssertionNode(nodePath);
+			TestContext.getTestExecutionDataHolder().setTestCaseAssertionNodeValue(expectedNodeValue);
+
+			String messageFormat = TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat();
+			if (messageFormat.equalsIgnoreCase("JSON")
+					&& TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse().startsWith("{")) {
+				try {
+					reponseNode = JsonHandler.getNodeValue(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(), nodePath);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}else {
+				//Need to add XML processing
+			}
+
+			if(reponseNode.equals(expectedNodeValue)){
+				ExtentLogger.info("Expected node value <b>" + expectedNodeValue + "</b> matched with the actual node value <b>" + reponseNode + "</b> after " + (i + 1) + " retry.");
+				logger.info("Expected node value " + expectedNodeValue + " matched with the actual node value " + reponseNode + " after " + (i + 1) + " retry.");
+				success = true;
+				break;
+			}else{
+				ExtentLogger.info("Expected node value <b>" + expectedNodeValue + "</b> didn't matched with the actual node value <b>" + reponseNode + "</b> after <b>" + (i + 1) + "</b> retry.");
+				logger.info("Expected node value " + expectedNodeValue + " didn't matched with the actual node value " + reponseNode + " after " + (i + 1) + " retry.");
+				try {
+					logger.info("waiting for " + sleepTime+ " seconds.");
+					TimeUnit.SECONDS.sleep(sleepTime);
+				} catch (InterruptedException e) {
+					throw new RuntimeException(e);
+				}
+			}
+		}
+
+		if (MessageProcessorFactory.getIMessageProcessorTypeInstance() == null) {
+			String messageFormat = RestHttpHandlerObjectFactory.getHttpHandlerInstance()
+					.getMessageFormatFromHttpResponseContentType(RestHttpResponseHolder.getCloseableHttpResponse());
+			TestContext.getTestExecutionDataHolder().setTestCaseRequestFormat(messageFormat);
+			IMessageProcessor iMessageProcessor = MessageProcessorFactory.getMessageProcessor()
+					.getMessageProcessorInstance(messageFormat);
+			MessageProcessorFactory.setIMessageProcessorTypeInstance(iMessageProcessor);
+		}
+
+		/*******
+		 * Code block for handling Complex Json, where response is stored in a
+		 * TestCaseResponseMap
+		 ******/
+		String messageFormat = TestContext.getTestExecutionDataHolder().getTestCaseRequestFormat();
+		if (messageFormat.equalsIgnoreCase("JSON")
+				&& TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse().startsWith("{")) {
+			try {
+				JsonHandler.storeJsonInMap(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
+						TestExecutionDataHolder.getTestCaseResponseMap());
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+
+		ExtentLogger.info("Response received from Server : \n");
+		ExtentLogger
+				.info(MarkupHelper.createCodeBlock(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()));
+		logger.info(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse());
+
+		if(success){
+			ExtentLogger.info("Expected node value <b>" + expectedNodeValue + "</b> matched with the actual node value <b>" + reponseNode + "</b> after <b>" + (actualRetry + 1) + "</b> retry.");
+			logger.info("Expected node value " + expectedNodeValue + " matched with the actual node value " + reponseNode + " after " + (actualRetry + 1) + " retry.");
+		}else {
+			ExtentLogger.info("Expected node value <b>" + expectedNodeValue + "</b> didn't matched with the actual node value <b>" + reponseNode + "</b> after <b>" + retryNumber + "</b> retry.");
+			logger.info("Expected node value " + expectedNodeValue + " didn't matched with the actual node value " + reponseNode + " after " + retryNumber + " retry.");
+			Assert.fail("Status Code Mismatch !!!");
+		}
 	}
 }
