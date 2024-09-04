@@ -15,7 +15,7 @@
 		<dependency>
 			<groupId>com.openframework.tsys</groupId>
 			<artifactId>api-bdd-framework</artifactId>
-			<version>8.0.0</version>
+			<version>8.1.0</version>
 		</dependency>
 		<dependency>
 			<groupId>mysql</groupId>
@@ -44,6 +44,7 @@
 							<suiteXmlFile>${testngConfigurationFilePath}/src/test/resources/${testngConfigurationFileName}</suiteXmlFile>
 						</suiteXmlFiles>
 						<parallel>classes</parallel>
+						<argLine>--add-opens java.base/java.lang=ALL-UNNAMED</argLine>
 					</configuration>
 				</plugin>
 			</plugins>
