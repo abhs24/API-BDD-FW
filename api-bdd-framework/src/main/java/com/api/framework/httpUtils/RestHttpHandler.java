@@ -2,12 +2,24 @@ package com.api.framework.httpUtils;
 
 import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.security.KeyManagementException;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
 import java.util.Map;
+
+import javax.net.ssl.KeyManager;
+import javax.net.ssl.KeyManagerFactory;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.TrustManager;
+import javax.net.ssl.TrustManagerFactory;
 
 import org.apache.http.Header;
 import org.apache.http.HttpEntity;
@@ -21,15 +33,21 @@ import org.apache.http.client.methods.HttpPatch;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.client.methods.HttpPut;
 import org.apache.http.client.methods.HttpTrace;
+import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.impl.client.HttpClients;
 import org.apache.http.protocol.HttpContext;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+import com.api.framework.common.PropertyHolder;
 import com.api.framework.javaUtils.TestContext;
 
 public class RestHttpHandler {
+	
+	private static final Logger logger = LoggerFactory.getLogger(RestHttpHandler.class);
 
 	/**
 	 * This method will execute the request REST Http method and will return Response received from Server
@@ -168,7 +186,7 @@ public class RestHttpHandler {
 	 */
 	public String sendGetRestApiToServer(String uri,Map<String, String> headerMap, HttpContext localContext) {
 
-		CloseableHttpClient httpClient = HttpClients.createSystem();
+		CloseableHttpClient httpClient = getHttpClient();
 		HttpGet httpGetRequest = new HttpGet(uri);
 		String httpGetResponse = "";
 		int statusCode=0;
@@ -207,7 +225,7 @@ public class RestHttpHandler {
 	 */
 	public String sendPostRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext, HttpEntity multipartEntity, UrlEncodedFormEntity urlEncodedFormEntity) {
 
-		CloseableHttpClient httpClient = HttpClients.createSystem();
+		CloseableHttpClient httpClient = getHttpClient();
 		HttpPost httpPostRequest = new HttpPost(uri);
 		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
@@ -259,7 +277,7 @@ public class RestHttpHandler {
 	 * @return httpPutResponse as String
 	 */
 	public String sendPutRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
-		CloseableHttpClient httpClient = HttpClients.createSystem();
+		CloseableHttpClient httpClient = getHttpClient();
 		HttpPut httpPutRequest = new HttpPut(uri);
 		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
@@ -303,7 +321,7 @@ public class RestHttpHandler {
 	 */
 	public String sendDeleteRestApiToServer(String uri,Map<String, String> headerMap, HttpContext localContext) {
 
-		CloseableHttpClient httpClient = HttpClients.createSystem();
+		CloseableHttpClient httpClient = getHttpClient();
 		HttpDelete httpDeleteRequest = new HttpDelete(uri);
 		String httpDeleteResponse = "";
 		CloseableHttpResponse closeableHttpResponse;
@@ -341,7 +359,7 @@ public class RestHttpHandler {
 	 */
 	public String sendOptionsRestApiToServer(String uri, HttpContext localContext) {
 
-		CloseableHttpClient httpClient = HttpClients.createSystem();
+		CloseableHttpClient httpClient = getHttpClient();
 		HttpOptions httpOptionsRequest = new HttpOptions(uri);
 		String httpOptionsResponse = "";
 		CloseableHttpResponse closeableHttpResponse;
@@ -373,7 +391,7 @@ public class RestHttpHandler {
 	 */
 	public String sendHeadRestApiToServer(String uri, HttpContext localContext) {
 
-		CloseableHttpClient httpClient = HttpClients.createSystem();
+		CloseableHttpClient httpClient = getHttpClient();
 		HttpHead httpHeadRequest = new HttpHead(uri);
 		String httpHeadResponse = "";
 		CloseableHttpResponse closeableHttpResponse;
@@ -406,7 +424,7 @@ public class RestHttpHandler {
 	 */
 	public String sendPatchRestApiToServer(String request, String uri, Map<String, String> headerMap, HttpContext localContext) {
 
-		CloseableHttpClient httpClient = HttpClients.createSystem();
+		CloseableHttpClient httpClient = getHttpClient();
 		HttpPatch httpPatchRequest = new HttpPatch(uri);
 		CloseableHttpResponse closeableHttpResponse;
 		int statusCode=0;
@@ -448,7 +466,7 @@ public class RestHttpHandler {
 	 */
 	public String sendTraceRestApiToServer(String uri, HttpContext localContext) {
 
-		CloseableHttpClient httpClient = HttpClients.createSystem();
+		CloseableHttpClient httpClient = getHttpClient();
 		HttpTrace httpTraceRequest = new HttpTrace(uri);
 		
 		String httpPatchResponse = "";
@@ -518,5 +536,80 @@ public class RestHttpHandler {
 		return messageFormat;
 			
 	}
+	
+private CloseableHttpClient getHttpClient() {
+		
+		CloseableHttpClient httpClient = null;
+		
+		String PROXY_ENABLED = PropertyHolder.testSuiteConfigurationsProperties.getProperty("PROXY_ENABLED");
+		String enableSSLAuth = PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.ssl.cert.authentication");
+		
+		if (null != PROXY_ENABLED && "Y".equalsIgnoreCase(PROXY_ENABLED)) {
+			logger.info("Connecting to google API via proxy.");
+			String PROXY_HOST = PropertyHolder.testSuiteConfigurationsProperties.getProperty("PROXY_HOST");
+			String PROXY_PORT = PropertyHolder.testSuiteConfigurationsProperties.getProperty("PROXY_PORT");
+			String USERNAME = PropertyHolder.testSuiteConfigurationsProperties.getProperty("PROXY_USERNAME");
+			String PASSWORD = PropertyHolder.testSuiteConfigurationsProperties.getProperty("PROXY_PASSWORD");
+			ProxyClient proxyClient = new ProxyClient();
+			proxyClient.setProxyHost(PROXY_HOST);
+			proxyClient.setProxyPort(Integer.parseInt(PROXY_PORT));
+			if (null != USERNAME && null != PASSWORD) {
+				proxyClient.setUserName(USERNAME);
+				proxyClient.setPassword(PASSWORD);
+			}
+			try {
+				httpClient = (CloseableHttpClient) proxyClient.getClient();
+			} catch (KeyManagementException e) {
+				e.printStackTrace();
+			} catch (KeyStoreException e) {
+				e.printStackTrace();
+			} catch (NoSuchAlgorithmException e) {
+				e.printStackTrace();
+			}
+		} else if(null != enableSSLAuth && "yes".equalsIgnoreCase(enableSSLAuth)) {
+			logger.info("Authenticating API Endpoints using SSL Certificates!");
+			String keyStoreFilePath = PropertyHolder.testSuiteConfigurationsProperties.getProperty("key.store.file.path");
+			String keyStoreFilePassword = PropertyHolder.testSuiteConfigurationsProperties.getProperty("key.store.file.password");
+			String trustStoreFilePath = PropertyHolder.testSuiteConfigurationsProperties.getProperty("trust.store.file.path");
+			String trustStoreFilePassword = PropertyHolder.testSuiteConfigurationsProperties.getProperty("trust.store.file.password");
 
+			SSLContext sslContext = null;
+			try {
+				KeyStore clientStore = KeyStore.getInstance("PKCS12");
+				clientStore.load(new FileInputStream(new File(keyStoreFilePath)),
+						keyStoreFilePassword.toCharArray());
+				KeyManagerFactory kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
+				kmf.init(clientStore, keyStoreFilePassword.toCharArray());
+				KeyManager[] kms = kmf.getKeyManagers();
+
+				// Assuming that you imported the CA Cert "Subject: CN=MBIIS CA, OU=MBIIS,
+				// O=DAIMLER, C=DE" to your cacerts Store.
+				KeyStore trustStore = KeyStore.getInstance("JKS");
+				trustStore.load(new FileInputStream(trustStoreFilePath),
+						trustStoreFilePassword.toCharArray());
+
+				TrustManagerFactory tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+				tmf.init(trustStore);
+				TrustManager[] tms = tmf.getTrustManagers();
+
+				sslContext = SSLContext.getInstance("TLS");
+				sslContext.init(kms, tms, new SecureRandom());
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+
+			SSLConnectionSocketFactory socketfactory = new SSLConnectionSocketFactory(sslContext);
+
+			HttpClientBuilder builder = HttpClientBuilder.create();
+			builder.setSSLSocketFactory(socketfactory);
+
+			httpClient = builder.build();
+			
+		} else
+			httpClient = HttpClients.createDefault();
+
+		return httpClient;
+	}
+	
+	
 }

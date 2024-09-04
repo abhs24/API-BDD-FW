@@ -986,7 +986,11 @@ public class RestApiStepDefinitions {
 					e.printStackTrace();
 				}
 			}else {
-				//Need to add XML processing
+				try {
+					reponseNode = XmlHandler.getNodeValue(XmlHandler.parseXmlResponseInStringFormat(TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse()), nodePath);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
 			}
 
 			if(reponseNode.equals(expectedNodeValue)){
@@ -1044,4 +1048,16 @@ public class RestApiStepDefinitions {
 			Assert.fail("Expected node value " + expectedNodeValue + " didn't matched with the actual node value " + reponseNode + " after " + retryNumber + " retry.");
 		}
 	}
+
+	@When("the user stores response node {string} value in property {string} at test suite level")
+    public void the_user_stores_response_node_value_in_property_at_test_suite_level(String postProcessNodeXpath,
+            String variableNameToStore) {
+
+        postProcessNodeXpath = ParameterEvaluator.evaluateParameter(postProcessNodeXpath);
+        TestContext.getTestExecutionDataHolder().setTestCaseLevelPropertyMap(
+                MessageProcessorFactory.getIMessageProcessorTypeInstance().applyPostProcessOnTestResponse(
+                        TestContext.getTestExecutionDataHolder().getTestCaseHttpResponse(),
+                        TestContext.getTestExecutionDataHolder().getTestSuiteLevelPropertyMap(), postProcessNodeXpath,
+                        variableNameToStore));
+    }
 }
