@@ -370,4 +370,18 @@ public class UtilityFunctions {
 		return format.format(date);
 
 	}
+	
+	public static int stringToInt(String strValue) {
+		int intValue = 0;
+		try {
+			intValue = Integer.parseInt(strValue);
+		} catch (NumberFormatException e) {
+			logger.error("****** ERROR !!! " + strValue + " is incorrect. Please provide " + strValue
+					+ "  in seconds and it should be integer.");
+			ExtentLogger.error("****** ERROR !!! " + strValue + "  is incorrect. Please provide " + strValue
+					+ "  in seconds and it should be integer.");
+			e.printStackTrace();
+		}
+		return intValue;
+	}
 }

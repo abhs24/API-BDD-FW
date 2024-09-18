@@ -333,23 +333,23 @@ Feature: Client Specific Feature
 
 	Examples:
    | ID | Method |   StatusCode | SuccessMsgNode   	| SuccessMsg 	| RetryCount 	| WaitTime | ExpectedStatusCode |
-   |  1 | GET   |       200 		| data.id 					|    2 				| 5 					| 2 				| 400 							|
+   |  1 | GET   |       200 		| data.id 					|    2 				| 5 					| 2 				| 401 							|
       
   @TestRetryXML
-  Scenario Outline: Verify Re-try Functionality for Status Code (end point: https://www.w3schools.com/xml/simple.xml) 
+  Scenario Outline: Verify Re-try Functionality for Value (end point: https://www.w3schools.com/xml/simple.xml) 
   Given Test Case id is "TC_ID_<ID>"
   And the user sets the request header parameter "content-type" as "text/xml"
   And the user sends the "<Method>" request to endpoint URI "/xml/simple.xml"
   Then the user verifies status code as "<StatusCode>"
   And the user verifies response value of node "<SuccessMsgNode>" as "<SuccessMsg>"
-  And the user sends the "<Method>" request to endpoint URI "/xml/simple.xml" with retry count "<RetryCount>" and wait "<WaitTime>" seconds until response value of node "//*[text()='French Toast']" as "French Toast"
+  And the user sends the "<Method>" request to endpoint URI "/xml/simple.xml" with retry count "<RetryCount>" and wait "<WaitTime>" seconds until response value of node "//*[text()='French Toast1']" as "French Toast"
        
 	Examples:
    | ID | Method 	|   StatusCode 		| SuccessMsgNode   									| SuccessMsg 					| RetryCount 	| WaitTime | 
    |  1 | GET   	|       200 			| //*[text()='French Toast'] 				|    French Toast			| 5 					| 2 				|    
    
   @TestRetryXML
-  Scenario Outline: Verify Re-try Functionality for Value (end point: https://www.w3schools.com/xml/simple.xml)
+  Scenario Outline: Verify Re-try Functionality for Status Code (end point: https://www.w3schools.com/xml/simple.xml)
   Given Test Case id is "TC_ID_<ID>"
   And the user sets the request header parameter "content-type" as "text/xml"
   And the user sends the "<Method>" request to endpoint URI "/xml/simple.xml"
@@ -359,7 +359,66 @@ Feature: Client Specific Feature
        
 	Examples:
    | ID | Method 	|   StatusCode 		| SuccessMsgNode   									| SuccessMsg 					| RetryCount 	| WaitTime | ExpectedStatusCode |
-   |  1 | GET   	|       200 			| //*[text()='French Toast'] 				|    French Toast			| 5 					| 2 				| 404							|
+   |  1 | GET   	|       200 			| //*[text()='French Toast'] 				|    French Toast			| 5 					| 2 				| 400							|
       
       
+  @TestRetryJson
+ 	Scenario Outline: Verify Re-try Functionality for Status Code (Base URL : https://reqres.in/api/users/2)
+  Given Test Case id is "TC_ID_<ID>"
+  When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
+  And the user sets the request header parameter "content-type" as "application/json;charset=utf-8"
+  And the user sends the "<Method>" request to base URI
+  Then the user verifies status code as "<StatusCode>"
+  And the user verifies response value of node "<SuccessMsgNode>" as "<SuccessMsg>"
+  And the user sends the "<Method>" request to base URI with retry count "<RetryCount>" and wait "<WaitTime>" seconds until status code as "<ExpectedStatusCode>"
+  
+  	Examples:
+   | ID 	| Method 	|   StatusCode 	| SuccessMsgNode   	| SuccessMsg 	| RetryCount 	| WaitTime | ExpectedStatusCode | payloadFile | MessageFormat |
+   |  1	 | GET   	|       200 		| data.id 						|    2 				| 5 					| 2 				| 404 							| null				|JSON         	|
+   
+   
+  @TestRetryJson
+  Scenario Outline: Verify Re-try Functionality for Value (end point: https://reqres.in/api/users/2)
+  Given Test Case id is "TC_ID_<ID>"
+  When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
+  And the user sets the request header parameter "content-type" as "application/json;charset=utf-8"
+  And the user sends the "<Method>" request to base URI
+  Then the user verifies status code as "<StatusCode>"
+  And the user verifies response value of node "<SuccessMsgNode>" as "<SuccessMsg>"
+  And the user sends the "<Method>" request to base URI with retry count "<RetryCount>" and wait "<WaitTime>" seconds until response value of node "data.first_name" as "Manu"
+  
+  Examples:
+    | ID | Method 	|  StatusCode | SuccessMsgNode   	| SuccessMsg | RetryCount | WaitTime 	| payloadFile 		| MessageFormat |
+    |  1 | GET   		|       200  	| data.id 					|    2 			 | 5 					| 2 				|null					|JSON         	|
+    
+  @TestRetryXML
+  Scenario Outline: Verify Re-try Functionality for Value (end point: https://www.w3schools.com/xml/simple.xml) 
+  Given Test Case id is "TC_ID_<ID>"
+  When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
+  And the user sets the request header parameter "content-type" as "text/xml; charset=iso-8859-1"
+  And the user sends the "<Method>" request to base URI
+  Then the user verifies status code as "<StatusCode>"
+  And the user verifies response value of node "<SuccessMsgNode>" as "<SuccessMsg>"
+  And the user sends the "<Method>" request to base URI with retry count "<RetryCount>" and wait "<WaitTime>" seconds until response value of node "//*[text()='French Toast']" as "French Toast1"
+       
+	Examples:
+   | ID | Method 	|   StatusCode 		| SuccessMsgNode   									| SuccessMsg 					| RetryCount 	| WaitTime 	|  payloadFile 		| MessageFormat |
+   |  1 | GET   	|       200 			| //*[text()='French Toast'] 			|    French Toast			| 5 					| 2 				| null						|XML         	|
+      
+      
+  @TestRetryXML
+  Scenario Outline: Verify Re-try Functionality for Status Code (end point: https://www.w3schools.com/xml/simple.xml) 
+  Given Test Case id is "TC_ID_<ID>"
+  When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
+  And the user sets the request header parameter "content-type" as "text/xml; charset=iso-8859-1"
+  And the user sends the "<Method>" request to base URI
+  Then the user verifies status code as "<StatusCode>"
+  And the user verifies response value of node "<SuccessMsgNode>" as "<SuccessMsg>"
+  And the user sends the "<Method>" request to base URI with retry count "<RetryCount>" and wait "<WaitTime>" seconds until status code as "<ExpectedStatusCode>"
+       
+	Examples:
+   | ID | Method 	|   StatusCode 		| SuccessMsgNode   									| SuccessMsg 					| RetryCount 	| WaitTime 	|  payloadFile 		| MessageFormat |ExpectedStatusCode |
+   |  1_1 | GET   	|       200 			| //*[text()='French Toast'] 			|    French Toast			| 5 					| 2 				| null						|XML         		| 400									|
+   
+
         
