@@ -35,12 +35,12 @@ public class JsonHandler {
 			jsonKey = xpathOfJsonNode.substring(xpathOfJsonNode.lastIndexOf(".") + 1);
 			jsonPath = xpathOfJsonNode.substring(0, xpathOfJsonNode.lastIndexOf("."));
 			jsonDocumentContext = JsonPath.parse(strJsonRequest);
-			Object parsedValue = null;
-			if (valueToBeUpdated == null || valueToBeUpdated.equals("") || valueToBeUpdated.equalsIgnoreCase("null")) {
-				parsedValue = valueToBeUpdated;
-			} else {
-				parsedValue = JsonPath.read(valueToBeUpdated, "$");
-			}
+			
+			Object parsedValue = (valueToBeUpdated == null || valueToBeUpdated.equals("")
+					|| valueToBeUpdated.equalsIgnoreCase("null"))
+							? valueToBeUpdated : valueToBeUpdated.matches("^0+\\d+") || valueToBeUpdated.contains(" ") 
+							? valueToBeUpdated : JsonPath.read(valueToBeUpdated, "$");
+			
 			jsonDocumentContext.put(jsonPath, jsonKey, parsedValue);
 			if (null != PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
 					&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.debug.logging")
