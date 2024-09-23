@@ -309,7 +309,7 @@ Feature: Client Specific Feature
     Then the user verifies status code as "200"  
     
   @TestRetryJson
-  Scenario Outline: Verify Re-try Functionality for Value (end point: https://reqres.in/api/users/2)
+  Scenario Outline: Verify Re-try Functionality based on Node Value for end point URI (https://reqres.in/api/users/2)
   Given Test Case id is "TC_ID_<ID>"
   And the user sets the request header parameter "content-type" as "application/json"
   And the user sends the "<Method>" request to endpoint URI "/api/users/2"
@@ -323,7 +323,7 @@ Feature: Client Specific Feature
       
       
   @TestRetryJson
- 	Scenario Outline: Verify Re-try Functionality for Status Code (end point: https://reqres.in/api/users/2)
+ 	Scenario Outline: Verify Re-try Functionality based on Status Code for end point URI (https://reqres.in/api/users/2)
   Given Test Case id is "TC_ID_<ID>"
   And the user sets the request header parameter "content-type" as "application/json"
   And the user sends the "<Method>" request to endpoint URI "/api/unknown/2"
@@ -336,7 +336,7 @@ Feature: Client Specific Feature
    |  1 | GET   |       200 		| data.id 					|    2 				| 5 					| 2 				| 401 							|
       
   @TestRetryXML
-  Scenario Outline: Verify Re-try Functionality for Value (end point: https://www.w3schools.com/xml/simple.xml) 
+  Scenario Outline: Verify Re-try Functionality based on Node Value for end point URI (https://www.w3schools.com/xml/simple.xml) 
   Given Test Case id is "TC_ID_<ID>"
   And the user sets the request header parameter "content-type" as "text/xml"
   And the user sends the "<Method>" request to endpoint URI "/xml/simple.xml"
@@ -349,7 +349,7 @@ Feature: Client Specific Feature
    |  1 | GET   	|       200 			| //*[text()='French Toast'] 				|    French Toast			| 5 					| 2 				|    
    
   @TestRetryXML
-  Scenario Outline: Verify Re-try Functionality for Status Code (end point: https://www.w3schools.com/xml/simple.xml)
+  Scenario Outline: Verify Re-try Functionality based on Status Code for end point URI (https://www.w3schools.com/xml/simple.xml)
   Given Test Case id is "TC_ID_<ID>"
   And the user sets the request header parameter "content-type" as "text/xml"
   And the user sends the "<Method>" request to endpoint URI "/xml/simple.xml"
@@ -363,7 +363,7 @@ Feature: Client Specific Feature
       
       
   @TestRetryJson
- 	Scenario Outline: Verify Re-try Functionality for Status Code (Base URL : https://reqres.in/api/users/2)
+ 	Scenario Outline: Verify Re-try Functionality based on Status Code for base URI (https://reqres.in/api/users/2)
   Given Test Case id is "TC_ID_<ID>"
   When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
   And the user sets the request header parameter "content-type" as "application/json;charset=utf-8"
@@ -378,7 +378,7 @@ Feature: Client Specific Feature
    
    
   @TestRetryJson
-  Scenario Outline: Verify Re-try Functionality for Value (end point: https://reqres.in/api/users/2)
+  Scenario Outline: Verify Re-try Functionality based on Node Value for base URI (https://reqres.in/api/users/2)
   Given Test Case id is "TC_ID_<ID>"
   When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
   And the user sets the request header parameter "content-type" as "application/json;charset=utf-8"
@@ -392,7 +392,7 @@ Feature: Client Specific Feature
     |  1 | GET   		|       200  	| data.id 					|    2 			 | 5 					| 2 				|null					|JSON         	|
     
   @TestRetryXML
-  Scenario Outline: Verify Re-try Functionality for Value (end point: https://www.w3schools.com/xml/simple.xml) 
+  Scenario Outline:Verify Re-try Functionality based on Node Value for base URI (https://www.w3schools.com/xml/simple.xml)
   Given Test Case id is "TC_ID_<ID>"
   When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
   And the user sets the request header parameter "content-type" as "text/xml; charset=iso-8859-1"
@@ -407,7 +407,7 @@ Feature: Client Specific Feature
       
       
   @TestRetryXML
-  Scenario Outline: Verify Re-try Functionality for Status Code (end point: https://www.w3schools.com/xml/simple.xml) 
+  Scenario Outline: Verify Re-try Functionality based on Status Code for base URI (https://www.w3schools.com/xml/simple.xml)
   Given Test Case id is "TC_ID_<ID>"
   When the user gets "<MessageFormat>" request template having name as "<payloadFile>"
   And the user sets the request header parameter "content-type" as "text/xml; charset=iso-8859-1"

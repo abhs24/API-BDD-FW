@@ -829,7 +829,7 @@ public class RestApiStepDefinitions {
 
 		endPoint = ParameterEvaluator.evaluateEndpointUri(endPoint);
 		uriBuilderBasedOnQueryParameterForEndPointURL(endPoint);		
-		retryBasedOnNode(retryNumber, restHttpMethod, expectedNodeValue, sleepTime, nodePath, "endPoint");
+		retryBasedOnNodeValue(retryNumber, restHttpMethod, expectedNodeValue, sleepTime, nodePath, "endPoint");
 		
 		if (MessageProcessorFactory.getIMessageProcessorTypeInstance() == null) {
 			String messageFormat = RestHttpHandlerObjectFactory.getHttpHandlerInstance()
@@ -890,7 +890,7 @@ public class RestApiStepDefinitions {
 		} else
 			logger.info("Warning! You are passing Request Template as Empty.");
 		
-		retryBasedOnNode(retryNumber, restHttpMethod, expectedNodeValue, sleepTime, nodePath, "base");
+		retryBasedOnNodeValue(retryNumber, restHttpMethod, expectedNodeValue, sleepTime, nodePath, "base");
 		
 		/*******
 		 * Code block for handling Complex Json, where response is stored in a
@@ -926,7 +926,7 @@ public class RestApiStepDefinitions {
                         variableNameToStore));
     }
 	
-	@SuppressWarnings("unused")
+	
 	private void uriBuilderBasedOnQueryParameterForEndPointURL(String endPoint) {
 		
 		if (!TestExecutionDataHolder.getQueryParamertersMap().isEmpty()) {
@@ -972,7 +972,6 @@ public class RestApiStepDefinitions {
 				+ TestContext.getTestExecutionDataHolder().getEndPointURL());
 	}
 		
-	@SuppressWarnings("unused")
 	private void retryBasedOnStatusCode(int retryNumber, String restHttpMethod, String expectedStatusCode, int sleepTime, String urlType) {
 		
 		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")
@@ -1030,10 +1029,10 @@ public class RestApiStepDefinitions {
 					break;
 				} else {
 					ExtentLogger.warning("Expected HTTP status code <b>" + expectedStatusCode
-							+ "</b> didn't matched with the actual HTTP status code <b>"
+							+ "</b> didn't match with the actual HTTP status code <b>"
 							+ RestHttpResponseHolder.getStatusCode() + "</b> after <b>" + (i + 1) + "</b> retry.");
 					logger.warn("Expected HTTP status code " + expectedStatusCode
-							+ " didn't matched with the actual HTTP status code "
+							+ " didn't match with the actual HTTP status code "
 							+ RestHttpResponseHolder.getStatusCode() + " after " + (i + 1) + " retry.");
 					try {
 						logger.info("waiting for " + sleepTime + " seconds.");
@@ -1055,20 +1054,19 @@ public class RestApiStepDefinitions {
 					+ RestHttpResponseHolder.getStatusCode() + " after " + (actualRetry + 1) + " retry.");
 		} else {
 			ExtentLogger.error("Expected HTTP status code <b>" + expectedStatusCode
-					+ "</b> didn't matched with the actual HTTP status code <b>"
+					+ "</b> didn't match with the actual HTTP status code <b>"
 					+ RestHttpResponseHolder.getStatusCode() + "</b> after <b>" + retryNumber + "</b> retry.");
 			logger.error("Expected HTTP status code " + expectedStatusCode
-					+ " didn't matched with the actual HTTP status code " + RestHttpResponseHolder.getStatusCode()
+					+ " didn't match with the actual HTTP status code " + RestHttpResponseHolder.getStatusCode()
 					+ " after " + retryNumber + " retry.");
 			Assert.fail("Expected HTTP status code " + expectedStatusCode
-					+ " didn't matched with the actual HTTP status code " + RestHttpResponseHolder.getStatusCode()
+					+ " didn't match with the actual HTTP status code " + RestHttpResponseHolder.getStatusCode()
 					+ " after " + retryNumber + " retry.");
 		}
 
 	}
 
-	@SuppressWarnings("unused")
-	private void retryBasedOnNode(int retryNumber, String restHttpMethod, String expectedNodeValue, int sleepTime, String nodePath, String urlType) {
+	private void retryBasedOnNodeValue(int retryNumber, String restHttpMethod, String expectedNodeValue, int sleepTime, String nodePath, String urlType) {
 		
 		if (restHttpMethod.contains("POST") || restHttpMethod.contains("PUT") || restHttpMethod.contains("PATCH")
 				|| restHttpMethod.contains("DELETE")) {
@@ -1140,8 +1138,8 @@ public class RestApiStepDefinitions {
 				success = true;
 				break;
 			}else{
-				ExtentLogger.info("Expected node value <b>" + expectedNodeValue + "</b> didn't matched with the actual node value <b>" + reponseNode + "</b> after <b>" + (i + 1) + "</b> retry.");
-				logger.info("Expected node value " + expectedNodeValue + " didn't matched with the actual node value " + reponseNode + " after " + (i + 1) + " retry.");
+				ExtentLogger.info("Expected node value <b>" + expectedNodeValue + "</b> didn't match with the actual node value <b>" + reponseNode + "</b> after <b>" + (i + 1) + "</b> retry.");
+				logger.info("Expected node value " + expectedNodeValue + " didn't match with the actual node value " + reponseNode + " after " + (i + 1) + " retry.");
 				try {
 					logger.info("waiting for " + sleepTime+ " seconds.");
 					TimeUnit.SECONDS.sleep(sleepTime);
@@ -1155,9 +1153,9 @@ public class RestApiStepDefinitions {
 			ExtentLogger.info("Expected node value <b>" + expectedNodeValue + "</b> matched with the actual node value <b>" + reponseNode + "</b> after <b>" + (actualRetry + 1) + "</b> retry.");
 			logger.info("Expected node value " + expectedNodeValue + " matched with the actual node value " + reponseNode + " after " + (actualRetry + 1) + " retry.");
 		}else {
-			ExtentLogger.info("Expected node value <b>" + expectedNodeValue + "</b> didn't matched with the actual node value <b>" + reponseNode + "</b> after <b>" + retryNumber + "</b> retry.");
-			logger.info("Expected node value " + expectedNodeValue + " didn't matched with the actual node value " + reponseNode + " after " + retryNumber + " retry.");
-			Assert.fail("Expected node value " + expectedNodeValue + " didn't matched with the actual node value " + reponseNode + " after " + retryNumber + " retry.");
+			ExtentLogger.info("Expected node value <b>" + expectedNodeValue + "</b> didn't match with the actual node value <b>" + reponseNode + "</b> after <b>" + retryNumber + "</b> retry.");
+			logger.info("Expected node value " + expectedNodeValue + " didn't match with the actual node value " + reponseNode + " after " + retryNumber + " retry.");
+			Assert.fail("Expected node value " + expectedNodeValue + " didn't match with the actual node value " + reponseNode + " after " + retryNumber + " retry.");
 		}
 	}
 		
