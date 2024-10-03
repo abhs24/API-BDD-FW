@@ -58,8 +58,8 @@ public class RestApiStepDefinitions {
 	private static HttpContext localContext = null;
 	private HashMap<String, String> queryParams = new HashMap<String, String>();
 	private URIBuilder uriBuilder;
-	private HttpEntity entity = null;
-	private MultipartEntityBuilder multipartEntityBuilder = MultipartEntityBuilder.create();
+	public HttpEntity entity = null;
+	public MultipartEntityBuilder multipartEntityBuilder = MultipartEntityBuilder.create();
 	private UrlEncodedFormEntity urlEncodedFormEntity = null;
 	private List<BasicNameValuePair> parameterNameValuePairs = new ArrayList<BasicNameValuePair>();
 

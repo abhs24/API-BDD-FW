@@ -3,8 +3,10 @@
 <suite name="client-api-test" parallel="methods" data-provider-thread-count="10">
 
 <parameter name="cucumber.features" value="classpath:features/Client.feature"/> <!--  Mandatory : Run specific/multiple feature file (comma separated) -->	
-<parameter name="cucumber.glue" value="com.api.framework.test.stepDefs,com.client.test.stepDefs"/>	<!--  Mandatory : Glue code Folder name -->
+<parameter name="cucumber.glue" value="com.api.framework.test.stepDefs,com.client.test.stepDefs"/>	  <!--Mandatory : Glue code Folder name -->
 <parameter name="cucumber.plugin" value="html:target/cucumber-reports/cucumber.html,com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"/> <!--  Mandatory : For Extent Cucumber Adapter Reporting -->
+<!--<parameter name="cucumber.glue" value="com.api.framework.test.stepDefs,com.client.test.stepDefs,com.allure.hooks"/>
+<parameter name="cucumber.plugin" value="io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm"/>-->
 <parameter name="cucumber.filter.tags" value="@REST_API_POST_GET"/> <!--  Mandatory : Tags for execution -->
 <!-- <parameter name="cucumber.filter.tags" value="@Low or @Okta"/> --> <!--  Run multiple Tags separated by 'or'-->
 
