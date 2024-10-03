@@ -1,4 +1,8 @@
 package com.api.framework.runner;
+import java.io.File;
+import java.io.IOException;
+
+import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.ITestContext;
@@ -10,6 +14,7 @@ import org.testng.annotations.Test;
 import com.api.framework.common.DBUtils;
 import com.api.framework.common.PropertyHolder;
 import com.api.framework.javaUtils.TestContext;
+import com.api.framework.javaUtils.UtilityFunctions;
 import com.api.framework.listeners.ApiTestListener;
 import com.api.framework.qTest.QTestIntegration;
 import com.api.framework.reporting.ExtentReportTestFactory;
@@ -70,6 +75,19 @@ public class BaseRunner extends AbstractTestNGCucumberTests{
 			logger.error(
 					"Please check 'RallyServerURL' Properties are configured correctly in 'rally-configuration.properties' file");
 		}
+		
+		if (PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.allure.reporting") != null
+				&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.allure.reporting")
+						.equalsIgnoreCase("yes")) {
+			try {
+				File directory = new File(System.getProperty("user.dir") + File.separator + "allure-results");
+				if (directory.exists()) {
+					FileUtils.deleteDirectory(directory);
+				}
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
 
 	}
 
@@ -101,6 +119,30 @@ public class BaseRunner extends AbstractTestNGCucumberTests{
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-	}
+		
+		try {
+			if (PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.allure.reporting") != null
+					&& PropertyHolder.testSuiteConfigurationsProperties.getProperty("enable.allure.reporting")
+							.equalsIgnoreCase("yes")) {
+				ProcessBuilder builder;
+				String command = "allure generate --single-file allure-results --clean";
+				if (UtilityFunctions.getOSName().equalsIgnoreCase("windows"))
+					builder = new ProcessBuilder("cmd.exe", "/c", command);
+				else
+					builder = new ProcessBuilder("/opt/homebrew/bin/allure", "generate", "--single-file",
+							"allure-results", "--clean");
+				builder.inheritIO();
+				Process process = builder.start();
+				int exitCode = process.waitFor();
 
+				if (exitCode == 0) {
+					// System.out.println("Command Executed Successfully.");
+				} else {
+					System.err.println("Failed to Execute Allure Command. Exit code : " + exitCode);
+				}
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
 }
