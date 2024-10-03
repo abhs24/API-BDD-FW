@@ -7,6 +7,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyManagementException;
 import java.security.KeyStore;
@@ -26,6 +27,7 @@ import org.apache.http.HttpEntity;
 import org.apache.http.client.entity.UrlEncodedFormEntity;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpDelete;
+import org.apache.http.client.methods.HttpEntityEnclosingRequestBase;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpHead;
 import org.apache.http.client.methods.HttpOptions;
@@ -79,7 +81,10 @@ public class RestHttpHandler {
 			break;
 
 		case "DELETE":
-			httpResponseFromServer = sendDeleteRestApiToServer(uri, headerMap, localContext);
+			if(null!= request) {
+				httpResponseFromServer = sendDeleteRestApiToServer(request, uri, headerMap, localContext);
+			} else
+				httpResponseFromServer = sendDeleteRestApiToServer(uri, headerMap, localContext);
 			break;
 			
 		case "PATCH":
@@ -350,6 +355,49 @@ public class RestHttpHandler {
 		}
 		return httpDeleteResponse;
 	}
+	
+	/**
+	 * This method will execute DELETE REST Http Method with Body
+	 * @param request - Request template to be sent to server
+	 * @param uri - This is the Service endpoint URI
+	 * @param headerMap - This is the map which will contain header parameter and values in key value pairs
+	 * @param localContext - This is use to execute ntlm authentication api     
+	 * @return String - httpPostResponse of type string
+	 */
+	public String sendDeleteRestApiToServer(String request, String uri,Map<String, String> headerMap, HttpContext localContext) {
+
+		CloseableHttpClient httpClient = getHttpClient();
+		HttpDeleteWithBody httpDeleteRequest = new HttpDeleteWithBody(uri);
+		String httpDeleteResponse = "";
+		CloseableHttpResponse closeableHttpResponse;
+		if (headerMap.isEmpty()) {
+			httpDeleteRequest.setHeader("content-type", "application/json");
+		} else {
+			for (String hederKey : headerMap.keySet())
+				httpDeleteRequest.setHeader(hederKey, headerMap.get(hederKey));
+		}
+		int statusCode=0;
+		
+		StringEntity entity;
+
+		try {
+			entity = new StringEntity(request,StandardCharsets.UTF_8);
+			httpDeleteRequest.setEntity(entity);
+			if(null != localContext) {
+				httpClient = HttpClientBuilder.create().setDefaultCredentialsProvider(TestContext.getCredsProvider()).build();
+				closeableHttpResponse = httpClient.execute(httpDeleteRequest,localContext);
+			}else {
+				closeableHttpResponse = httpClient.execute(httpDeleteRequest);
+			}
+			statusCode = closeableHttpResponse.getStatusLine().getStatusCode();
+			RestHttpResponseHolder.setStatusCode(statusCode);
+			RestHttpResponseHolder.setCloseableHttpResponse(closeableHttpResponse);
+			httpDeleteResponse = getStringFromInputStream(new InputStreamReader(closeableHttpResponse.getEntity().getContent()));
+		} catch (UnsupportedOperationException | IOException e) {
+			e.printStackTrace();
+		}
+		return httpDeleteResponse;
+	}
 
 	/**
 	 * This method will execute OPTIONS REST Http Method
@@ -612,4 +660,26 @@ private CloseableHttpClient getHttpClient() {
 	}
 	
 	
+}
+
+class HttpDeleteWithBody extends HttpEntityEnclosingRequestBase {
+	public static final String METHOD_NAME = "DELETE";
+
+	public String getMethod() {
+		return METHOD_NAME;
+	}
+
+	public HttpDeleteWithBody(final String uri) {
+		super();
+		setURI(URI.create(uri));
+	}
+
+	public HttpDeleteWithBody(final URI uri) {
+		super();
+		setURI(uri);
+	}
+
+	public HttpDeleteWithBody() {
+		super();
+	}
 }

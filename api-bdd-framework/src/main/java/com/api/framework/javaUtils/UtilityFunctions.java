@@ -11,6 +11,7 @@ import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -383,5 +384,31 @@ public class UtilityFunctions {
 			e.printStackTrace();
 		}
 		return intValue;
+	}
+	
+	private enum OSType {
+        Windows, MacOS, Linux, Other
+    };
+
+    protected static OSType detectedOS;
+	
+	public static String getOSName() {
+		if (detectedOS == null) {
+			String OS = System.getProperty("os.name", "generic").toLowerCase(Locale.ENGLISH);
+			if ((OS.indexOf("mac") >= 0) || (OS.indexOf("darwin") >= 0)) {
+				detectedOS = OSType.MacOS;
+				logger.info("Detected OS Type: " + detectedOS);
+			} else if (OS.indexOf("win") >= 0) {
+				detectedOS = OSType.Windows;
+				logger.info("Detected OS Type: " + detectedOS);
+			} else if (OS.indexOf("nux") >= 0) {
+				detectedOS = OSType.Linux;
+				logger.info("Detected OS Type: " + detectedOS);
+			} else {
+				detectedOS = OSType.Other;
+				logger.info("Detected OS Type: " + detectedOS);
+			}
+		}
+		return detectedOS.toString();
 	}
 }
